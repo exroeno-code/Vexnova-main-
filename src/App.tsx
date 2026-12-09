@@ -7,9 +7,11 @@ import { Team } from './components/Team'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { ResetPassword } from './components/ResetPassword'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   if (window.location.pathname === '/reset-password') return <ResetPassword />
+  if (window.location.pathname !== '/') return <NotFound />
   return (
     <div className="min-h-screen bg-background text-foreground" style={{ overflow: 'visible' }}>
       <main className="relative" role="main" style={{ overflow: 'visible' }}>

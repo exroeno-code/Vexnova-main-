@@ -2,7 +2,7 @@ import { MessageCircle, ArrowUpRight } from 'lucide-react'
 
 export function Contact() {
   return (
-    <section id="contact" className="relative py-32 bg-card/30">
+    <section className="relative py-32 bg-card/30">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">
