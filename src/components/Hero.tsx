@@ -1,15 +1,33 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Volume2, VolumeX, Menu, X } from 'lucide-react'
-import { useState, useRef, useEffect } from 'react'
-import { Account } from './Account'
+import { LazyMotion, m as motion } from 'framer-motion'
+import { Volume2, VolumeX, Menu, X, UserRound } from 'lucide-react'
+import { lazy, Suspense, useCallback, useState, useRef, useEffect } from 'react'
+
+const LazyAccount = lazy(() => import('./Account').then(({ Account }) => ({ default: Account })))
+const loadMotionFeatures = () => import('./heroMotionFeatures').then(({ default: features }) => features)
 
 export function Hero() {
   const [isMuted, setIsMuted] = useState(true)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [accountRequested, setAccountRequested] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
+
+  const startVideo = useCallback(() => {
+    const video = videoRef.current
+    const source = video?.querySelector('source')
+    if (!video || !source) return
+
+    if (!source.hasAttribute('src')) {
+      const deferredSrc = source.dataset.src
+      if (!deferredSrc) return
+      source.src = deferredSrc
+      video.load()
+    }
+
+    if (video.paused) void video.play().catch(() => undefined)
+  }, [])
 
   // Scroll detection
   useEffect(() => {
@@ -22,7 +40,7 @@ export function Hero() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Start the background video muted; the separate mute-state effect handles user changes.
+  // Load the large background video after first paint, unless motion/data saving is preferred.
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
@@ -30,8 +48,35 @@ export function Hero() {
     video.volume = 0
     video.muted = true
     video.defaultMuted = true
-    void video.play().catch(() => undefined)
-  }, [])
+
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string }
+    }).connection
+    const reducedData = connection?.saveData || connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g'
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || reducedData) return
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number
+      cancelIdleCallback?: (handle: number) => void
+    }
+    let idleHandle: number | undefined
+    let delayedLoadTimer: number | undefined
+    const scheduleAfterLoad = () => {
+      delayedLoadTimer = window.setTimeout(() => {
+        if (idleWindow.requestIdleCallback) idleHandle = idleWindow.requestIdleCallback(startVideo, { timeout: 2500 })
+        else startVideo()
+      }, 1800)
+    }
+
+    if (document.readyState === 'complete') scheduleAfterLoad()
+    else window.addEventListener('load', scheduleAfterLoad, { once: true })
+
+    return () => {
+      window.removeEventListener('load', scheduleAfterLoad)
+      if (idleHandle !== undefined) idleWindow.cancelIdleCallback?.(idleHandle)
+      if (delayedLoadTimer !== undefined) window.clearTimeout(delayedLoadTimer)
+    }
+  }, [startVideo])
 
   // Update video mute state when isMuted changes
   useEffect(() => {
@@ -39,7 +84,8 @@ export function Hero() {
       videoRef.current.muted = isMuted
       videoRef.current.volume = isMuted ? 0 : 0.7
     }
-  }, [isMuted])
+    if (!isMuted) startVideo()
+  }, [isMuted, startVideo])
 
   // Handle body scroll lock when mobile menu is open
   useEffect(() => {
@@ -71,17 +117,20 @@ export function Hero() {
 
 
   return (
+    <LazyMotion features={loadMotionFeatures} strict>
     <div className="relative h-screen w-full overflow-hidden bg-black">
       {/* MASSIVE VIDEO - Takes up 95% of space */}
       <video
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover scale-110"
-        autoPlay
+        poster="/hero-poster.webp"
+        preload="none"
         muted
         loop
         playsInline
+        aria-hidden="true"
       >
-        <source src="https://mojli.s3.us-east-2.amazonaws.com/Mojli+Website+upscaled+(12mb).webm" type="video/webm" />
+        <source data-src="https://mojli.s3.us-east-2.amazonaws.com/Mojli+Website+upscaled+(12mb).webm" type="video/webm" />
         Your browser does not support the video tag.
       </video>
 
@@ -147,7 +196,20 @@ export function Hero() {
 
             {/* Right Side - Video Controls + CTA + Mobile Menu */}
             <div className="flex items-center gap-2 sm:gap-3 relative">
-              <Account />
+              {accountRequested ? (
+                <Suspense fallback={<button type="button" disabled aria-label="Loading account" className="glass-effect p-3 rounded-full text-background shrink-0"><UserRound className="w-4 h-4" aria-hidden="true" /></button>}>
+                  <LazyAccount initiallyOpen />
+                </Suspense>
+              ) : (
+                <button
+                  type="button"
+                  aria-label="Account"
+                  onClick={() => setAccountRequested(true)}
+                  className="glass-effect p-3 rounded-full text-background hover:opacity-80 gentle-animation cursor-pointer shrink-0"
+                >
+                  <UserRound className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
               {/* Video Controls with Sound On indicator */}
               <div className="relative">
                 <button
@@ -313,5 +375,6 @@ export function Hero() {
 
 
     </div>
+    </LazyMotion>
   )
 }
