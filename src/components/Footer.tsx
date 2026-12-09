@@ -1,5 +1,8 @@
 'use client'
 
+import { FaLinkedinIn } from 'react-icons/fa6'
+import { SiInstagram, SiWhatsapp, SiX, SiYoutube } from 'react-icons/si'
+
 export function Footer() {
   const aiTools = [
     'Computer Setup',
@@ -31,6 +34,30 @@ export function Footer() {
                 <a href="#about">About</a>
                 <a href="#services">Services</a>
                 <a href="#contact">Contact</a>
+              </div>
+              <div className="mt-6 flex items-center gap-3" role="group" aria-label="Social media platforms">
+                <a
+                  href="https://wa.me/254798303978"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  title="WhatsApp"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/80 transition-colors hover:border-background/50 hover:text-background"
+                >
+                  <SiWhatsapp size={19} aria-hidden="true" />
+                </a>
+                <span aria-label="Instagram" title="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/80">
+                  <SiInstagram size={19} aria-hidden="true" />
+                </span>
+                <span aria-label="X" title="X" className="flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/80">
+                  <SiX size={17} aria-hidden="true" />
+                </span>
+                <span aria-label="LinkedIn" title="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/80">
+                  <FaLinkedinIn size={18} aria-hidden="true" />
+                </span>
+                <span aria-label="YouTube" title="YouTube" className="flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/80">
+                  <SiYoutube size={20} aria-hidden="true" />
+                </span>
               </div>
             </div>
           </div>
