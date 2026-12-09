@@ -25,7 +25,7 @@ export function Footer() {
   return (
     <footer className="relative bg-foreground py-16 text-background sm:py-20">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 xl:grid-cols-4 xl:gap-8">
           <section aria-labelledby="footer-brand">
             <h2 id="footer-brand" className="mb-4 font-bagel text-3xl tracking-wider">
               VEXNOVA LABS

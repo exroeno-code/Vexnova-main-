@@ -42,8 +42,8 @@ export function Awards() {
         {/* Awards Display */}
         <div className="relative max-w-7xl mx-auto">
           
-          {/* Awards Grid */}
-          <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+          {/* Confirmed services grid */}
+          <div className="relative grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12 xl:grid-cols-4">
             {awards.map((award, index) => (
               <div
                 key={index}
