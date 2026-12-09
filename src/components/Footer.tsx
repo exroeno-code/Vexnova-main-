@@ -21,7 +21,7 @@ const emergingSolutions = [
 const columnHeadingClass = 'mb-4 text-sm font-semibold text-background'
 const linkListClass = 'space-y-2 text-sm leading-relaxed text-background/65'
 const inactiveSocialClass =
-  'flex h-9 w-9 items-center justify-center rounded-full text-background/55 transition-colors hover:bg-background/10 hover:text-background'
+  'flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-background/10'
 
 export function Footer() {
   return (
@@ -32,7 +32,10 @@ export function Footer() {
             <h2 id="footer-brand" className="font-bagel text-3xl tracking-wider">
               VEXNOVA LABS
             </h2>
-            <div className="mt-7 flex flex-wrap items-center gap-2" aria-label="Social profiles">
+            <p className="mt-2 text-sm font-medium tracking-wide text-background/70">
+              Technology for your business.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3" aria-label="Social profiles">
               <a
                 href="https://wa.me/254798303978"
                 target="_blank"
@@ -53,13 +56,13 @@ export function Footer() {
               >
                 <SiInstagram size={19} aria-hidden="true" />
               </a>
-              <span role="img" aria-label="X profile link not configured" title="X profile link not configured" className={inactiveSocialClass}>
+              <span role="img" aria-label="X profile link not configured" title="X profile link not configured" className={`${inactiveSocialClass} text-white`}>
                 <SiX size={17} aria-hidden="true" />
               </span>
-              <span role="img" aria-label="LinkedIn profile link not configured" title="LinkedIn profile link not configured" className={inactiveSocialClass}>
+              <span role="img" aria-label="LinkedIn profile link not configured" title="LinkedIn profile link not configured" className={`${inactiveSocialClass} text-[#0A66C2]`}>
                 <FaLinkedinIn size={18} aria-hidden="true" />
               </span>
-              <span role="img" aria-label="YouTube profile link not configured" title="YouTube profile link not configured" className={inactiveSocialClass}>
+              <span role="img" aria-label="YouTube profile link not configured" title="YouTube profile link not configured" className={`${inactiveSocialClass} text-[#FF0033]`}>
                 <SiYoutube size={20} aria-hidden="true" />
               </span>
             </div>
