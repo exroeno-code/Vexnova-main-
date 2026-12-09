@@ -19,9 +19,9 @@ export function Footer() {
   return (
     <footer className="relative py-20 bg-foreground text-background">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
           {/* Logo and Description */}
-          <div className="col-span-12 md:col-span-4">
+          <div className="col-span-1 md:col-span-4">
             <div>
               <div className="font-bagel text-background text-3xl tracking-wider mb-4">
                 VEXNOVA LABS
@@ -46,9 +46,16 @@ export function Footer() {
                 >
                   <SiWhatsapp size={19} aria-hidden="true" />
                 </a>
-                <span aria-label="Instagram" title="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4405F]/50 text-[#E4405F]">
+                <a
+                  href="https://www.instagram.com/vexnova.labs/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  title="Instagram"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4405F]/50 text-[#E4405F] transition-colors hover:bg-[#E4405F]/10"
+                >
                   <SiInstagram size={19} aria-hidden="true" />
-                </span>
+                </a>
                 <span aria-label="X" title="X" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white">
                   <SiX size={17} aria-hidden="true" />
                 </span>
@@ -63,7 +70,7 @@ export function Footer() {
           </div>
 
           {/* Tools We Use Section */}
-          <div className="col-span-12 md:col-span-8">
+          <div className="col-span-1 md:col-span-8">
             <div>
               <h4 className="font-black text-2xl text-background mb-4">SERVICES & IDEAS</h4>
               
@@ -93,7 +100,7 @@ export function Footer() {
               © 2026 VEXNOVA LABS. All rights reserved.
             </div>
             <div className="text-sm text-background/70">
-              <a href="https://wa.me/254798303978" target="_blank" rel="noopener noreferrer">WhatsApp: 0798303978</a>
+              <a href="https://wa.me/254798303978" target="_blank" rel="noopener noreferrer">WhatsApp: +254 798 303 978</a>
             </div>
           </div>
         </div>
