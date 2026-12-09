@@ -27,7 +27,7 @@ export function Footer() {
   return (
     <footer id="site-footer" className="relative border-t border-background/10 bg-foreground py-12 text-background sm:py-14 lg:py-16">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-12 xl:grid-cols-[1.25fr_0.8fr_1.15fr_1fr] xl:gap-x-16">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-12 xl:grid-cols-[1.25fr_0.8fr_1.15fr_1fr_0.7fr] xl:gap-x-16">
           <section aria-labelledby="footer-brand" className="lg:row-span-2 xl:row-span-1">
             <h2 id="footer-brand" className="font-bagel text-3xl tracking-wider">
               VEXNOVA LABS
@@ -98,6 +98,17 @@ export function Footer() {
             </p>
             <ul className={linkListClass}>
               {emergingSolutions.map((solution) => <li key={solution}>{solution}</li>)}
+            </ul>
+          </section>
+
+          <section aria-labelledby="footer-community">
+            <h3 id="footer-community" className={columnHeadingClass}>
+              Community
+            </h3>
+            <ul className={linkListClass}>
+              <li>Creators</li>
+              <li>Developers</li>
+              <li>Businesses</li>
             </ul>
           </section>
         </div>
