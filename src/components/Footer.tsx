@@ -99,9 +99,6 @@ export function Footer() {
             <div className="text-sm text-background/70 mb-4 md:mb-0">
               © 2026 VEXNOVA LABS. All rights reserved.
             </div>
-            <div className="text-sm text-background/70">
-              <a href="https://wa.me/254798303978" target="_blank" rel="noopener noreferrer">WhatsApp: +254 798 303 978</a>
-            </div>
           </div>
         </div>
       </div>
