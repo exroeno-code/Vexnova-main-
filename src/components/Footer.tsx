@@ -18,29 +18,28 @@ const emergingSolutions = [
   'AI, VR/AR Concepts',
 ]
 
+const columnHeadingClass = 'mb-4 text-sm font-semibold text-background'
+const linkListClass = 'space-y-2 text-sm leading-relaxed text-background/65'
 const inactiveSocialClass =
-  'flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/45'
+  'flex h-9 w-9 items-center justify-center rounded-full text-background/55 transition-colors hover:bg-background/10 hover:text-background'
 
 export function Footer() {
   return (
-    <footer className="relative bg-foreground py-16 text-background sm:py-20">
+    <footer id="site-footer" className="relative border-t border-background/10 bg-foreground py-12 text-background sm:py-14 lg:py-16">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 xl:grid-cols-4 xl:gap-8">
-          <section aria-labelledby="footer-brand">
-            <h2 id="footer-brand" className="mb-4 font-bagel text-3xl tracking-wider">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-12 xl:grid-cols-[1.25fr_0.8fr_1.15fr_1fr] xl:gap-x-16">
+          <section aria-labelledby="footer-brand" className="lg:row-span-2 xl:row-span-1">
+            <h2 id="footer-brand" className="font-bagel text-3xl tracking-wider">
               VEXNOVA LABS
             </h2>
-            <p className="mb-6 max-w-sm leading-relaxed text-background/70">
-              Computer and network support, business systems, websites, automation, training, and AI workflow audits.
-            </p>
-            <div className="flex flex-wrap items-center gap-3" aria-label="Social profiles">
+            <div className="mt-7 flex flex-wrap items-center gap-2" aria-label="Social profiles">
               <a
                 href="https://wa.me/254798303978"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
                 title="WhatsApp"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/50 text-[#25D366] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#25D366]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#25D366] transition-colors hover:bg-[#25D366]/10"
               >
                 <SiWhatsapp size={19} aria-hidden="true" />
               </a>
@@ -50,7 +49,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Instagram"
                 title="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4405F]/50 text-[#E4405F] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#E4405F]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#E4405F] transition-colors hover:bg-[#E4405F]/10"
               >
                 <SiInstagram size={19} aria-hidden="true" />
               </a>
@@ -64,14 +63,13 @@ export function Footer() {
                 <SiYoutube size={20} aria-hidden="true" />
               </span>
             </div>
-            <p className="mt-3 text-xs text-background/45">Dimmed profiles are not linked yet.</p>
           </section>
 
           <nav aria-labelledby="footer-navigation">
-            <h3 id="footer-navigation" className="mb-5 text-sm font-bold uppercase tracking-wider text-background/90">
+            <h3 id="footer-navigation" className={columnHeadingClass}>
               Explore
             </h3>
-            <ul className="space-y-3 text-sm text-background/70">
+            <ul className={linkListClass}>
               <li><a href="#hero" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Home</a></li>
               <li><a href="#about" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">About</a></li>
               <li><a href="#services" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Services</a></li>
@@ -80,31 +78,31 @@ export function Footer() {
           </nav>
 
           <section aria-labelledby="footer-confirmed">
-            <h3 id="footer-confirmed" className="mb-5 text-sm font-bold uppercase tracking-wider text-background/90">
+            <h3 id="footer-confirmed" className={columnHeadingClass}>
               Available services
             </h3>
-            <ul className="space-y-3 text-sm leading-relaxed text-background/75">
+            <ul className={linkListClass}>
               {confirmedServices.map((service) => <li key={service}>{service}</li>)}
             </ul>
           </section>
 
           <section aria-labelledby="footer-emerging">
-            <h3 id="footer-emerging" className="mb-5 text-sm font-bold uppercase tracking-wider text-background/90">
+            <h3 id="footer-emerging" className={columnHeadingClass}>
               Emerging solutions
             </h3>
-            <p className="mb-4 text-sm leading-relaxed text-background/55">
+            <p className="mb-3 max-w-xs text-sm leading-relaxed text-background/45">
               Areas we can scope and develop with you.
             </p>
-            <ul className="space-y-3 text-sm leading-relaxed text-background/65">
+            <ul className={linkListClass}>
               {emergingSolutions.map((solution) => <li key={solution}>{solution}</li>)}
             </ul>
           </section>
         </div>
 
-        <div className="mt-14 border-t border-background/20 pt-6 sm:mt-16 sm:pt-8">
+        <div className="mt-12 border-t border-background/15 pt-6 sm:mt-14 sm:pt-7">
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-            <p className="text-sm text-background/60">© 2026 VEXNOVA LABS. All rights reserved.</p>
-            <nav aria-label="Legal information" className="flex items-center gap-6 text-sm text-background/60">
+            <p className="text-xs text-background/45">© 2026 VEXNOVA LABS. All rights reserved.</p>
+            <nav aria-label="Legal information" className="flex items-center gap-6 text-xs text-background/50">
               <a href="/privacy" className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Privacy</a>
               <a href="/terms" className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Terms</a>
             </nav>
