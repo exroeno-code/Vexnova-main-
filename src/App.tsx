@@ -1,39 +1,52 @@
+import { lazy, Suspense } from 'react'
 import { Hero } from './components/Hero'
-import { Portfolio } from './components/Portfolio'
-import { Awards } from './components/Awards'
-import { About } from './components/About'
-import { Services } from './components/Services'
-import { Team } from './components/Team'
-import { Contact } from './components/Contact'
+import { DeferredSection } from './components/DeferredSection'
 import { Footer } from './components/Footer'
-import { ResetPassword } from './components/ResetPassword'
+
+const Portfolio = lazy(() => import('./components/Portfolio').then(({ Portfolio }) => ({ default: Portfolio })))
+const Awards = lazy(() => import('./components/Awards').then(({ Awards }) => ({ default: Awards })))
+const About = lazy(() => import('./components/About').then(({ About }) => ({ default: About })))
+const Services = lazy(() => import('./components/Services').then(({ Services }) => ({ default: Services })))
+const Team = lazy(() => import('./components/Team').then(({ Team }) => ({ default: Team })))
+const Contact = lazy(() => import('./components/Contact').then(({ Contact }) => ({ default: Contact })))
+const ResetPassword = lazy(() => import('./components/ResetPassword').then(({ ResetPassword }) => ({ default: ResetPassword })))
+const NotFound = lazy(() => import('./pages/NotFound'))
+
+function RouteLoading() {
+  return <main className="min-h-screen bg-background" role="status" aria-live="polite">Loading…</main>
+}
 
 export default function App() {
-  if (window.location.pathname === '/reset-password') return <ResetPassword />
+  if (window.location.pathname === '/reset-password') {
+    return <Suspense fallback={<RouteLoading />}><ResetPassword /></Suspense>
+  }
+  if (window.location.pathname !== '/') {
+    return <Suspense fallback={<RouteLoading />}><NotFound /></Suspense>
+  }
   return (
     <div className="min-h-screen bg-background text-foreground" style={{ overflow: 'visible' }}>
       <main className="relative" role="main" style={{ overflow: 'visible' }}>
         <section id="hero" aria-label="Hero section">
           <Hero />
         </section>
-        <section id="portfolio" aria-label="Portfolio section">
+        <DeferredSection id="portfolio" label="Portfolio section" estimatedHeight={720}>
           <Portfolio />
-        </section>
-        <section id="awards" aria-label="Awards section">
+        </DeferredSection>
+        <DeferredSection id="awards" label="Awards section" estimatedHeight={640}>
           <Awards />
-        </section>
-        <section id="about" aria-label="About section">
+        </DeferredSection>
+        <DeferredSection id="about" label="About section" estimatedHeight={760}>
           <About />
-        </section>
-        <section id="services" aria-label="Services section">
+        </DeferredSection>
+        <DeferredSection id="services" label="Services section" estimatedHeight={1100}>
           <Services />
-        </section>
-        <section id="team" aria-label="Team section" style={{ overflow: 'visible', height: 'auto', minHeight: '0', maxHeight: 'none' }}>
+        </DeferredSection>
+        <DeferredSection id="team" label="Team section" estimatedHeight={900} reserveHeightWithPadding>
           <Team />
-        </section>
-        <section id="contact" aria-label="Contact section">
+        </DeferredSection>
+        <DeferredSection id="contact" label="Contact section" estimatedHeight={680}>
           <Contact />
-        </section>
+        </DeferredSection>
       </main>
       <Footer />
     </div>

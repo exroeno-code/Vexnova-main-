@@ -5,7 +5,7 @@ import { Button } from './ui/button'
 
 export function Portfolio() {
   return (
-    <section id="portfolio" className="relative py-32 bg-background">
+    <section className="relative py-32 bg-background">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-20">
@@ -38,6 +38,7 @@ export function Portfolio() {
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
+                  loading="lazy"
                   className="w-full h-full rounded-t-3xl"
                 />
               </div>

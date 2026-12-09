@@ -7,7 +7,10 @@ import { lovable } from '@/integrations/lovable'
 import { Button } from './ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover'
 
-export function Account() {
+type AccountProps = { initiallyOpen?: boolean }
+
+export function Account({ initiallyOpen = false }: AccountProps) {
+  const [isOpen, setIsOpen] = useState(initiallyOpen)
   const [user, setUser] = useState<User | null>(null)
   const [ready, setReady] = useState(false)
   const [mode, setMode] = useState<'signin' | 'register' | 'forgot'>('signin')
@@ -71,7 +74,7 @@ export function Account() {
   }
 
   return (
-    <Popover>
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
         <button type="button" aria-label="Account" className="glass-effect p-3 rounded-full text-background hover:opacity-80 gentle-animation cursor-pointer shrink-0">
           <UserRound className="w-4 h-4" aria-hidden="true" />

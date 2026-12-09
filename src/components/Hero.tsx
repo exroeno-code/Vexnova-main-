@@ -1,15 +1,33 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Volume2, VolumeX, Menu, X } from 'lucide-react'
-import { useState, useRef, useEffect } from 'react'
-import { Account } from './Account'
+import { LazyMotion, m as motion } from 'framer-motion'
+import { Volume2, VolumeX, Menu, X, UserRound } from 'lucide-react'
+import { lazy, Suspense, useCallback, useState, useRef, useEffect } from 'react'
+
+const LazyAccount = lazy(() => import('./Account').then(({ Account }) => ({ default: Account })))
+const loadMotionFeatures = () => import('./heroMotionFeatures').then(({ default: features }) => features)
 
 export function Hero() {
   const [isMuted, setIsMuted] = useState(true)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [accountRequested, setAccountRequested] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
+
+  const startVideo = useCallback(() => {
+    const video = videoRef.current
+    const source = video?.querySelector('source')
+    if (!video || !source) return
+
+    if (!source.hasAttribute('src')) {
+      const deferredSrc = source.dataset.src
+      if (!deferredSrc) return
+      source.src = deferredSrc
+      video.load()
+    }
+
+    if (video.paused) void video.play().catch(() => undefined)
+  }, [])
 
   // Scroll detection
   useEffect(() => {
@@ -22,39 +40,43 @@ export function Hero() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Ensure video is muted immediately on load to prevent any audio
+  // Load the large background video after first paint, unless motion/data saving is preferred.
   useEffect(() => {
-    if (videoRef.current) {
-      console.log('Video element found, setting up...')
-      videoRef.current.volume = 0
-      videoRef.current.muted = true
-      videoRef.current.defaultMuted = true
-      
-      // Add event listeners for debugging
-      videoRef.current.addEventListener('loadstart', () => console.log('Video: loadstart'))
-      videoRef.current.addEventListener('loadedmetadata', () => console.log('Video: loadedmetadata'))
-      videoRef.current.addEventListener('canplay', () => console.log('Video: canplay'))
-      videoRef.current.addEventListener('playing', () => console.log('Video: playing'))
-      videoRef.current.addEventListener('error', (e) => console.error('Video error:', e))
-      
-      // Force mute on play
-      videoRef.current.addEventListener('play', () => {
-        if (videoRef.current) {
-          console.log('Video play event fired')
-          videoRef.current.muted = isMuted
-          videoRef.current.volume = isMuted ? 0 : 0.7
-        }
-      })
-      
-      // Try to play the video
-      const playPromise = videoRef.current.play()
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => console.log('Video autoplay successful'))
-          .catch(error => console.error('Video autoplay failed:', error))
-      }
+    const video = videoRef.current
+    if (!video) return
+
+    video.volume = 0
+    video.muted = true
+    video.defaultMuted = true
+
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string }
+    }).connection
+    const reducedData = connection?.saveData || connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g'
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || reducedData) return
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number
+      cancelIdleCallback?: (handle: number) => void
     }
-  }, [])
+    let idleHandle: number | undefined
+    let delayedLoadTimer: number | undefined
+    const scheduleAfterLoad = () => {
+      delayedLoadTimer = window.setTimeout(() => {
+        if (idleWindow.requestIdleCallback) idleHandle = idleWindow.requestIdleCallback(startVideo, { timeout: 2500 })
+        else startVideo()
+      }, 1800)
+    }
+
+    if (document.readyState === 'complete') scheduleAfterLoad()
+    else window.addEventListener('load', scheduleAfterLoad, { once: true })
+
+    return () => {
+      window.removeEventListener('load', scheduleAfterLoad)
+      if (idleHandle !== undefined) idleWindow.cancelIdleCallback?.(idleHandle)
+      if (delayedLoadTimer !== undefined) window.clearTimeout(delayedLoadTimer)
+    }
+  }, [startVideo])
 
   // Update video mute state when isMuted changes
   useEffect(() => {
@@ -62,19 +84,16 @@ export function Hero() {
       videoRef.current.muted = isMuted
       videoRef.current.volume = isMuted ? 0 : 0.7
     }
-  }, [isMuted])
+    if (!isMuted) startVideo()
+  }, [isMuted, startVideo])
 
   // Handle body scroll lock when mobile menu is open
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
-    }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : ''
 
-    // Cleanup on unmount
     return () => {
-      document.body.style.overflow = 'unset'
+      document.body.style.overflow = previousOverflow
     }
   }, [isMobileMenuOpen])
 
@@ -98,17 +117,20 @@ export function Hero() {
 
 
   return (
+    <LazyMotion features={loadMotionFeatures} strict>
     <div className="relative h-screen w-full overflow-hidden bg-black">
       {/* MASSIVE VIDEO - Takes up 95% of space */}
       <video
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover scale-110"
-        autoPlay
+        poster="/hero-poster.webp"
+        preload="none"
         muted
         loop
         playsInline
+        aria-hidden="true"
       >
-        <source src="https://mojli.s3.us-east-2.amazonaws.com/Mojli+Website+upscaled+(12mb).webm" type="video/webm" />
+        <source data-src="https://mojli.s3.us-east-2.amazonaws.com/Mojli+Website+upscaled+(12mb).webm" type="video/webm" />
         Your browser does not support the video tag.
       </video>
 
@@ -174,14 +196,30 @@ export function Hero() {
 
             {/* Right Side - Video Controls + CTA + Mobile Menu */}
             <div className="flex items-center gap-2 sm:gap-3 relative">
-              <Account />
+              {accountRequested ? (
+                <Suspense fallback={<button type="button" disabled aria-label="Loading account" className="glass-effect p-3 rounded-full text-background shrink-0"><UserRound className="w-4 h-4" aria-hidden="true" /></button>}>
+                  <LazyAccount initiallyOpen />
+                </Suspense>
+              ) : (
+                <button
+                  type="button"
+                  aria-label="Account"
+                  onClick={() => setAccountRequested(true)}
+                  className="glass-effect p-3 rounded-full text-background hover:opacity-80 gentle-animation cursor-pointer shrink-0"
+                >
+                  <UserRound className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
               {/* Video Controls with Sound On indicator */}
               <div className="relative">
                 <button
+                  type="button"
+                  aria-label={isMuted ? 'Turn video sound on' : 'Mute video'}
+                  aria-pressed={!isMuted}
                   onClick={() => setIsMuted(!isMuted)}
                   className="glass-effect p-3 rounded-full text-white hover:bg-white/20 gentle-animation cursor-pointer"
                 >
-                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                  {isMuted ? <VolumeX className="w-4 h-4" aria-hidden="true" /> : <Volume2 className="w-4 h-4" aria-hidden="true" />}
                 </button>
                 
                 {/* Sound On indicator - only show when muted */}
@@ -208,10 +246,13 @@ export function Hero() {
 
               {/* Mobile Hamburger Menu Button */}
               <button
+                type="button"
+                aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="md:hidden glass-effect p-3 rounded-full text-white hover:bg-white/20 active:bg-white/30 gentle-animation cursor-pointer z-[120] relative"
               >
-                {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {isMobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
               </button>
             </div>
           </div>
@@ -231,21 +272,26 @@ export function Hero() {
       )}
 
       {/* Mobile Menu Panel */}
+      {isMobileMenuOpen && (
       <motion.div
         initial={{ x: '100%' }}
-        animate={{ x: isMobileMenuOpen ? '0%' : '100%' }}
+        animate={{ x: '0%' }}
         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
         className="md:hidden fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-black/90 backdrop-blur-xl border-l border-white/10 z-[90] mobile-menu-panel pointer-events-auto"
+        role="navigation"
+        aria-label="Mobile navigation"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-col h-full">
           {/* Close Button at the top */}
           <div className="flex justify-end p-4">
             <button
+              type="button"
+              aria-label="Close navigation menu"
               onClick={() => setIsMobileMenuOpen(false)}
               className="glass-effect p-3 rounded-full text-white hover:bg-white/20 active:bg-white/30 gentle-animation cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
           
@@ -305,6 +351,7 @@ export function Hero() {
           </div>
         </div>
       </motion.div>
+      )}
 
 
 
@@ -328,5 +375,6 @@ export function Hero() {
 
 
     </div>
+    </LazyMotion>
   )
 }

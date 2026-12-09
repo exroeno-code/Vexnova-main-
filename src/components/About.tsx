@@ -3,58 +3,45 @@
 import { useEffect, useState } from 'react'
 import storyboardImage from '@/assets/storyboard-image.avif'
 
+type ProcessStep = {
+  number: string
+  title: string
+  description: string
+  color: 'accent-blue' | 'accent-emerald' | 'accent-purple'
+}
+
+const processSteps: ProcessStep[] = [
+  { number: '01', title: 'Choose a Service', description: 'Explore the catalogue and check availability', color: 'accent-blue' },
+  { number: '02', title: 'Describe Your Need', description: 'Tell us your goals and current setup', color: 'accent-emerald' },
+  { number: '03', title: 'Discuss the Scope', description: 'Review requirements, access, and next steps', color: 'accent-purple' },
+  { number: '04', title: 'Agree the Proposal', description: 'Confirm deliverables, fees, and responsibilities', color: 'accent-blue' },
+  { number: '05', title: 'Review & Handover', description: 'Check the agreed work and handover materials', color: 'accent-purple' },
+]
+
+const processStepBorders: Record<ProcessStep['color'], string> = {
+  'accent-blue': 'border-accent-blue',
+  'accent-emerald': 'border-accent-emerald',
+  'accent-purple': 'border-accent-purple',
+}
+
 export function About() {
   const [activeFrame, setActiveFrame] = useState(-1)
   const [animationStarted, setAnimationStarted] = useState(false)
 
-  const processSteps = [
-    {
-      number: "01",
-      title: "Choose a Service",
-      description: "Explore the catalogue and check availability",
-      color: "accent-blue"
-    },
-    {
-      number: "02", 
-      title: "Describe Your Need",
-      description: "Tell us your goals and current setup",
-      color: "accent-emerald"
-    },
-    {
-      number: "03",
-      title: "Discuss the Scope",
-      description: "Review requirements, access, and next steps",
-      color: "accent-purple"
-    },
-    {
-      number: "04",
-      title: "Agree the Proposal",
-      description: "Confirm deliverables, fees, and responsibilities",
-      color: "accent-blue"
-    },
-    {
-      number: "05",
-      title: "Review & Handover",
-      description: "Check the agreed work and handover materials",
-      color: "accent-purple"
-    }
-  ]
-
   useEffect(() => {
-    // Start film animation after a 3 second pause
-    setTimeout(() => {
+    const timers: ReturnType<typeof setTimeout>[] = []
+    timers.push(setTimeout(() => {
       setAnimationStarted(true)
       processSteps.forEach((_, index) => {
-        setTimeout(() => {
-          setActiveFrame(index)
-         
-        }, index * 2000 + 1000) // Ultra slow: Start after 24s, then every 72s
+        timers.push(setTimeout(() => setActiveFrame(index), index * 2000 + 1000))
       })
-    }, 3000) // 3 second pause after section loads
+    }, 3000))
+
+    return () => timers.forEach(clearTimeout)
   }, [])
 
   return (
-    <section id="about" className="relative py-20 bg-background overflow-hidden">
+    <section className="relative py-20 bg-background overflow-hidden">
       
       {/* Cinematic Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-card/20 to-background" />
@@ -151,7 +138,7 @@ export function About() {
                     key={step.number}
                     className={`flex-shrink-0 w-80 h-52 bg-background rounded-lg border-4 ${
                       activeFrame >= index 
-                        ? `border-${step.color}` 
+                        ? processStepBorders[step.color]
                         : 'border-gray-600'
                     }`}
                     style={{
@@ -210,7 +197,7 @@ export function About() {
                     key={`duplicate-${step.number}`}
                     className={`flex-shrink-0 w-80 h-52 bg-background rounded-lg border-4 ${
                       activeFrame >= index 
-                        ? `border-${step.color}` 
+                        ? processStepBorders[step.color]
                         : 'border-gray-600'
                     }`}
                     style={{
