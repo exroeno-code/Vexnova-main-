@@ -3,109 +3,110 @@
 import { FaLinkedinIn } from 'react-icons/fa6'
 import { SiInstagram, SiWhatsapp, SiX, SiYoutube } from 'react-icons/si'
 
+const confirmedServices = [
+  'Computer Setup',
+  'Network Installation',
+  'Computer & Network Repairs',
+  'AI Workflow Audit',
+]
+
+const futureIdeas = [
+  'Business Systems',
+  'Payments & Financial Systems',
+  'Websites & Automation',
+  'Training & Education',
+  'AI, VR/AR Concepts',
+]
+
+const inactiveSocialClass =
+  'flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/45'
+
 export function Footer() {
-  const aiTools = [
-    'Computer Setup',
-    'Network Installation',
-    'Computer & Network Repairs',
-    'AI Workflow Audit',
-    'Business Systems',
-    'Payments & Financial Systems',
-    'Websites & Automation',
-    'Training & Education',
-    'AI, VR/AR Concepts'
-  ]
-
   return (
-    <footer className="relative py-20 bg-foreground text-background">
+    <footer className="relative bg-foreground py-16 text-background sm:py-20">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
-          {/* Logo and Description */}
-          <div className="col-span-1 md:col-span-4">
-            <div>
-              <div className="font-bagel text-background text-3xl tracking-wider mb-4">
-                VEXNOVA LABS
-              </div>
-              <p className="text-background/70 leading-relaxed mb-6">
-                Computer and network support, business systems, websites, automation, training, and AI workflow audits.
-              </p>
-              <div className="flex items-center flex-wrap gap-6">
-                <a href="#hero">Home</a>
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#contact">Contact</a>
-              </div>
-              <div className="mt-6 flex items-center gap-3" role="group" aria-label="Social media platforms">
-                <a
-                  href="https://wa.me/254798303978"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  title="WhatsApp"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/50 text-[#25D366] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#25D366]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none"
-                >
-                  <SiWhatsapp size={19} aria-hidden="true" />
-                </a>
-                <a
-                  href="https://www.instagram.com/vexnova.labs/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  title="Instagram"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4405F]/50 text-[#E4405F] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#E4405F]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none"
-                >
-                  <SiInstagram size={19} aria-hidden="true" />
-                </a>
-                <span aria-label="X" title="X" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-white/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none">
-                  <SiX size={17} aria-hidden="true" />
-                </span>
-                <span aria-label="LinkedIn" title="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0A66C2]/50 text-[#0A66C2] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#0A66C2]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none">
-                  <FaLinkedinIn size={18} aria-hidden="true" />
-                </span>
-                <span aria-label="YouTube" title="YouTube" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FF0000]/50 text-[#FF0000] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#FF0000]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none">
-                  <SiYoutube size={20} aria-hidden="true" />
-                </span>
-              </div>
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <section aria-labelledby="footer-brand">
+            <h2 id="footer-brand" className="mb-4 font-bagel text-3xl tracking-wider">
+              VEXNOVA LABS
+            </h2>
+            <p className="mb-6 max-w-sm leading-relaxed text-background/70">
+              Computer and network support, business systems, websites, automation, training, and AI workflow audits.
+            </p>
+            <div className="flex flex-wrap items-center gap-3" aria-label="Social profiles">
+              <a
+                href="https://wa.me/254798303978"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/50 text-[#25D366] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#25D366]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none"
+              >
+                <SiWhatsapp size={19} aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.instagram.com/vexnova.labs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4405F]/50 text-[#E4405F] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#E4405F]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none"
+              >
+                <SiInstagram size={19} aria-hidden="true" />
+              </a>
+              <span role="img" aria-label="X profile link not configured" title="X profile link not configured" className={inactiveSocialClass}>
+                <SiX size={17} aria-hidden="true" />
+              </span>
+              <span role="img" aria-label="LinkedIn profile link not configured" title="LinkedIn profile link not configured" className={inactiveSocialClass}>
+                <FaLinkedinIn size={18} aria-hidden="true" />
+              </span>
+              <span role="img" aria-label="YouTube profile link not configured" title="YouTube profile link not configured" className={inactiveSocialClass}>
+                <SiYoutube size={20} aria-hidden="true" />
+              </span>
             </div>
-          </div>
+            <p className="mt-3 text-xs text-background/45">Dimmed profiles are not linked yet.</p>
+          </section>
 
-          {/* Tools We Use Section */}
-          <div className="col-span-1 md:col-span-8">
-            <div>
-              <h4 className="font-black text-2xl text-background mb-4">SERVICES & IDEAS</h4>
-              
-              {/* AI Tools Description */}
-              <p className="text-background/70 text-base mb-8 leading-relaxed">
-                Computer Setup, Network Installation, Repairs, and AI Workflow Audit are confirmed launch services. Other offerings are available to discuss or future concepts; inclusion is not a promise of readiness.
-              </p>
-              
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                {aiTools.map((tool, index) => (
-                  <div
-                    key={tool}
-                    className="text-background/80 hover:text-background gentle-animation text-sm font-medium"
-                  >
-                    {tool}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <nav aria-labelledby="footer-navigation">
+            <h3 id="footer-navigation" className="mb-5 text-sm font-bold uppercase tracking-wider text-background/90">
+              Explore
+            </h3>
+            <ul className="space-y-3 text-sm text-background/70">
+              <li><a href="#hero" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Home</a></li>
+              <li><a href="#about" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">About</a></li>
+              <li><a href="#services" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Services</a></li>
+              <li><a href="#contact" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Contact</a></li>
+            </ul>
+          </nav>
+
+          <section aria-labelledby="footer-confirmed">
+            <h3 id="footer-confirmed" className="mb-5 text-sm font-bold uppercase tracking-wider text-background/90">
+              Available services
+            </h3>
+            <ul className="space-y-3 text-sm leading-relaxed text-background/75">
+              {confirmedServices.map((service) => <li key={service}>{service}</li>)}
+            </ul>
+          </section>
+
+          <section aria-labelledby="footer-ideas">
+            <h3 id="footer-ideas" className="mb-5 text-sm font-bold uppercase tracking-wider text-background/90">
+              Future ideas
+            </h3>
+            <p className="mb-4 text-sm leading-relaxed text-background/55">
+              These are areas to discuss or develop, not confirmed launch services.
+            </p>
+            <ul className="space-y-3 text-sm leading-relaxed text-background/65">
+              {futureIdeas.map((idea) => <li key={idea}>{idea}</li>)}
+            </ul>
+          </section>
         </div>
 
-        {/* Bottom Bar - Simplified */}
-        <div className="border-t border-background/20 pt-8 mt-16">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="text-sm text-background/70">
-              © 2026 VEXNOVA LABS. All rights reserved.
-            </div>
-            <nav aria-label="Legal information" className="flex items-center gap-6 text-sm text-background/70">
-              <a href="/privacy" className="underline-offset-4 hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-                Privacy
-              </a>
-              <a href="/terms" className="underline-offset-4 hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-                Terms
-              </a>
+        <div className="mt-14 border-t border-background/20 pt-6 sm:mt-16 sm:pt-8">
+          <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+            <p className="text-sm text-background/60">© 2026 VEXNOVA LABS. All rights reserved.</p>
+            <nav aria-label="Legal information" className="flex items-center gap-6 text-sm text-background/60">
+              <a href="/privacy" className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Privacy</a>
+              <a href="/terms" className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Terms</a>
             </nav>
           </div>
         </div>
