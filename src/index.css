@@ -7,6 +7,9 @@
 
 :root {
   --font-size: 16px;
+  --google-button-background: 0 0% 100%;
+  --google-button-foreground: 0 0% 12.2%;
+  --google-button-border: 140 1.3% 46.1%;
   --background: #ffffff;
   --foreground: #0a0a0a;
   --card: #fafafa;
@@ -571,5 +574,12 @@ html {
 @media (min-width: 2560px) {
   .video-container video {
     object-position: center center;
+  }
+}
+@layer components {
+  .google-account-button, .google-account-button:hover {
+    background: hsl(var(--google-button-background));
+    color: hsl(var(--google-button-foreground));
+    border-color: hsl(var(--google-button-border));
   }
 }
