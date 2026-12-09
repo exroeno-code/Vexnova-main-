@@ -42,20 +42,20 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
                   title="WhatsApp"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/80 transition-colors hover:border-background/50 hover:text-background"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/50 text-[#25D366] transition-colors hover:bg-[#25D366]/10"
                 >
                   <SiWhatsapp size={19} aria-hidden="true" />
                 </a>
-                <span aria-label="Instagram" title="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/80">
+                <span aria-label="Instagram" title="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4405F]/50 text-[#E4405F]">
                   <SiInstagram size={19} aria-hidden="true" />
                 </span>
-                <span aria-label="X" title="X" className="flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/80">
+                <span aria-label="X" title="X" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white">
                   <SiX size={17} aria-hidden="true" />
                 </span>
-                <span aria-label="LinkedIn" title="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/80">
+                <span aria-label="LinkedIn" title="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0A66C2]/50 text-[#0A66C2]">
                   <FaLinkedinIn size={18} aria-hidden="true" />
                 </span>
-                <span aria-label="YouTube" title="YouTube" className="flex h-10 w-10 items-center justify-center rounded-full border border-background/20 text-background/80">
+                <span aria-label="YouTube" title="YouTube" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FF0000]/50 text-[#FF0000]">
                   <SiYoutube size={20} aria-hidden="true" />
                 </span>
               </div>
