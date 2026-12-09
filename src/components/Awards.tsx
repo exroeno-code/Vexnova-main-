@@ -1,39 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import minimalBestFilm from '../assets/minimal-best-film.png'
-import minimalAudienceChoice from '../assets/minimal-audience-choice.png'
-import minimalInnovation from '../assets/minimal-innovation.png'
-import minimalDirectorsChoice from '../assets/minimal-directors-choice.png'
-import minimalExcellence from '../assets/minimal-excellence.png'
-import minimalRisingTalent from '../assets/minimal-rising-talent.png'
+import { Monitor, Network, Wrench, ScanSearch } from 'lucide-react'
 
 export function Awards() {
   const awards = [
-    {
-      image: minimalBestFilm,
-      delay: "0s"
-    },
-    {
-      image: minimalAudienceChoice,
-      delay: "0.5s"
-    },
-    {
-      image: minimalInnovation,
-      delay: "1s"
-    },
-    {
-      image: minimalDirectorsChoice,
-      delay: "1.5s"
-    },
-    {
-      image: minimalExcellence,
-      delay: "2s"
-    },
-    {
-      image: minimalRisingTalent,
-      delay: "2.5s"
-    }
+    { title: 'Computer Setup', icon: Monitor, delay: '0s' },
+    { title: 'Network Installation', icon: Network, delay: '0.5s' },
+    { title: 'Repairs', icon: Wrench, delay: '1s' },
+    { title: 'AI Workflow Audit', icon: ScanSearch, delay: '1.5s' }
   ]
 
   return (
@@ -51,17 +25,17 @@ export function Awards() {
           <div className="inline-flex items-center gap-3 mb-6">
             <div className="w-3 h-3 bg-accent-purple rounded-full animate-pulse" />
             <span className="text-sm font-semibold text-muted-foreground">
-              Recognition & Achievement
+              Confirmed Launch Services
             </span>
             <div className="w-3 h-3 bg-accent-blue rounded-full animate-pulse" />
           </div>
           
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-6 text-foreground">
-            Awards & Recognition
+            Available Now
           </h2>
           
           <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            Celebrated excellence in AI-powered film production
+            Start with these four confirmed services. Scope, fees, and timing are agreed for each request.
           </p>
         </div>
 
@@ -82,21 +56,17 @@ export function Awards() {
                   
                   {/* Floating Award Display */}
                   <div className={`relative p-6 rounded-2xl border shadow-md transition-all duration-500 hover:scale-105 ${
-                    index === 2 || index === 3 ? 'bg-gray-800 border-gray-700' : 'bg-background border-border'
+                    'bg-background border-border'
                   }`}
                        style={{ 
                          boxShadow: '0 8px 24px rgba(0,0,0,0.08)'
                        }}>
                     
                     {/* Award Image */}
-                    <img 
-                      src={award.image}
-                      alt="Film Festival Award Laurel"
-                      className="w-full h-auto max-w-48 mx-auto"
-                      style={{
-                        filter: 'contrast(1.02) saturate(1.1)',
-                      }}
-                    />
+                    <award.icon className="w-24 h-24 mx-auto text-foreground mb-6" strokeWidth={1} />
+                    <h3 className="text-xl font-bold text-foreground">{award.title}</h3>
+                    <p className="text-sm text-muted-foreground mt-2">Available now</p>
+                    <a href="#contact" className="inline-block mt-4 text-foreground underline underline-offset-4">Ask about this service</a>
                     
 
                   </div>

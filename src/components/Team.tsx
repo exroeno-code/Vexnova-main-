@@ -12,64 +12,64 @@ import leoPhoto from '../assets/team-member-7.png'
 export function Team() {
   const wantedCriminals = [
     {
-      name: "Marcus 'The Pixel Bandit'",
-      crime: "ARMED CREATIVE ROBBERY",
-      bounty: "$8,500",
-      description: "Notorious for stealing ordinary footage and transforming it into extraordinary visual experiences. Approach with caution - carries dangerous levels of creative vision and technical expertise.",
+      name: "AI Assistant",
+      crime: "FUTURE CONCEPT",
+      bounty: "Idea / future concept",
+      description: "Explore an AI assistant concept. This is not a usable product.",
       image: marcusPhoto,
       rotation: 'rotate-3',
       mustacheStyle: "artistic"
     },
     {
-      name: "Sofia 'The Frame Thief'",
-      crime: "GRAND THEFT OF IMAGINATION",
-      bounty: "$6,200",
-      description: "Wanted for stealing impossible creative briefs and turning them into award-winning masterpieces. Armed with strategic thinking and dangerous levels of project management skills.",
+      name: "VR/AR Training & Testing",
+      crime: "FUTURE CONCEPT",
+      bounty: "Idea / future concept",
+      description: "Explore immersive training, testing, and analytics concepts.",
       image: sofiaPhoto,
       rotation: 'rotate-2',
       mustacheStyle: "handlebar"
     },
     {
-      name: "Jake 'The Render Rogue'",
-      crime: "MASTERMINDING TECHNICAL HEISTS",
-      bounty: "$11,800",
-      description: "Ringleader of rendering crimes, orchestrating elaborate computational operations. Wanted for leading sophisticated processing schemes that push hardware beyond its limits.",
+      name: "AI Product & Sales Testing",
+      crime: "FUTURE CONCEPT",
+      bounty: "Idea / future concept",
+      description: "Explore AI-powered testing concepts; scope and readiness are unconfirmed.",
       image: jakePhoto,
       rotation: 'rotate-2',
       mustacheStyle: "thick"
     },
     {
-      name: "Maya 'The Code Crusher'",
-      crime: "DIGITAL WIZARDRY & ALGORITHM SORCERY",
-      bounty: "$9,300",
-      description: "Wanted for conjuring flawless code from chaotic requirements using forbidden programming magic. Known to transform complex problems into elegant solutions with mysterious technical powers.",
+      name: "Trading Platform / Broker",
+      crime: "FUTURE CONCEPT",
+      bounty: "Idea / future concept",
+      description: "Feasibility concept only, subject to legal and regulatory review.",
       image: mayaPhoto,
       rotation: '-rotate-2',
       mustacheStyle: "curly"
     },
     {
-      name: "Connor 'The Digital Desperado'",
-      crime: "PRODUCTION WITH INTENT TO AMAZE",
-      bounty: "$13,700",
-      description: "Mastermind behind revolutionary content creation operations. Wanted for disrupting traditional production methods and making competitors question their entire approach.",
+      name: "Hotel & Hospital AI",
+      crime: "FUTURE CONCEPT",
+      bounty: "Idea / future concept",
+      description: "Explore hotel-camera and hospital AI concepts, subject to privacy and technical review.",
       image: connorPhoto,
       rotation: 'rotate-1',
       mustacheStyle: "villainous"
     },
     {
-      name: "Zara 'The Motion Maverick'",
-      crime: "ANIMATION MANIPULATION & EFFECT FORGERY",
-      bounty: "$7,900",
-      description: "Notorious for crafting motion graphics so smooth they defy the laws of physics. Armed with After Effects mastery and a dangerous eye for kinetic perfection.",
+      name: "Phone Tracking & OS",
+      crime: "FUTURE CONCEPT",
+      bounty: "Idea / future concept",
+      description: "Anti-theft phone tracking and a simple phone operating system are exploratory ideas.",
       image: zaraPhoto,
       rotation: '-rotate-1',
       mustacheStyle: "artistic"
     },
     {
-      name: "Leo 'The Effect Enforcer'",
-      crime: "WANDERING VFX SYNTHESIS SCHEMES",
-      bounty: "$10,400",
-      description: "A nomadic visual effects outlaw who drifts from project to project, leaving behind a trail of jaw-dropping composites and impossible cinematic magic. Master of the digital realm.",
+      name: "Online Shop",
+      crime: "FUTURE CONCEPT",
+      bounty: "Idea / future concept",
+      description: "An online shop is a future concept, not an operational VEXNOVA LABS store.",
       image: leoPhoto,
       rotation: 'rotate-3',
       mustacheStyle: "handlebar"
@@ -122,18 +122,18 @@ export function Team() {
           <div className="inline-flex items-center gap-3 mb-6">
             <div className="w-3 h-3 bg-accent-emerald rounded-full animate-pulse" />
             <span className="text-sm font-semibold text-muted-foreground">
-              Meet the Outlaws
+              Explore Future Ideas
             </span>
             <div className="w-3 h-3 bg-accent-blue rounded-full animate-pulse" />
           </div>
           
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-8 text-foreground">
-            <span className="block mb-2">These people are</span>
-            <span className="block text-foreground">WANTED</span>
+            <span className="block mb-2">These ideas are</span>
+            <span className="block text-foreground">EXPLORATORY</span>
           </h2>
           
           <p className="text-2xl lg:text-3xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-            Highly skilled and creatively dangerous
+            Ideas, not live products. The illustrated characters are template artwork, not VEXNOVA LABS team members.
           </p>
         </div>
 
@@ -235,14 +235,14 @@ export function Team() {
 
                           <div className="p-6 text-center relative z-10">
                             
-                            {/* WANTED Header */}
+                            {/* EXPLORATORY Header */}
                             <div className="mb-4">
                               <h3 className="text-3xl font-black text-black mb-2"
                                   style={{ 
                                     fontFamily: 'serif',
                                     letterSpacing: '0.1em'
                                   }}>
-                                WANTED
+                                EXPLORATORY
                               </h3>
                               <div className="w-full h-0.5 bg-black mb-2" />
                             </div>
@@ -253,7 +253,7 @@ export function Team() {
                             }}>
                               <ImageWithFallback
                                 src={criminal.image}
-                                alt={criminal.name}
+                                alt="Illustrated character from the original template"
                                 className="w-full h-full object-cover rounded-sm"
                                 style={{
                                   filter: 'sepia(20%) contrast(105%) brightness(100%) hue-rotate(5deg) saturate(90%)'
@@ -273,7 +273,7 @@ export function Team() {
                             {/* Details */}
                             <div className="text-left space-y-2" style={{ fontFamily: 'serif' }}>
                               <div className="font-black text-lg text-black">{criminal.name}</div>
-                              <div className="font-bold text-red-600 text-base">BOUNTY: {criminal.bounty}</div>
+                              <div className="font-bold text-red-600 text-base">{criminal.bounty}</div>
                               <div className="text-sm text-gray-800 leading-relaxed bg-gray-50/50 p-3 border-l-2 border-black">
                                 {criminal.description}
                               </div>
@@ -323,14 +323,14 @@ export function Team() {
 
                           <div className="p-6 text-center relative z-10">
                             
-                            {/* WANTED Header */}
+                            {/* EXPLORATORY Header */}
                             <div className="mb-4">
                               <h3 className="text-3xl font-black text-black mb-2"
                                   style={{ 
                                     fontFamily: 'serif',
                                     letterSpacing: '0.1em'
                                   }}>
-                                WANTED
+                                EXPLORATORY
                               </h3>
                               <div className="w-full h-0.5 bg-black mb-2" />
                             </div>
@@ -341,7 +341,7 @@ export function Team() {
                             }}>
                               <ImageWithFallback
                                 src={criminal.image}
-                                alt={criminal.name}
+                                alt="Illustrated character from the original template"
                                 className="w-full h-full object-cover rounded-sm"
                                 style={{
                                   filter: 'sepia(20%) contrast(105%) brightness(100%) hue-rotate(5deg) saturate(90%)'
@@ -361,7 +361,7 @@ export function Team() {
                             {/* Details */}
                             <div className="text-left space-y-2" style={{ fontFamily: 'serif' }}>
                               <div className="font-black text-lg text-black">{criminal.name}</div>
-                              <div className="font-bold text-red-600 text-base">BOUNTY: {criminal.bounty}</div>
+                              <div className="font-bold text-red-600 text-base">{criminal.bounty}</div>
                               <div className="text-sm text-gray-800 leading-relaxed bg-gray-50/50 p-3 border-l-2 border-black">
                                 {criminal.description}
                               </div>

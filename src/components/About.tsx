@@ -10,32 +10,32 @@ export function About() {
   const processSteps = [
     {
       number: "01",
-      title: "Concept & Script",
-      description: "Scene‑by‑scene draft with dialogues and time‑codes",
+      title: "Choose a Service",
+      description: "Explore the catalogue and check availability",
       color: "accent-blue"
     },
     {
       number: "02", 
-      title: "Look & Storyboard",
-      description: "AI engine selection and visual testing",
+      title: "Describe Your Need",
+      description: "Tell us your goals and current setup",
       color: "accent-emerald"
     },
     {
       number: "03",
-      title: "AI Production",
-      description: "Motion tests and multi-variant generation",
+      title: "Discuss the Scope",
+      description: "Review requirements, access, and next steps",
       color: "accent-purple"
     },
     {
       number: "04",
-      title: "Post‑production",
-      description: "VFX, color grading, and audio mixing",
+      title: "Agree the Proposal",
+      description: "Confirm deliverables, fees, and responsibilities",
       color: "accent-blue"
     },
     {
       number: "05",
-      title: "Master Delivery",
-      description: "Multi-format export and secure transfer",
+      title: "Review & Handover",
+      description: "Check the agreed work and handover materials",
       color: "accent-purple"
     }
   ]
@@ -75,17 +75,17 @@ export function About() {
           <div className="inline-flex items-center gap-3 mb-6">
             <div className="w-3 h-3 bg-accent-emerald rounded-full animate-pulse" />
             <span className="text-sm font-semibold text-muted-foreground">
-              Behind the Scenes
+              About VEXNOVA LABS
             </span>
             <div className="w-3 h-3 bg-accent-blue rounded-full animate-pulse" />
           </div>
           
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-6 text-foreground">
-            How We Create Magic
+            From Your Need to a Clear Plan
           </h2>
           
           <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            Watch our process unfold frame by frame
+            VEXNOVA LABS brings computer and network services together with business systems, websites, automation, and AI workflow audits.
           </p>
         </div>
 
@@ -290,7 +290,7 @@ export function About() {
             {/* Quality */}
             <div className="flex items-center gap-3">
               <div className="w-2 h-2 bg-accent-purple rounded-full animate-pulse" style={{animationDelay: '1s'}} />
-              <span className="text-sm font-semibold text-foreground">Cinema Quality</span>
+              <span className="text-sm font-semibold text-foreground">Agreed Deliverables</span>
             </div>
           </div>
         </div>
@@ -299,7 +299,7 @@ export function About() {
         <div className="mt-20">
           <div className="text-center mb-8">
             <p className="text-muted-foreground">
-              A glimpse into our storyboard development process
+              Creative inspiration from the original template — not a VEXNOVA LABS project portfolio
             </p>
           </div>
           
@@ -317,7 +317,7 @@ export function About() {
               {/* Main gallery image */}
               <img 
                 src={storyboardImage}
-                alt="Collection of AI-generated video content thumbnails showcasing MOJJU's diverse output"
+                alt="Illustrative storyboard artwork retained from the original template"
                 className="w-full h-auto rounded-xl"
                 style={{
                   filter: 'contrast(1.05) saturate(1.1) brightness(0.95)'
@@ -334,7 +334,7 @@ export function About() {
             {/* Caption */}
             <div className="mt-6 text-center">
               <p className="text-sm text-muted-foreground italic">
-                "Diverse scenarios, characters, and styles — all generated through our AI pipeline"
+                "Illustrative artwork — retained to preserve the template’s visual character"
               </p>
             </div>
           </div>

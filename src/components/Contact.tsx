@@ -15,7 +15,7 @@ export function Contact() {
     setIsSubmitting(true)
     // Simulate submission — connect to a backend to actually send
     setTimeout(() => {
-      toast({ title: 'Message sent!', description: "We'll get back to you soon." })
+      toast({ title: 'Template preview only', description: 'This form is not connected. Please contact VEXNOVA LABS on WhatsApp.' })
       setFormData({ name: '', email: '', message: '' })
       setIsSubmitting(false)
     }, 1000)
@@ -29,18 +29,22 @@ export function Contact() {
           <div className="inline-flex items-center gap-3 mb-6">
             <div className="w-3 h-3 bg-accent-emerald rounded-full animate-pulse" />
             <span className="text-sm font-semibold text-muted-foreground">
-              Let's Create Together
+              Let's Discuss Your Needs
             </span>
             <div className="w-3 h-3 bg-accent-blue rounded-full animate-pulse" />
           </div>
           
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-8">
-            <span className="block mb-2">Ready to Light Up the Screen?</span>
+            <span className="block mb-2">Request a Service</span>
           </h2>
           
           <p className="text-2xl lg:text-3xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-            Tell us about your project and we'll get back to you with a plan to bring your vision to cinematic reality
+            Choose a service, describe what you need, and discuss scope and next steps with VEXNOVA LABS.
           </p>
+        </div>
+
+        <div className="text-center mb-8">
+          <a href="https://wa.me/254798303978" target="_blank" rel="noopener noreferrer" className="inline-block bg-foreground text-background rounded-xl px-8 py-4 font-semibold">WhatsApp VEXNOVA LABS · 0798303978</a>
         </div>
 
         {/* Contact Form */}
@@ -50,15 +54,15 @@ export function Contact() {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-xl font-black text-foreground mb-1">
-                    Get In Touch
+                    Contact VEXNOVA LABS
                   </h3>
                   <p className="text-muted-foreground">
-                    Fill out the form and we'll respond within 24 hours
+                    WhatsApp: 0798303978. The template form below is not connected yet.
                   </p>
                 </div>
                 <div className="hidden sm:flex items-center space-x-2">
                   <div className="w-3 h-3 bg-accent-emerald rounded-full" />
-                  <span className="text-sm text-muted-foreground font-medium">Available now</span>
+                  <span className="text-sm text-muted-foreground font-medium">WhatsApp enquiries</span>
                 </div>
               </div>
             </div>
@@ -107,7 +111,7 @@ export function Contact() {
                 disabled={isSubmitting}
                 className="w-full py-4 rounded-xl bg-foreground text-background font-black text-lg hover:opacity-90 transition-opacity disabled:opacity-50"
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                {isSubmitting ? 'Sending...' : 'Preview Enquiry'}
               </button>
             </form>
           </div>
@@ -122,7 +126,7 @@ export function Contact() {
               </div>
               <h4 className="font-black text-foreground mb-2">Project Discussion</h4>
               <p className="text-muted-foreground text-sm">
-                Share your vision and requirements with our team
+                Choose a service and describe your current needs
               </p>
             </div>
             
@@ -132,7 +136,7 @@ export function Contact() {
               </div>
               <h4 className="font-black text-foreground mb-2">Custom Strategy</h4>
               <p className="text-muted-foreground text-sm">
-                Get a tailored approach for your unique project
+                Discuss requirements before agreeing the work
               </p>
             </div>
             
@@ -142,7 +146,7 @@ export function Contact() {
               </div>
               <h4 className="font-black text-foreground mb-2">Next Steps</h4>
               <p className="text-muted-foreground text-sm">
-                Clear timeline and roadmap to bring your idea to life
+                Confirm scope, fees, and timing in an agreed proposal
               </p>
             </div>
           </div>
