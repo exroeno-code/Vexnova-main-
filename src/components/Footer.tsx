@@ -7,12 +7,12 @@ const confirmedServices = [
   'Computer Setup',
   'Network Installation',
   'Computer & Network Repairs',
+  'Business Systems',
+  'Payments & Financial Systems',
   'AI Workflow Audit',
 ]
 
-const futureIdeas = [
-  'Business Systems',
-  'Payments & Financial Systems',
+const emergingSolutions = [
   'Websites & Automation',
   'Training & Education',
   'AI, VR/AR Concepts',
@@ -88,15 +88,15 @@ export function Footer() {
             </ul>
           </section>
 
-          <section aria-labelledby="footer-ideas">
-            <h3 id="footer-ideas" className="mb-5 text-sm font-bold uppercase tracking-wider text-background/90">
-              Future ideas
+          <section aria-labelledby="footer-emerging">
+            <h3 id="footer-emerging" className="mb-5 text-sm font-bold uppercase tracking-wider text-background/90">
+              Emerging solutions
             </h3>
             <p className="mb-4 text-sm leading-relaxed text-background/55">
-              These are areas to discuss or develop, not confirmed launch services.
+              Areas we can scope and develop with you.
             </p>
             <ul className="space-y-3 text-sm leading-relaxed text-background/65">
-              {futureIdeas.map((idea) => <li key={idea}>{idea}</li>)}
+              {emergingSolutions.map((solution) => <li key={solution}>{solution}</li>)}
             </ul>
           </section>
         </div>
