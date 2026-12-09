@@ -42,7 +42,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
                   title="WhatsApp"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/50 text-[#25D366] transition-colors hover:bg-[#25D366]/10"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/50 text-[#25D366] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#25D366]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none"
                 >
                   <SiWhatsapp size={19} aria-hidden="true" />
                 </a>
@@ -52,17 +52,17 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label="Instagram"
                   title="Instagram"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4405F]/50 text-[#E4405F] transition-colors hover:bg-[#E4405F]/10"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4405F]/50 text-[#E4405F] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#E4405F]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none"
                 >
                   <SiInstagram size={19} aria-hidden="true" />
                 </a>
-                <span aria-label="X" title="X" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white">
+                <span aria-label="X" title="X" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-white/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none">
                   <SiX size={17} aria-hidden="true" />
                 </span>
-                <span aria-label="LinkedIn" title="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0A66C2]/50 text-[#0A66C2]">
+                <span aria-label="LinkedIn" title="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0A66C2]/50 text-[#0A66C2] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#0A66C2]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none">
                   <FaLinkedinIn size={18} aria-hidden="true" />
                 </span>
-                <span aria-label="YouTube" title="YouTube" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FF0000]/50 text-[#FF0000]">
+                <span aria-label="YouTube" title="YouTube" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FF0000]/50 text-[#FF0000] transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-110 hover:bg-[#FF0000]/10 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:transition-none">
                   <SiYoutube size={20} aria-hidden="true" />
                 </span>
               </div>
