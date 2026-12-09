@@ -1,26 +1,6 @@
-import { useState } from 'react'
-import { useToast } from '@/hooks/use-toast'
+import { MessageCircle, ArrowUpRight } from 'lucide-react'
 
 export function Contact() {
-  const { toast } = useToast()
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      toast({ title: 'Please fill in all fields', variant: 'destructive' })
-      return
-    }
-    setIsSubmitting(true)
-    // Simulate submission — connect to a backend to actually send
-    setTimeout(() => {
-      toast({ title: 'Template preview only', description: 'This form is not connected. Please contact VEXNOVA LABS on WhatsApp.' })
-      setFormData({ name: '', email: '', message: '' })
-      setIsSubmitting(false)
-    }, 1000)
-  }
-
   return (
     <section id="contact" className="relative py-32 bg-card/30">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
@@ -43,77 +23,26 @@ export function Contact() {
           </p>
         </div>
 
-        <div className="text-center mb-8">
-          <a href="https://wa.me/254798303978" target="_blank" rel="noopener noreferrer" className="inline-block bg-foreground text-background rounded-xl px-8 py-4 font-semibold">WhatsApp VEXNOVA LABS · 0798303978</a>
-        </div>
-
-        {/* Contact Form */}
         <div className="max-w-3xl mx-auto">
           <div className="bg-background clean-border rounded-3xl overflow-hidden elevated-shadow">
             <div className="bg-card/50 px-8 py-6 border-b border-border">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <MessageCircle className="w-8 h-8 text-accent-emerald shrink-0" aria-hidden="true" />
                 <div>
-                  <h3 className="text-xl font-black text-foreground mb-1">
-                    Contact VEXNOVA LABS
-                  </h3>
-                  <p className="text-muted-foreground">
-                    WhatsApp: 0798303978. The template form below is not connected yet.
-                  </p>
-                </div>
-                <div className="hidden sm:flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-accent-emerald rounded-full" />
-                  <span className="text-sm text-muted-foreground font-medium">WhatsApp enquiries</span>
+                  <h3 className="text-xl font-black text-foreground mb-1">Enquire on WhatsApp</h3>
+                  <p className="text-muted-foreground">Contact VEXNOVA LABS directly on 0798303978.</p>
                 </div>
               </div>
             </div>
-            
-            <form onSubmit={handleSubmit} className="p-8 space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-semibold text-foreground mb-2">Name</label>
-                  <input
-                    id="name"
-                    type="text"
-                    maxLength={100}
-                    value={formData.name}
-                    onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-xl bg-card border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent-blue/50 transition-all"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">Email</label>
-                  <input
-                    id="email"
-                    type="email"
-                    maxLength={255}
-                    value={formData.email}
-                    onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-xl bg-card border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent-blue/50 transition-all"
-                    placeholder="your@email.com"
-                  />
-                </div>
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-sm font-semibold text-foreground mb-2">Message</label>
-                <textarea
-                  id="message"
-                  rows={5}
-                  maxLength={1000}
-                  value={formData.message}
-                  onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
-                  className="w-full px-4 py-3 rounded-xl bg-card border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent-blue/50 transition-all resize-none"
-                  placeholder="Tell us about your project..."
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-4 rounded-xl bg-foreground text-background font-black text-lg hover:opacity-90 transition-opacity disabled:opacity-50"
-              >
-                {isSubmitting ? 'Sending...' : 'Preview Enquiry'}
-              </button>
-            </form>
+            <div className="p-8 space-y-6">
+              <p className="text-muted-foreground leading-relaxed">Tell us your name, the service you’re interested in, and what you need help with. We’ll discuss scope and next steps in the conversation.</p>
+              <a href="https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%27d%20like%20to%20enquire%20about%20a%20service." target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full py-4 px-5 rounded-xl bg-foreground text-background font-black text-lg hover:opacity-90 transition-opacity">
+                <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                Chat on WhatsApp
+                <ArrowUpRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+              </a>
+              <p className="text-sm text-muted-foreground text-center">Opens WhatsApp in a new tab. Review and send your message there — no account is needed to enquire.</p>
+            </div>
           </div>
         </div>
 

@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { Volume2, VolumeX, Menu, X } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
+import { Account } from './Account'
 
 export function Hero() {
   const [isMuted, setIsMuted] = useState(true)
@@ -134,7 +135,7 @@ export function Hero() {
                 window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
             >
-              <span className="font-bagel text-white text-xl tracking-wider">VEXNOVA LABS</span>
+              <span className="font-bagel text-white text-base sm:text-xl tracking-wider">VEXNOVA LABS</span>
             </motion.div>
 
             {/* Navigation Menu */}
@@ -172,7 +173,8 @@ export function Hero() {
             </div>
 
             {/* Right Side - Video Controls + CTA + Mobile Menu */}
-            <div className="flex items-center space-x-3 relative">
+            <div className="flex items-center gap-2 sm:gap-3 relative">
+              <Account />
               {/* Video Controls with Sound On indicator */}
               <div className="relative">
                 <button
@@ -320,7 +322,7 @@ export function Hero() {
             <span className="block">FOR YOUR BUSINESS</span>
           </h1>
           <p className="text-background mt-4 max-w-xl text-base sm:text-lg">Computer and network support, business systems, websites, automation, and AI workflow audits.</p>
-          <a href="#contact" className="inline-block mt-5 glass-effect text-background px-6 py-3 rounded-md font-semibold">Request a Service</a>
+          <a href="https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%27d%20like%20to%20request%20a%20service." target="_blank" rel="noopener noreferrer" className="inline-block mt-5 glass-effect text-background px-6 py-3 rounded-md font-semibold">Enquire on WhatsApp</a>
         </div>
       </motion.div>
 

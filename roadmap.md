@@ -1,5 +1,4 @@
 # Current work
-
-No open tasks for the branding update. Desktop and phone checks passed.
-
-The retained template enquiry form remains a preview only; connecting submissions is outside this branding request. WhatsApp is the active contact action.
+- Make WhatsApp the clear enquiry path and remove the preview-only form.
+- Connect the top-navigation account icon to email registration, sign-in, and sign-out with Lovable Cloud.
+- Verify desktop and phone interactions and save changes.
