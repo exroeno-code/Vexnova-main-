@@ -6,6 +6,7 @@ import { lazy, Suspense, useCallback, useState, useRef, useEffect } from 'react'
 
 const LazyAccount = lazy(() => import('./Account').then(({ Account }) => ({ default: Account })))
 const loadMotionFeatures = () => import('./heroMotionFeatures').then(({ default: features }) => features)
+const HIGH_QUALITY_MIN_DOWNLINK_MBPS = 3
 
 export function Hero() {
   const [isMuted, setIsMuted] = useState(true)
@@ -20,8 +21,20 @@ export function Hero() {
     if (!video || !source) return
 
     if (!source.hasAttribute('src')) {
-      const deferredSrc = source.dataset.src
-      if (!deferredSrc) return
+      const downlink = (navigator as Navigator & { connection?: { downlink?: number } }).connection?.downlink
+      const smallViewport = window.matchMedia('(max-width: 1023px)').matches
+      const useLowBandwidthRendition = Boolean(source.dataset.lowBandwidthSrc) &&
+        (typeof downlink === 'number' ? downlink < HIGH_QUALITY_MIN_DOWNLINK_MBPS : smallViewport)
+      const useHighBandwidthMobile = smallViewport && typeof downlink === 'number' && downlink >= HIGH_QUALITY_MIN_DOWNLINK_MBPS &&
+        Boolean(source.dataset.highBandwidthMobileSrc)
+      const deferredSrc = useLowBandwidthRendition
+        ? source.dataset.lowBandwidthSrc
+        : useHighBandwidthMobile ? source.dataset.highBandwidthMobileSrc : source.dataset.desktopSrc
+      const mediaType = useLowBandwidthRendition
+        ? source.dataset.lowBandwidthType
+        : useHighBandwidthMobile ? source.dataset.highBandwidthMobileType : source.dataset.desktopType
+      if (!deferredSrc || !mediaType) return
+      source.type = mediaType
       source.src = deferredSrc
       video.load()
     }
@@ -130,7 +143,14 @@ export function Hero() {
         playsInline
         aria-hidden="true"
       >
-        <source data-src="https://mojli.s3.us-east-2.amazonaws.com/Mojli+Website+upscaled+(12mb).webm" type="video/webm" />
+        <source
+          data-desktop-src="https://mojli.s3.us-east-2.amazonaws.com/Mojli+Website+upscaled+(12mb).webm"
+          data-desktop-type="video/webm"
+          data-high-bandwidth-mobile-src="/hero-high.mp4"
+          data-high-bandwidth-mobile-type="video/mp4"
+          data-low-bandwidth-src="/hero-mobile.mp4"
+          data-low-bandwidth-type="video/mp4"
+        />
         Your browser does not support the video tag.
       </video>
 
