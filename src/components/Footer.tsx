@@ -95,10 +95,18 @@ export function Footer() {
 
         {/* Bottom Bar - Simplified */}
         <div className="border-t border-background/20 pt-8 mt-16">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="text-sm text-background/70 mb-4 md:mb-0">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="text-sm text-background/70">
               © 2026 VEXNOVA LABS. All rights reserved.
             </div>
+            <nav aria-label="Legal information" className="flex items-center gap-6 text-sm text-background/70">
+              <a href="/privacy" className="underline-offset-4 hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                Privacy
+              </a>
+              <a href="/terms" className="underline-offset-4 hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                Terms
+              </a>
+            </nav>
           </div>
         </div>
       </div>

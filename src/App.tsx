@@ -10,6 +10,8 @@ const Services = lazy(() => import('./components/Services').then(({ Services }) 
 const Team = lazy(() => import('./components/Team').then(({ Team }) => ({ default: Team })))
 const Contact = lazy(() => import('./components/Contact').then(({ Contact }) => ({ default: Contact })))
 const ResetPassword = lazy(() => import('./components/ResetPassword').then(({ ResetPassword }) => ({ default: ResetPassword })))
+const PrivacyPolicy = lazy(() => import('./pages/LegalPages').then(({ PrivacyPolicy }) => ({ default: PrivacyPolicy })))
+const TermsOfService = lazy(() => import('./pages/LegalPages').then(({ TermsOfService }) => ({ default: TermsOfService })))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function RouteLoading() {
@@ -19,6 +21,12 @@ function RouteLoading() {
 export default function App() {
   if (window.location.pathname === '/reset-password') {
     return <Suspense fallback={<RouteLoading />}><ResetPassword /></Suspense>
+  }
+  if (window.location.pathname === '/privacy') {
+    return <Suspense fallback={<RouteLoading />}><PrivacyPolicy /></Suspense>
+  }
+  if (window.location.pathname === '/terms') {
+    return <Suspense fallback={<RouteLoading />}><TermsOfService /></Suspense>
   }
   if (window.location.pathname !== '/') {
     return <Suspense fallback={<RouteLoading />}><NotFound /></Suspense>
