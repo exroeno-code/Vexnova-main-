@@ -22,6 +22,14 @@ export default {
         bagel: ['Bagel Fat One', 'cursive'],
       },
       colors: {
+        enquiry: {
+          purple: "hsl(var(--enquiry-purple))",
+          pink: "hsl(var(--enquiry-pink))",
+          blue: "hsl(var(--enquiry-blue))",
+          ink: "hsl(var(--enquiry-ink))",
+          light: "hsl(var(--enquiry-light))",
+          yellow: "hsl(var(--enquiry-yellow))",
+        },
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",

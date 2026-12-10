@@ -1,7 +1,7 @@
 'use client'
 
 import { LazyMotion, m as motion } from 'framer-motion'
-import { Volume2, VolumeX, Menu, X } from 'lucide-react'
+import { Volume2, VolumeX, Menu, X, UserRound } from 'lucide-react'
 import { lazy, Suspense, useCallback, useState, useRef, useEffect } from 'react'
 
 const LazyAccount = lazy(() => import('./Account').then(({ Account }) => ({ default: Account })))
@@ -217,7 +217,7 @@ export function Hero() {
             {/* Right Side - Video Controls + CTA + Mobile Menu */}
             <div className="flex items-center gap-2 sm:gap-3 relative">
               {accountRequested ? (
-                <Suspense fallback={<button type="button" disabled aria-label="Loading account" className="glass-effect p-2 rounded-full text-background shrink-0"><video src="/account-animation.mp4" autoPlay loop muted playsInline aria-hidden="true" className="h-6 w-6 rounded-full object-cover" /></button>}>
+                <Suspense fallback={<button type="button" disabled aria-label="Loading account" className="glass-effect account-trigger"><UserRound className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" /></button>}>
                   <LazyAccount initiallyOpen />
                 </Suspense>
               ) : (
@@ -225,9 +225,9 @@ export function Hero() {
                   type="button"
                   aria-label="Account"
                   onClick={() => setAccountRequested(true)}
-                  className="glass-effect p-2 rounded-full text-background hover:opacity-80 gentle-animation cursor-pointer shrink-0"
+                  className="glass-effect account-trigger"
                 >
-                  <video src="/account-animation.mp4" autoPlay loop muted playsInline aria-hidden="true" className="h-6 w-6 rounded-full object-cover" />
+                  <UserRound className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
                 </button>
               )}
               {/* Video Controls with Sound On indicator */}

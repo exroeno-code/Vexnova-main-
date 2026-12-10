@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { UserRound } from 'lucide-react'
 import type { User } from '@supabase/supabase-js'
 import { LovableMark } from '@lovable.dev/cloud-auth-js/react'
 import { supabase } from '@/integrations/supabase/client'
@@ -78,8 +79,8 @@ export function Account({ initiallyOpen = false }: AccountProps) {
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
-        <button type="button" aria-label="Account" className="glass-effect p-2 rounded-full text-background hover:opacity-80 gentle-animation cursor-pointer shrink-0">
-          <video src="/account-animation.mp4" autoPlay loop muted playsInline aria-hidden="true" className="h-6 w-6 rounded-full object-cover" />
+        <button type="button" aria-label="Account" className="glass-effect account-trigger">
+          <UserRound className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="z-[130] w-80 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-xl p-5">
