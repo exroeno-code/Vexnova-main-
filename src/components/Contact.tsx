@@ -1,83 +1,128 @@
-import { MessageCircle, ArrowUpRight } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight, Check, Lightbulb, MessageCircle, Route } from 'lucide-react'
+
+const whatsappHref = 'https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%27d%20like%20to%20enquire%20about%20a%20service.'
+
+const cardTransition = {
+  duration: 0.65,
+  ease: [0.22, 1, 0.36, 1] as const,
+}
 
 export function Contact() {
+  const reducedMotion = useReducedMotion()
+  const reveal = reducedMotion ? undefined : { opacity: 1, y: 0 }
+
   return (
-    <section className="relative py-32 bg-card/30">
-      <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-3 mb-6">
-            <div className="w-3 h-3 bg-accent-emerald rounded-full animate-pulse" />
-            <span className="text-sm font-semibold text-muted-foreground">
-              Let's Discuss Your Needs
-            </span>
-            <div className="w-3 h-3 bg-accent-blue rounded-full animate-pulse" />
+    <section className="relative overflow-hidden bg-card/30 py-24 sm:py-32">
+      <div className="pointer-events-none absolute -left-24 top-32 h-56 w-56 rounded-full bg-enquiry-pink/20 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-24 bottom-20 h-72 w-72 rounded-full bg-enquiry-blue/30 blur-3xl" aria-hidden="true" />
+
+      <div className="container relative mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="mb-14 text-center sm:mb-16">
+          <div className="mb-6 inline-flex items-center gap-3">
+            <div className="h-3 w-3 animate-pulse rounded-full bg-accent-emerald" aria-hidden="true" />
+            <span className="text-sm font-semibold text-muted-foreground">Let&apos;s Discuss Your Needs</span>
+            <div className="h-3 w-3 animate-pulse rounded-full bg-accent-blue" aria-hidden="true" />
           </div>
-          
-          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-8">
-            <span className="block mb-2">Request a Service</span>
+
+          <h2 className="mb-8 text-5xl font-black leading-tight sm:text-6xl lg:text-7xl">
+            <span className="block">Request a Service</span>
           </h2>
-          
-          <p className="text-2xl lg:text-3xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
+
+          <p className="mx-auto max-w-4xl text-xl leading-relaxed text-muted-foreground sm:text-2xl lg:text-3xl">
             Choose a service, describe what you need, and discuss scope and next steps with VEXNOVA LABS.
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto">
-          <div className="bg-background clean-border rounded-3xl overflow-hidden elevated-shadow">
-            <div className="bg-card/50 px-8 py-6 border-b border-border">
-              <div className="flex items-center gap-4">
-                <MessageCircle className="w-8 h-8 text-accent-emerald shrink-0" aria-hidden="true" />
-                <div>
-                  <h3 className="text-xl font-black text-foreground mb-1">Enquire on WhatsApp</h3>
-                  <p className="text-muted-foreground">Contact VEXNOVA LABS directly on 0798303978.</p>
-                </div>
-              </div>
-            </div>
-            <div className="p-8 space-y-6">
-              <p className="text-muted-foreground leading-relaxed">Tell us your name, the service you’re interested in, and what you need help with. We’ll discuss scope and next steps in the conversation.</p>
-              <a href="https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%27d%20like%20to%20enquire%20about%20a%20service." target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full py-4 px-5 rounded-xl bg-foreground text-background font-black text-lg hover:opacity-90 transition-opacity">
-                <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-                Chat on WhatsApp
-                <ArrowUpRight className="w-5 h-5 shrink-0" aria-hidden="true" />
-              </a>
-              <p className="text-sm text-muted-foreground text-center">Opens WhatsApp in a new tab. Review and send your message there — no account is needed to enquire.</p>
-            </div>
-          </div>
-        </div>
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-12 md:items-stretch md:gap-0">
+          <motion.article
+            initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+            whileInView={reveal}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={cardTransition}
+            whileHover={reducedMotion ? undefined : { y: -6 }}
+            className="relative z-20 overflow-hidden rounded-[2rem] bg-enquiry-purple p-8 text-white shadow-2xl shadow-enquiry-purple/20 sm:p-10 md:col-span-7 md:mr-[-2rem] md:min-h-[28rem]"
+          >
+            <div className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full border-[22px] border-enquiry-pink/50" aria-hidden="true" />
+            <div className="pointer-events-none absolute bottom-8 right-8 h-5 w-5 rounded-full bg-enquiry-yellow" aria-hidden="true" />
 
-        {/* Bottom Info */}
-        <div className="text-center mt-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="bg-background clean-border rounded-2xl p-6 subtle-shadow">
-              <div className="w-12 h-12 bg-accent-blue/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <div className="w-6 h-6 bg-accent-blue rounded-full" />
+            <div className="relative flex h-full flex-col">
+              <div className="mb-10 flex items-start justify-between gap-6">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-enquiry-light text-enquiry-ink shadow-lg">
+                  <MessageCircle className="h-8 w-8" aria-hidden="true" />
+                </div>
+                <span className="rounded-full border border-white/30 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80">
+                  Start here
+                </span>
               </div>
-              <h4 className="font-black text-foreground mb-2">Project Discussion</h4>
-              <p className="text-muted-foreground text-sm">
-                Choose a service and describe your current needs
-              </p>
-            </div>
-            
-            <div className="bg-background clean-border rounded-2xl p-6 subtle-shadow">
-              <div className="w-12 h-12 bg-accent-emerald/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <div className="w-6 h-6 bg-accent-emerald rounded-full" />
+
+              <div className="max-w-xl">
+                <h3 className="text-3xl font-black leading-tight sm:text-4xl">Tell us what you&apos;re building.</h3>
+                <p className="mt-5 max-w-lg text-base leading-relaxed text-white/80 sm:text-lg">
+                  Contact VEXNOVA LABS directly on 0798303978. Tell us your name, the service you&apos;re interested in, and what you need help with.
+                </p>
               </div>
-              <h4 className="font-black text-foreground mb-2">Custom Strategy</h4>
-              <p className="text-muted-foreground text-sm">
-                Discuss requirements before agreeing the work
-              </p>
-            </div>
-            
-            <div className="bg-background clean-border rounded-2xl p-6 subtle-shadow">
-              <div className="w-12 h-12 bg-accent-purple/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <div className="w-6 h-6 bg-accent-purple rounded-full" />
+
+              <div className="mt-auto pt-10">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex w-full items-center justify-center gap-3 rounded-2xl bg-enquiry-light px-5 py-4 text-lg font-black text-enquiry-ink transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-enquiry-purple"
+                >
+                  <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  Chat on WhatsApp
+                  <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+                </a>
+                <p className="mt-4 text-center text-sm leading-relaxed text-white/70">
+                  Opens WhatsApp in a new tab. Review and send your message there — no account is needed to enquire.
+                </p>
               </div>
-              <h4 className="font-black text-foreground mb-2">Next Steps</h4>
-              <p className="text-muted-foreground text-sm">
-                Confirm scope, fees, and timing in an agreed proposal
-              </p>
             </div>
+          </motion.article>
+
+          <div className="relative z-10 flex flex-col gap-6 pt-0 md:col-span-5 md:gap-8 md:pl-8 md:pt-10">
+            <motion.article
+              initial={reducedMotion ? false : { opacity: 0, y: 28, rotate: -3 }}
+              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: -3 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ ...cardTransition, delay: reducedMotion ? 0 : 0.12 }}
+              whileHover={reducedMotion ? undefined : { y: -8, rotate: -1 }}
+              tabIndex={0}
+              className="group rounded-[1.75rem] bg-enquiry-pink p-7 text-enquiry-ink shadow-xl shadow-enquiry-pink/20 outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 md:rotate-[-3deg]"
+            >
+              <div className="mb-8 flex items-center justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-enquiry-light/70">
+                  <Lightbulb className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <ArrowUpRight className="h-6 w-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+              </div>
+              <h3 className="text-2xl font-black">Project discussion</h3>
+              <p className="mt-3 max-w-sm leading-relaxed text-enquiry-ink/75">
+                Choose a service and describe the outcome you want to create.
+              </p>
+            </motion.article>
+
+            <motion.article
+              initial={reducedMotion ? false : { opacity: 0, y: 28, rotate: 2 }}
+              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: 2 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ ...cardTransition, delay: reducedMotion ? 0 : 0.22 }}
+              whileHover={reducedMotion ? undefined : { y: -8, rotate: 1 }}
+              tabIndex={0}
+              className="group rounded-[1.75rem] bg-enquiry-blue p-7 text-enquiry-ink shadow-xl shadow-enquiry-blue/20 outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 md:rotate-[2deg]"
+            >
+              <div className="mb-8 flex items-center justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-enquiry-light/70">
+                  <Route className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <Check className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3 className="text-2xl font-black">Next steps</h3>
+              <p className="mt-3 max-w-sm leading-relaxed text-enquiry-ink/75">
+                We&apos;ll discuss scope and shape a clear way forward together.
+              </p>
+            </motion.article>
           </div>
         </div>
       </div>
