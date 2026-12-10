@@ -117,7 +117,7 @@ export function Team() {
           </h2>
           
           <p className="text-2xl lg:text-3xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-            Early-stage product concepts and possible solutions we may develop. These are not live products yet; the illustrated characters are template artwork.
+            Early-stage product concepts and possible solutions we may develop. These are interface previews, not live products yet.
           </p>
         </div>
 
@@ -219,7 +219,7 @@ export function Team() {
 
                           <div className="p-6 text-center relative z-10">
                             
-                            {/* EXPLORATORY Header */}
+                            {/* PRODUCT CONCEPT Header */}
                             <div className="mb-4">
                               <h3 className="text-3xl font-black text-black mb-2"
                                   style={{ 
@@ -287,7 +287,7 @@ export function Team() {
 
                           <div className="p-6 text-center relative z-10">
                             
-                            {/* EXPLORATORY Header */}
+                            {/* PRODUCT CONCEPT Header */}
                             <div className="mb-4">
                               <h3 className="text-3xl font-black text-black mb-2"
                                   style={{ 
