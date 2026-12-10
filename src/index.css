@@ -37,6 +37,14 @@
   --accent-blue: #2563eb;
   --accent-emerald: #059669;
   --accent-purple: #7c3aed;
+
+  /* Contact card palette inspired by the supplied UI reference. */
+  --enquiry-purple: 252 97% 50%;
+  --enquiry-pink: 315 84% 57%;
+  --enquiry-blue: 265 96% 80%;
+  --enquiry-ink: 140 15% 14%;
+  --enquiry-light: 330 20% 95%;
+  --enquiry-yellow: 28 86% 62%;
   
   --radius: 0.75rem;
 }
@@ -61,6 +69,8 @@
   --border: #27272a;
   --input: #1a1a1a;
   --ring: #71717a;
+  --enquiry-light: 140 15% 14%;
+  --enquiry-ink: 330 20% 95%;
 }
 
 
@@ -128,6 +138,28 @@
   /* Simplified utility classes */
   .clean-border {
     border: 1px solid var(--border);
+  }
+
+  .account-trigger {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .account-trigger:focus-visible {
+    outline: 2px solid hsl(var(--enquiry-pink));
+    outline-offset: 3px;
+  }
+
+  .account-trigger:disabled {
+    cursor: wait;
+    opacity: 0.75;
   }
   
   .subtle-shadow {
