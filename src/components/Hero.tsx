@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react'
 import { useCallback, useState, useRef, useEffect } from 'react'
 
 const loadMotionFeatures = () => import('./heroMotionFeatures').then(({ default: features }) => features)
-const HIGH_QUALITY_MIN_DOWNLINK_MBPS = 3
+const SLOW_CONNECTION_MAX_DOWNLINK_MBPS = 3
 
 export function Hero() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -18,18 +18,16 @@ export function Hero() {
     if (!video || !source) return
 
     if (!source.hasAttribute('src')) {
+      // Pick one rendition: slow connection -> light 720p, portrait phone/tablet -> portrait crop, otherwise 1080p.
       const downlink = (navigator as Navigator & { connection?: { downlink?: number } }).connection?.downlink
-      const smallViewport = window.matchMedia('(max-width: 1023px)').matches
-      const useLowBandwidthRendition = Boolean(source.dataset.lowBandwidthSrc) &&
-        (typeof downlink === 'number' ? downlink < HIGH_QUALITY_MIN_DOWNLINK_MBPS : smallViewport)
-      const useHighBandwidthMobile = smallViewport && typeof downlink === 'number' && downlink >= HIGH_QUALITY_MIN_DOWNLINK_MBPS &&
-        Boolean(source.dataset.highBandwidthMobileSrc)
-      const deferredSrc = useLowBandwidthRendition
-        ? source.dataset.lowBandwidthSrc
-        : useHighBandwidthMobile ? source.dataset.highBandwidthMobileSrc : source.dataset.desktopSrc
-      const mediaType = useLowBandwidthRendition
-        ? source.dataset.lowBandwidthType
-        : useHighBandwidthMobile ? source.dataset.highBandwidthMobileType : source.dataset.desktopType
+      const slowConnection = typeof downlink === 'number' && downlink < SLOW_CONNECTION_MAX_DOWNLINK_MBPS
+      const portraitScreen = window.matchMedia('(max-width: 1023px) and (orientation: portrait)').matches
+      const deferredSrc = slowConnection
+        ? source.dataset.lowSrc
+        : portraitScreen ? source.dataset.mobileSrc : source.dataset.desktopSrc
+      const mediaType = slowConnection
+        ? source.dataset.lowType
+        : portraitScreen ? source.dataset.mobileType : source.dataset.desktopType
       if (!deferredSrc || !mediaType) return
       source.type = mediaType
       source.src = deferredSrc
@@ -122,10 +120,10 @@ export function Hero() {
   return (
     <LazyMotion features={loadMotionFeatures} strict>
     <div className="relative h-screen w-full overflow-hidden bg-black">
-      {/* MASSIVE VIDEO - Takes up 95% of space */}
+      {/* Background video: 1080p desktop, portrait crop for phones, light 720p for slow connections */}
       <video
         ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover scale-110"
+        className="absolute inset-0 w-full h-full object-cover object-[80%_center] lg:object-center"
         poster="/hero-poster.webp"
         preload="none"
         muted
@@ -134,15 +132,18 @@ export function Hero() {
         aria-hidden="true"
       >
         <source
-          data-desktop-src="https://mojli.s3.us-east-2.amazonaws.com/Mojli+Website+upscaled+(12mb).webm"
-          data-desktop-type="video/webm"
-          data-high-bandwidth-mobile-src="/hero-high.mp4"
-          data-high-bandwidth-mobile-type="video/mp4"
-          data-low-bandwidth-src="/hero-mobile.mp4"
-          data-low-bandwidth-type="video/mp4"
+          data-desktop-src="/hero-desktop.mp4"
+          data-desktop-type="video/mp4"
+          data-mobile-src="/hero-mobile.mp4"
+          data-mobile-type="video/mp4"
+          data-low-src="/hero-low.mp4"
+          data-low-type="video/mp4"
         />
         Your browser does not support the video tag.
       </video>
+
+      {/* Dark gradient so the navbar and headline stay readable over any frame */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/45" aria-hidden="true" />
 
       {/* Full-Width Navbar */}
       <motion.nav
