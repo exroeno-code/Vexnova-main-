@@ -325,12 +325,11 @@ export function Hero() {
         className="absolute bottom-12 left-6 sm:left-8 lg:left-12 z-40"
       >
         <div className="max-w-2xl">
-          <h1 aria-label="VEXNOVA LABS — Technology for Your Business" className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-tight text-white">
+          <h1 aria-label="VEXNOVA LABS Technology for Your Business" className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-tight text-white">
             <span className="block">VEXNOVA LABS</span>{' '}
-            <span className="block">— Technology for Your Business</span>
+            <span className="block">Technology for Your Business</span>
           </h1>
-          <p className="text-background mt-4 max-w-xl text-base sm:text-lg">Computer and network support, business systems, websites, automation, and AI workflow audits.</p>
-          <a href="https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%27d%20like%20to%20request%20a%20service." target="_blank" rel="noopener noreferrer" className="inline-block mt-5 glass-effect text-background px-6 py-3 rounded-md font-semibold">Enquire on WhatsApp</a>
+          <p className="text-background mt-4 max-w-xl text-base sm:text-lg">Practical technology for everyday business needs.</p>
         </div>
       </motion.div>
 
