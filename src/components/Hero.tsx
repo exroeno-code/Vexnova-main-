@@ -17,11 +17,15 @@ export function Hero() {
     const source = video?.querySelector('source')
     if (!video || !source) return
 
+    const playWhenReady = () => {
+      if (video.paused) void video.play().catch(() => undefined)
+    }
+
     if (!source.hasAttribute('src')) {
       const downlink = (navigator as Navigator & { connection?: { downlink?: number } }).connection?.downlink
       const smallViewport = window.matchMedia('(max-width: 1023px)').matches
       const useLowBandwidthRendition = Boolean(source.dataset.lowBandwidthSrc) &&
-        (typeof downlink === 'number' ? downlink < HIGH_QUALITY_MIN_DOWNLINK_MBPS : smallViewport)
+        smallViewport && (typeof downlink === 'number' ? downlink < HIGH_QUALITY_MIN_DOWNLINK_MBPS : true)
       const useHighBandwidthMobile = smallViewport && typeof downlink === 'number' && downlink >= HIGH_QUALITY_MIN_DOWNLINK_MBPS &&
         Boolean(source.dataset.highBandwidthMobileSrc)
       const deferredSrc = useLowBandwidthRendition
@@ -33,10 +37,12 @@ export function Hero() {
       if (!deferredSrc || !mediaType) return
       source.type = mediaType
       source.src = deferredSrc
+      video.addEventListener('canplay', playWhenReady, { once: true })
       video.load()
+      return
     }
 
-    if (video.paused) void video.play().catch(() => undefined)
+    playWhenReady()
   }, [])
 
   // Scroll detection
@@ -50,7 +56,7 @@ export function Hero() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Load the large background video after first paint, unless motion/data saving is preferred.
+  // Load the background video after the page load, unless reduced motion is preferred.
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
@@ -59,23 +65,10 @@ export function Hero() {
     video.muted = true
     video.defaultMuted = true
 
-    const connection = (navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string }
-    }).connection
-    const reducedData = connection?.saveData || connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g'
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || reducedData) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number
-      cancelIdleCallback?: (handle: number) => void
-    }
-    let idleHandle: number | undefined
-    let delayedLoadTimer: number | undefined
     const scheduleAfterLoad = () => {
-      delayedLoadTimer = window.setTimeout(() => {
-        if (idleWindow.requestIdleCallback) idleHandle = idleWindow.requestIdleCallback(startVideo, { timeout: 2500 })
-        else startVideo()
-      }, 1800)
+      startVideo()
     }
 
     if (document.readyState === 'complete') scheduleAfterLoad()
@@ -83,8 +76,6 @@ export function Hero() {
 
     return () => {
       window.removeEventListener('load', scheduleAfterLoad)
-      if (idleHandle !== undefined) idleWindow.cancelIdleCallback?.(idleHandle)
-      if (delayedLoadTimer !== undefined) window.clearTimeout(delayedLoadTimer)
     }
   }, [startVideo])
 
@@ -125,7 +116,8 @@ export function Hero() {
       {/* MASSIVE VIDEO - Takes up 95% of space */}
       <video
         ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover scale-110"
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: '100% center' }}
         poster="/hero-poster.webp"
         preload="none"
         muted
@@ -134,8 +126,8 @@ export function Hero() {
         aria-hidden="true"
       >
         <source
-          data-desktop-src="https://mojli.s3.us-east-2.amazonaws.com/Mojli+Website+upscaled+(12mb).webm"
-          data-desktop-type="video/webm"
+          data-desktop-src="/hero-high.mp4"
+          data-desktop-type="video/mp4"
           data-high-bandwidth-mobile-src="/hero-high.mp4"
           data-high-bandwidth-mobile-type="video/mp4"
           data-low-bandwidth-src="/hero-mobile.mp4"
