@@ -4,7 +4,6 @@ import { DeferredSection } from './components/DeferredSection'
 import { Footer } from './components/Footer'
 
 const Portfolio = lazy(() => import('./components/Portfolio').then(({ Portfolio }) => ({ default: Portfolio })))
-const Awards = lazy(() => import('./components/Awards').then(({ Awards }) => ({ default: Awards })))
 const About = lazy(() => import('./components/About').then(({ About }) => ({ default: About })))
 const Services = lazy(() => import('./components/Services').then(({ Services }) => ({ default: Services })))
 const Team = lazy(() => import('./components/Team').then(({ Team }) => ({ default: Team })))
@@ -39,9 +38,6 @@ export default function App() {
         </section>
         <DeferredSection id="portfolio" label="Portfolio section" estimatedHeight={720}>
           <Portfolio />
-        </DeferredSection>
-        <DeferredSection id="awards" label="Awards section" estimatedHeight={640}>
-          <Awards />
         </DeferredSection>
         <DeferredSection id="about" label="About section" estimatedHeight={760}>
           <About />
