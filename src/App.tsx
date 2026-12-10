@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Hero } from './components/Hero'
 import { DeferredSection } from './components/DeferredSection'
 import { Footer } from './components/Footer'
+import { ServiceStory } from './components/ServiceStory'
 
 const Portfolio = lazy(() => import('./components/Portfolio').then(({ Portfolio }) => ({ default: Portfolio })))
 const About = lazy(() => import('./components/About').then(({ About }) => ({ default: About })))
@@ -36,6 +37,7 @@ export default function App() {
         <section id="hero" aria-label="Hero section">
           <Hero />
         </section>
+        <ServiceStory />
         <DeferredSection id="portfolio" label="Portfolio section" estimatedHeight={720}>
           <Portfolio />
         </DeferredSection>
