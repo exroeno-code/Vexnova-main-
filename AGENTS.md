@@ -4,3 +4,5 @@
 
 - Account.tsx owns account-session UI using the generated Lovable Cloud client; keep auth callbacks lightweight and avoid extra profile tables unless profile data is requested.
 - ResetPassword.tsx is the public /reset-password entry handled by App; require a recovery session before displaying its password form.
+- AccountProfile owns private profile editing with user-keyed TanStack Query queries; main.tsx provides the query client, and sign-out removes cached profiles to prevent cross-account display.
+- Store profile fields in public.profiles with owner-only access policies; keep credentials in managed authentication rather than duplicating them in profiles.

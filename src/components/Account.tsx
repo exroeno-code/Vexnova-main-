@@ -5,10 +5,13 @@ import { supabase } from '@/integrations/supabase/client'
 import { lovable } from '@/integrations/lovable'
 import { Button } from './ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover'
+import { AccountProfile } from './AccountProfile'
+import { useQueryClient } from '@tanstack/react-query'
 
 type AccountProps = { initiallyOpen?: boolean }
 
 export function Account({ initiallyOpen = false }: AccountProps) {
+  const queryClient = useQueryClient()
   const [isOpen, setIsOpen] = useState(initiallyOpen)
   const [user, setUser] = useState<User | null>(null)
   const [ready, setReady] = useState(false)
@@ -22,13 +25,13 @@ export function Account({ initiallyOpen = false }: AccountProps) {
   useEffect(() => {
     let active = true
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (active) { setUser(session?.user ?? null); setReady(true); setPassword('') }
+      if (active) { setUser(session?.user ?? null); setReady(true); setPassword(''); if (!session) queryClient.removeQueries({ queryKey: ['profile'] }) }
     })
     supabase.auth.getUser().then(({ data }) => {
       if (active) { setUser(data.user); setReady(true) }
     })
     return () => { active = false; subscription.unsubscribe() }
-  }, [])
+  }, [queryClient])
 
   function switchMode(next: typeof mode) {
     setMode(next); setError(''); setNotice(''); setPassword('')
@@ -84,7 +87,8 @@ export function Account({ initiallyOpen = false }: AccountProps) {
         {!ready ? <p className="text-muted-foreground text-sm">Checking your account…</p> : user ? (
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground break-words">Signed in as {user.email}</p>
-            <p className="text-sm text-muted-foreground">Your account is ready. Member features are not available yet; service enquiries continue on WhatsApp.</p>
+            <AccountProfile key={user.id} userId={user.id} />
+            <p className="text-sm text-muted-foreground">Service enquiries continue on WhatsApp. No account is needed.</p>
             <Button onClick={signOut} disabled={busy} variant="outline" className="w-full">Sign out</Button>
           </div>
         ) : (

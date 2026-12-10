@@ -38,7 +38,7 @@ export function PrivacyPolicy() {
       <p>This draft explains how VEXNOVA LABS may handle information when you visit this website, create an account, or contact the business. It reflects the current site features and must be checked against the services and providers used when the site is published.</p>
 
       <PolicySection title="Information this site handles">
-        <p><strong>Account information.</strong> If you register or sign in, the authentication flow processes your email address, account identifiers, and authentication session information through Supabase. The site also offers Google and Lovable sign-in. Those providers may process information under their own privacy notices.</p>
+        <p><strong>Account information.</strong> If you register or sign in, Lovable Cloud processes your email address, account identifiers, and authentication session information. You can also save an optional display name in a private account profile. The site offers Google and Lovable sign-in. Those providers may process information under their own privacy notices.</p>
         <p><strong>WhatsApp enquiries.</strong> The contact section opens a WhatsApp conversation. Information is sent to VEXNOVA LABS only if you choose to send a message. WhatsApp and its operator process your use of that service under their own terms and privacy notices.</p>
         <p><strong>Technical information.</strong> Authentication session information may be stored in your browser so the account feature can keep you signed in. The website host and other technical providers may process connection or diagnostic information as part of delivering and securing the site. Confirm the providers and their retention practices before publication: [add hosting and service providers].</p>
       </PolicySection>
@@ -48,7 +48,7 @@ export function PrivacyPolicy() {
       </PolicySection>
 
       <PolicySection title="When information is shared">
-        <p>Information may be processed by Supabase for account and authentication functions, by Google or Lovable if you choose their sign-in options, and by WhatsApp when you contact the business there. Website hosting and security providers may also process technical information. Add or remove providers to match the live service: [confirm provider list and locations].</p>
+        <p>Information may be processed by Lovable Cloud for account, profile, and authentication functions, by Google or Lovable if you choose their sign-in options, and by WhatsApp when you contact the business there. Website hosting and security providers may also process technical information. Add or remove providers to match the live service: [confirm provider list and locations].</p>
         <p>Information may also be disclosed when required by law or when needed to protect the site, its users, or the business.</p>
       </PolicySection>
 
