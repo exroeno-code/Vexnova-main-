@@ -179,16 +179,16 @@ export function Hero() {
                 Home
               </a>
               <a
-                href="#about"
-                className="text-white hover:text-white/80 font-medium gentle-animation hover:scale-105"
-              >
-                About
-              </a>
-              <a
                 href="#services"
                 className="text-white hover:text-white/80 font-medium gentle-animation hover:scale-105"
               >
                 Services
+              </a>
+              <a
+                href="#about"
+                className="text-white hover:text-white/80 font-medium gentle-animation hover:scale-105"
+              >
+                About
               </a>
               <a
                 href="#team"
@@ -268,18 +268,18 @@ export function Hero() {
                 Home
               </a>
               <a
-                href="#about"
-                className="mobile-menu-link px-4 py-3 hover:text-white/80 hover:bg-white/10 rounded-lg gentle-animation font-medium text-lg active:bg-white/20"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                About
-              </a>
-              <a
                 href="#services"
                 className="mobile-menu-link px-4 py-3 hover:text-white/80 hover:bg-white/10 rounded-lg gentle-animation font-medium text-lg active:bg-white/20"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Services
+              </a>
+              <a
+                href="#about"
+                className="mobile-menu-link px-4 py-3 hover:text-white/80 hover:bg-white/10 rounded-lg gentle-animation font-medium text-lg active:bg-white/20"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                About
               </a>
               <a
                 href="#team"
