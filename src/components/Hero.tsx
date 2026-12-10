@@ -1,7 +1,7 @@
 'use client'
 
 import { LazyMotion, m as motion } from 'framer-motion'
-import { CircleUserRound, Menu, X } from 'lucide-react'
+import { Menu, UserRound, X } from 'lucide-react'
 import { useCallback, useState, useRef, useEffect } from 'react'
 
 const loadMotionFeatures = () => import('./heroMotionFeatures').then(({ default: features }) => features)
@@ -212,7 +212,7 @@ export function Hero() {
                 aria-label="Account"
                 className="rounded-full border border-white/70 p-2.5 text-white transition hover:border-white hover:bg-white/10 cursor-default"
               >
-                <CircleUserRound className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
+                <UserRound className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
               </button>
 
               {/* Mobile Hamburger Menu Button */}
@@ -304,6 +304,13 @@ export function Hero() {
               >
                 Contact
               </a>
+              <button
+                type="button"
+                aria-label="Join us"
+                className="mobile-menu-link w-full px-4 py-3 text-left text-white hover:text-white/80 hover:bg-white/10 rounded-lg gentle-animation font-medium text-lg active:bg-white/20 cursor-default"
+              >
+                Join us
+              </button>
             </div>
 
             {/* Mobile CTA Button */}
