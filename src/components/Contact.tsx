@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Lightbulb, MessageCircle, Route } from 'lucide-rea
 const whatsappHref = 'https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%27d%20like%20to%20enquire%20about%20a%20service.'
 
 const cardTransition = {
-  duration: 0.65,
+  duration: 0.55,
   ease: [0.22, 1, 0.36, 1] as const,
 }
 
@@ -34,14 +34,15 @@ export function Contact() {
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-12 md:items-stretch md:gap-0">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12 lg:items-stretch lg:gap-0">
           <motion.article
             initial={reducedMotion ? false : { opacity: 0, y: 28 }}
             whileInView={reveal}
             viewport={{ once: true, amount: 0.25 }}
             transition={cardTransition}
-            whileHover={reducedMotion ? undefined : { y: -6 }}
-            className="relative z-20 overflow-hidden rounded-[2rem] bg-enquiry-purple p-8 text-white shadow-2xl shadow-enquiry-purple/20 sm:p-10 md:col-span-7 md:mr-[-2rem] md:min-h-[28rem]"
+            whileHover={reducedMotion ? undefined : { y: -8, scale: 1.01 }}
+            whileTap={reducedMotion ? undefined : { scale: 0.995 }}
+            className="relative z-20 overflow-hidden rounded-[2rem] bg-enquiry-purple p-8 text-white shadow-2xl shadow-enquiry-purple/20 transition-shadow duration-300 hover:shadow-enquiry-purple/30 sm:p-10 md:col-span-2 md:min-h-[25rem] lg:col-span-7 lg:mr-[-2rem] lg:min-h-[28rem]"
           >
             <div className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full border-[22px] border-enquiry-pink/50" aria-hidden="true" />
             <div className="pointer-events-none absolute bottom-8 right-8 h-5 w-5 rounded-full bg-enquiry-yellow" aria-hidden="true" />
@@ -81,15 +82,16 @@ export function Contact() {
             </div>
           </motion.article>
 
-          <div className="relative z-10 flex flex-col gap-6 pt-0 md:col-span-5 md:gap-8 md:pl-8 md:pt-10">
+          <div className="relative z-10 grid grid-cols-1 gap-6 pt-0 md:col-span-2 md:grid-cols-2 lg:col-span-5 lg:flex lg:flex-col lg:gap-8 lg:pl-8 lg:pt-10">
             <motion.article
               initial={reducedMotion ? false : { opacity: 0, y: 28, rotate: -3 }}
               whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: -3 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ ...cardTransition, delay: reducedMotion ? 0 : 0.12 }}
-              whileHover={reducedMotion ? undefined : { y: -8, rotate: -1 }}
+              whileHover={reducedMotion ? undefined : { y: -10, rotate: -1, scale: 1.015 }}
+              whileTap={reducedMotion ? undefined : { scale: 0.99 }}
               tabIndex={0}
-              className="group rounded-[1.75rem] bg-enquiry-pink p-7 text-enquiry-ink shadow-xl shadow-enquiry-pink/20 outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 md:rotate-[-3deg]"
+              className="group rounded-[1.75rem] bg-enquiry-pink p-7 text-enquiry-ink shadow-xl shadow-enquiry-pink/20 outline-none transition-shadow duration-300 hover:shadow-enquiry-pink/35 focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 lg:rotate-[-3deg]"
             >
               <div className="mb-8 flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-enquiry-light/70">
@@ -108,9 +110,10 @@ export function Contact() {
               whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: 2 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ ...cardTransition, delay: reducedMotion ? 0 : 0.22 }}
-              whileHover={reducedMotion ? undefined : { y: -8, rotate: 1 }}
+              whileHover={reducedMotion ? undefined : { y: -10, rotate: 1, scale: 1.015 }}
+              whileTap={reducedMotion ? undefined : { scale: 0.99 }}
               tabIndex={0}
-              className="group rounded-[1.75rem] bg-enquiry-blue p-7 text-enquiry-ink shadow-xl shadow-enquiry-blue/20 outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 md:rotate-[2deg]"
+              className="group rounded-[1.75rem] bg-enquiry-blue p-7 text-enquiry-ink shadow-xl shadow-enquiry-blue/20 outline-none transition-shadow duration-300 hover:shadow-enquiry-blue/35 focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 lg:rotate-[2deg]"
             >
               <div className="mb-8 flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-enquiry-light/70">
