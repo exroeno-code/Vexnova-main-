@@ -1,105 +1,89 @@
 'use client'
 
-import { ImageWithFallback } from './figma/ImageWithFallback'
-import marcusPhoto from '../assets/team-member-1.png'
-import sofiaPhoto from '../assets/team-member-2.png'
-import jakePhoto from '../assets/team-member-3.png'
-import mayaPhoto from '../assets/team-member-4.png'
-import connorPhoto from '../assets/team-member-5.png'
-import zaraPhoto from '../assets/team-member-6.png'
-import leoPhoto from '../assets/team-member-7.png'
 
 export function Team() {
-  const wantedCriminals = [
+  const productConcepts = [
     {
       name: "AI Assistant",
-      crime: "FUTURE CONCEPT",
-      bounty: "Idea / future concept",
+      crime: "PRODUCT CONCEPT",
+      bounty: "Concept / exploring",
       description: "Explore an AI assistant concept. This is not a usable product.",
-      image: marcusPhoto,
       rotation: 'rotate-3',
-      mustacheStyle: "artistic"
     },
     {
       name: "VR/AR Training & Testing",
-      crime: "FUTURE CONCEPT",
-      bounty: "Idea / future concept",
+      crime: "PRODUCT CONCEPT",
+      bounty: "Concept / exploring",
       description: "Explore immersive training, testing, and analytics concepts.",
-      image: sofiaPhoto,
       rotation: 'rotate-2',
-      mustacheStyle: "handlebar"
     },
     {
       name: "AI Product & Sales Testing",
-      crime: "FUTURE CONCEPT",
-      bounty: "Idea / future concept",
+      crime: "PRODUCT CONCEPT",
+      bounty: "Concept / exploring",
       description: "Explore AI-powered testing concepts; scope and readiness are unconfirmed.",
-      image: jakePhoto,
       rotation: 'rotate-2',
-      mustacheStyle: "thick"
     },
     {
       name: "Trading Platform / Broker",
-      crime: "FUTURE CONCEPT",
-      bounty: "Idea / future concept",
+      crime: "PRODUCT CONCEPT",
+      bounty: "Concept / exploring",
       description: "Feasibility concept only, subject to legal and regulatory review.",
-      image: mayaPhoto,
       rotation: '-rotate-2',
-      mustacheStyle: "curly"
     },
     {
       name: "Hotel & Hospital AI",
-      crime: "FUTURE CONCEPT",
-      bounty: "Idea / future concept",
+      crime: "PRODUCT CONCEPT",
+      bounty: "Concept / exploring",
       description: "Explore hotel-camera and hospital AI concepts, subject to privacy and technical review.",
-      image: connorPhoto,
       rotation: 'rotate-1',
-      mustacheStyle: "villainous"
     },
     {
       name: "Phone Tracking & OS",
-      crime: "FUTURE CONCEPT",
-      bounty: "Idea / future concept",
+      crime: "PRODUCT CONCEPT",
+      bounty: "Concept / exploring",
       description: "Anti-theft phone tracking and a simple phone operating system are exploratory ideas.",
-      image: zaraPhoto,
       rotation: '-rotate-1',
-      mustacheStyle: "artistic"
     },
     {
       name: "Online Shop",
-      crime: "FUTURE CONCEPT",
-      bounty: "Idea / future concept",
+      crime: "PRODUCT CONCEPT",
+      bounty: "Concept / exploring",
       description: "An online shop is a future concept, not an operational VEXNOVA LABS store.",
-      image: leoPhoto,
       rotation: 'rotate-3',
-      mustacheStyle: "handlebar"
     }
   ]
 
-  const Mustache = ({ style, className }: { style: string, className?: string }) => {
-    const mustaches = {
-      handlebar: "M12 16c-2 0-3-1-4-1s-2 1-4 1c0-1 1-2 4-2s4 1 4 2z M12 16c2 0 3-1 4-1s2 1 4 1c0-1-1-2-4-2s-4 1-4 2z",
-      thick: "M6 16c0-1 2-2 6-2s6 1 6 2c0 1-2 1-6 1s-6 0-6-1z",
-      villainous: "M8 15c-1 0-2 1-2 2s1 1 2 0c1-1 2-1 4-1s3 0 4 1c1 1 2 0 2-1s-1-2-2-2c-2 0-4 1-8 1z",
-      curly: "M6 16c0-2 1-2 2-1s1 1 2 0 1-1 2 0 1-1 2 0 2-1 2 1c0 1-1 1-2 1s-2 0-4 0-4 0-4-1z",
-      artistic: "M7 15c-1 1-1 2 0 2s2-1 3-1h4c1 0 2 1 3 1s1-1 0-2c-1-1-2-1-5-1s-4 0-5 1z"
-    }
-    
+  const ProductPreview = ({ name }: { name: string }) => {
+    const preview = name === 'AI Assistant'
+      ? { label: 'AI', title: 'Ask VEXNOVA', accent: 'from-violet-500 to-fuchsia-500', lines: ['How can we help?', 'Plan a smarter workflow'] }
+      : name.startsWith('VR/AR')
+        ? { label: 'XR', title: 'Training Lab', accent: 'from-cyan-400 to-blue-600', lines: ['Scenario 04', 'Simulation ready'] }
+        : name.startsWith('AI Product')
+          ? { label: 'TEST', title: 'Product Pulse', accent: 'from-amber-400 to-orange-600', lines: ['Audience response', '72% positive'] }
+          : name.startsWith('Trading')
+            ? { label: 'FIN', title: 'Market Desk', accent: 'from-emerald-400 to-teal-600', lines: ['Risk review', 'Concept only'] }
+            : name.startsWith('Hotel')
+              ? { label: 'OPS', title: 'Smart Operations', accent: 'from-rose-400 to-red-600', lines: ['Live overview', 'Privacy first'] }
+              : name.startsWith('Phone')
+                ? { label: 'OS', title: 'Secure Device', accent: 'from-slate-400 to-slate-700', lines: ['Protection status', 'Device protected'] }
+                : { label: 'SHOP', title: 'VEXNOVA Market', accent: 'from-pink-400 to-purple-600', lines: ['Digital storefront', 'Concept preview'] }
+
     return (
-      <svg 
-        className={`absolute ${className}`}
-        width="24" 
-        height="24" 
-        viewBox="0 0 24 24" 
-        fill="none"
-      >
-        <path 
-          d={mustaches[style as keyof typeof mustaches]} 
-          fill="#2D1810" 
-          stroke="#1A0F08" 
-          strokeWidth="0.5"
-        />
-      </svg>
+      <div className={`relative mb-4 mx-auto w-32 h-32 overflow-hidden rounded-sm border-2 border-black bg-gradient-to-br ${preview.accent} p-2 text-left shadow-inner`} aria-label={`${preview.title} product preview`}>
+        <div className="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-white/80">
+          <span>{preview.label}</span>
+          <span className="h-2 w-2 rounded-full bg-white/80" />
+        </div>
+        <div className="mt-3 rounded-md bg-black/75 p-2 text-white backdrop-blur-sm">
+          <div className="text-[10px] font-black leading-tight">{preview.title}</div>
+          <div className="mt-2 space-y-1 text-[7px] text-white/75">
+            {preview.lines.map((line) => <div key={line} className="rounded bg-white/10 px-1.5 py-1">{line}</div>)}
+          </div>
+        </div>
+        <div className="absolute bottom-2 left-2 h-1 w-10 rounded-full bg-white/70" />
+        <div className="absolute bottom-2 right-2 h-1 w-5 rounded-full bg-white/40" />
+      </div>
     )
   }
 
@@ -122,18 +106,18 @@ export function Team() {
           <div className="inline-flex items-center gap-3 mb-6">
             <div className="w-3 h-3 bg-accent-emerald rounded-full animate-pulse" />
             <span className="text-sm font-semibold text-muted-foreground">
-              Explore Future Ideas
+              Explore Product Concepts
             </span>
             <div className="w-3 h-3 bg-accent-blue rounded-full animate-pulse" />
           </div>
           
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-8 text-foreground">
-            <span className="block mb-2">These ideas are</span>
-            <span className="block text-foreground">EXPLORATORY</span>
+            <span className="block mb-2">Products we are</span>
+            <span className="block text-foreground">EXPLORING</span>
           </h2>
           
           <p className="text-2xl lg:text-3xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-            Ideas, not live products. The illustrated characters are template artwork, not VEXNOVA LABS team members.
+            Early-stage product concepts and possible solutions we may develop. These are not live products yet; the illustrated characters are template artwork.
           </p>
         </div>
 
@@ -203,7 +187,7 @@ export function Team() {
                     minHeight: '0', 
                     maxHeight: 'none' 
                   }}>
-                    {wantedCriminals.slice(0, 4).map((criminal, index) => (
+                    {productConcepts.slice(0, 4).map((criminal, index) => (
                       <div
                         key={criminal.name}
                         className={`group transform ${criminal.rotation} hover:rotate-0 transition-all duration-500 hover:scale-105 hover:z-20`}
@@ -247,28 +231,8 @@ export function Team() {
                               <div className="w-full h-0.5 bg-black mb-2" />
                             </div>
 
-                            {/* Photo */}
-                            <div className="relative mb-4 mx-auto w-32 h-32 border-2 border-black bg-gray-100 rounded-sm" style={{ 
-                              overflow: 'visible' 
-                            }}>
-                              <ImageWithFallback
-                                src={criminal.image}
-                                alt="Illustrated character from the original template"
-                                className="w-full h-full object-cover rounded-sm"
-                                style={{
-                                  filter: 'sepia(20%) contrast(105%) brightness(100%) hue-rotate(5deg) saturate(90%)'
-                                }}
-                              />
-                              
-                              {/* Subtle modern overlay */}
-                              <div className="absolute inset-0 bg-gradient-to-t from-slate-100/10 to-transparent rounded-sm" />
-                              
-                              {/* Mustache */}
-                              <Mustache 
-                                style={criminal.mustacheStyle} 
-                                className="bottom-4 left-1/2 -translate-x-1/2 opacity-80" 
-                              />
-                            </div>
+                            {/* Product preview */}
+                            <ProductPreview name={criminal.name} />
 
                             {/* Details */}
                             <div className="text-left space-y-2" style={{ fontFamily: 'serif' }}>
@@ -291,7 +255,7 @@ export function Team() {
                     minHeight: '0', 
                     maxHeight: 'none' 
                   }}>
-                    {wantedCriminals.slice(4, 7).map((criminal, index) => (
+                    {productConcepts.slice(4, 7).map((criminal, index) => (
                       <div
                         key={criminal.name}
                         className={`group transform ${criminal.rotation} hover:rotate-0 transition-all duration-500 hover:scale-105 hover:z-20`}
@@ -335,28 +299,8 @@ export function Team() {
                               <div className="w-full h-0.5 bg-black mb-2" />
                             </div>
 
-                            {/* Photo */}
-                            <div className="relative mb-4 mx-auto w-32 h-32 border-2 border-black bg-gray-100 rounded-sm" style={{ 
-                              overflow: 'visible' 
-                            }}>
-                              <ImageWithFallback
-                                src={criminal.image}
-                                alt="Illustrated character from the original template"
-                                className="w-full h-full object-cover rounded-sm"
-                                style={{
-                                  filter: 'sepia(20%) contrast(105%) brightness(100%) hue-rotate(5deg) saturate(90%)'
-                                }}
-                              />
-                              
-                              {/* Subtle modern overlay */}
-                              <div className="absolute inset-0 bg-gradient-to-t from-slate-100/10 to-transparent rounded-sm" />
-                              
-                              {/* Mustache */}
-                              <Mustache 
-                                style={criminal.mustacheStyle} 
-                                className="bottom-4 left-1/2 -translate-x-1/2 opacity-80" 
-                              />
-                            </div>
+                            {/* Product preview */}
+                            <ProductPreview name={criminal.name} />
 
                             {/* Details */}
                             <div className="text-left space-y-2" style={{ fontFamily: 'serif' }}>
