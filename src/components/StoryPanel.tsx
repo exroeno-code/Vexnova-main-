@@ -8,6 +8,7 @@ type StoryPanelProps = {
   description: string
   ctaLabel: string
   ctaHref: string
+  fadeIntoLight?: boolean
 }
 
 export function StoryPanel({
@@ -18,13 +19,17 @@ export function StoryPanel({
   description,
   ctaLabel,
   ctaHref,
+  fadeIntoLight = false,
 }: StoryPanelProps) {
   const headingId = `${id}-heading`
+  const imageMask = fadeIntoLight
+    ? 'linear-gradient(to bottom, transparent 0%, #000 10%, #000 86%, transparent 100%)'
+    : 'linear-gradient(to bottom, transparent 0%, #000 10%)'
 
   return (
     <section
       id={id}
-      className="relative isolate flex min-h-[84vh] min-h-[84svh] items-center justify-center overflow-hidden bg-slate-950 text-white"
+      className="relative isolate z-10 -mt-20 flex min-h-[84vh] min-h-[84svh] items-center justify-center overflow-hidden bg-transparent text-white"
       aria-labelledby={headingId}
     >
       <img
@@ -34,11 +39,18 @@ export function StoryPanel({
         loading="lazy"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-center"
+        style={{ maskImage: imageMask, WebkitMaskImage: imageMask }}
       />
       <div
-        className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/55 to-black/80"
+        className="absolute inset-0 bg-gradient-to-b from-transparent via-black/55 to-black/80"
         aria-hidden="true"
       />
+      {fadeIntoLight && (
+        <div
+          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background"
+          aria-hidden="true"
+        />
+      )}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-6 py-24 text-center sm:px-10">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-300 sm:text-sm">
           {eyebrow}

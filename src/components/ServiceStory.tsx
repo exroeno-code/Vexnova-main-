@@ -10,6 +10,7 @@ export function ServiceStory() {
       description="Wi-Fi configuration, network cabling, and connection checks for your workspace."
       ctaLabel="Explore network services"
       ctaHref="#services"
+      fadeIntoLight
     />
   )
 }
