@@ -1,3 +1,2 @@
 # Current work
-- Add private account profiles and editable display names.
-- Verify profile persistence, access isolation, and desktop/phone account editing.
+- No open tasks. Private profiles, display-name persistence, desktop/phone editing, and access isolation were verified with a temporary test account.
