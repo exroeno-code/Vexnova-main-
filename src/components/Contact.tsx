@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useState } from 'react'
-import { ArrowUpRight, Check, Lightbulb, MessageCircle, Route } from 'lucide-react'
+import { ArrowUpRight, CircleCheckBig, ListChecks, MessageCircle, MessagesSquare } from 'lucide-react'
 
 const whatsappHref = 'https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%27d%20like%20to%20enquire%20about%20a%20service.'
 type CardId = 'whatsapp' | 'discussion' | 'next'
@@ -146,9 +146,9 @@ export function Contact() {
             className="group order-2 cursor-pointer rounded-[1.75rem] bg-enquiry-pink p-7 text-enquiry-ink shadow-xl shadow-enquiry-pink/20 outline-none transition-shadow duration-300 hover:shadow-enquiry-pink/35 focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 md:col-span-1 lg:order-1 lg:col-span-1 lg:-mr-4 lg:min-h-[31rem] lg:aspect-[0.78]"
           >
             <div className="mb-8 flex items-center justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-enquiry-light/70">
-                <Lightbulb className="h-6 w-6" aria-hidden="true" />
-              </div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-enquiry-light/70">
+                <MessagesSquare className="h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
+                </div>
               <ArrowUpRight className="h-6 w-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
             </div>
             <h3 className="text-2xl font-black">Project discussion</h3>
@@ -177,10 +177,10 @@ export function Contact() {
             className="group order-3 cursor-pointer rounded-[1.75rem] bg-enquiry-blue p-7 text-enquiry-ink shadow-xl shadow-enquiry-blue/20 outline-none transition-shadow duration-300 hover:shadow-enquiry-blue/35 focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 md:col-span-1 lg:order-3 lg:col-span-1 lg:-ml-4 lg:min-h-[31rem] lg:aspect-[0.78]"
           >
             <div className="mb-8 flex items-center justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-enquiry-light/70">
-                <Route className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <Check className="h-6 w-6" aria-hidden="true" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-enquiry-light/70">
+                <ListChecks className="h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
+                </div>
+              <CircleCheckBig className="h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
             </div>
             <h3 className="text-2xl font-black">Next steps</h3>
             <p className="mt-3 max-w-sm leading-relaxed text-enquiry-ink/75">
