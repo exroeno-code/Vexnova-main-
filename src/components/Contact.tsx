@@ -34,15 +34,15 @@ export function Contact() {
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12 lg:items-stretch lg:gap-0">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-center lg:gap-0">
           <motion.article
             initial={reducedMotion ? false : { opacity: 0, y: 28 }}
             whileInView={reveal}
             viewport={{ once: true, amount: 0.25 }}
             transition={cardTransition}
-            whileHover={reducedMotion ? undefined : { y: -8, scale: 1.01 }}
+            whileHover={reducedMotion ? undefined : { y: -8, scale: 1.07 }}
             whileTap={reducedMotion ? undefined : { scale: 0.995 }}
-            className="relative z-20 overflow-hidden rounded-[2rem] bg-enquiry-purple p-8 text-white shadow-2xl shadow-enquiry-purple/20 transition-shadow duration-300 hover:shadow-enquiry-purple/30 sm:p-10 md:col-span-2 md:min-h-[25rem] lg:col-span-7 lg:mr-[-2rem] lg:min-h-[28rem]"
+            className="relative z-20 order-1 overflow-hidden rounded-[2rem] bg-enquiry-purple p-8 text-white shadow-2xl shadow-enquiry-purple/20 transition-shadow duration-300 hover:shadow-enquiry-purple/30 sm:p-10 md:col-span-2 md:min-h-[25rem] lg:order-2 lg:col-span-1 lg:min-h-[34rem] lg:scale-[1.05] lg:aspect-[0.78]"
           >
             <div className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full border-[22px] border-enquiry-pink/50" aria-hidden="true" />
             <div className="pointer-events-none absolute bottom-8 right-8 h-5 w-5 rounded-full bg-enquiry-yellow" aria-hidden="true" />
@@ -82,17 +82,16 @@ export function Contact() {
             </div>
           </motion.article>
 
-          <div className="relative z-10 grid grid-cols-1 gap-6 pt-0 md:col-span-2 md:grid-cols-2 lg:col-span-5 lg:flex lg:flex-col lg:gap-8 lg:pl-8 lg:pt-10">
-            <motion.article
-              initial={reducedMotion ? false : { opacity: 0, y: 28, rotate: -3 }}
-              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: -3 }}
+          <motion.article
+              initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ ...cardTransition, delay: reducedMotion ? 0 : 0.12 }}
               whileHover={reducedMotion ? undefined : { y: -10, rotate: -1, scale: 1.015 }}
               whileTap={reducedMotion ? undefined : { scale: 0.99 }}
               tabIndex={0}
-              className="group rounded-[1.75rem] bg-enquiry-pink p-7 text-enquiry-ink shadow-xl shadow-enquiry-pink/20 outline-none transition-shadow duration-300 hover:shadow-enquiry-pink/35 focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 lg:rotate-[-3deg]"
-            >
+              className="group order-2 rounded-[1.75rem] bg-enquiry-pink p-7 text-enquiry-ink shadow-xl shadow-enquiry-pink/20 outline-none transition-shadow duration-300 hover:shadow-enquiry-pink/35 focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 md:col-span-1 lg:order-1 lg:col-span-1 lg:-mr-4 lg:min-h-[31rem] lg:aspect-[0.78] lg:rotate-[-3deg]"
+          >
               <div className="mb-8 flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-enquiry-light/70">
                   <Lightbulb className="h-6 w-6" aria-hidden="true" />
@@ -103,18 +102,18 @@ export function Contact() {
               <p className="mt-3 max-w-sm leading-relaxed text-enquiry-ink/75">
                 Choose a service and describe the outcome you want to create.
               </p>
-            </motion.article>
+          </motion.article>
 
-            <motion.article
-              initial={reducedMotion ? false : { opacity: 0, y: 28, rotate: 2 }}
-              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: 2 }}
+          <motion.article
+              initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ ...cardTransition, delay: reducedMotion ? 0 : 0.22 }}
               whileHover={reducedMotion ? undefined : { y: -10, rotate: 1, scale: 1.015 }}
               whileTap={reducedMotion ? undefined : { scale: 0.99 }}
               tabIndex={0}
-              className="group rounded-[1.75rem] bg-enquiry-blue p-7 text-enquiry-ink shadow-xl shadow-enquiry-blue/20 outline-none transition-shadow duration-300 hover:shadow-enquiry-blue/35 focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 lg:rotate-[2deg]"
-            >
+              className="group order-3 rounded-[1.75rem] bg-enquiry-blue p-7 text-enquiry-ink shadow-xl shadow-enquiry-blue/20 outline-none transition-shadow duration-300 hover:shadow-enquiry-blue/35 focus-visible:ring-2 focus-visible:ring-enquiry-purple focus-visible:ring-offset-4 md:col-span-1 lg:col-span-1 lg:-ml-4 lg:min-h-[31rem] lg:aspect-[0.78] lg:rotate-[2deg]"
+          >
               <div className="mb-8 flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-enquiry-light/70">
                   <Route className="h-6 w-6" aria-hidden="true" />
@@ -125,8 +124,7 @@ export function Contact() {
               <p className="mt-3 max-w-sm leading-relaxed text-enquiry-ink/75">
                 We&apos;ll discuss scope and shape a clear way forward together.
               </p>
-            </motion.article>
-          </div>
+          </motion.article>
         </div>
       </div>
     </section>
