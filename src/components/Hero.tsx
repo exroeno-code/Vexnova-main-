@@ -53,44 +53,6 @@ export function Hero() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Load the large background video after first paint, unless motion/data saving is preferred.
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    video.volume = 0
-    video.muted = true
-    video.defaultMuted = true
-
-    const connection = (navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string }
-    }).connection
-    const reducedData = connection?.saveData || connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g'
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || reducedData) return
-
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number
-      cancelIdleCallback?: (handle: number) => void
-    }
-    let idleHandle: number | undefined
-    let delayedLoadTimer: number | undefined
-    const scheduleAfterLoad = () => {
-      delayedLoadTimer = window.setTimeout(() => {
-        if (idleWindow.requestIdleCallback) idleHandle = idleWindow.requestIdleCallback(startVideo, { timeout: 2500 })
-        else startVideo()
-      }, 1800)
-    }
-
-    if (document.readyState === 'complete') scheduleAfterLoad()
-    else window.addEventListener('load', scheduleAfterLoad, { once: true })
-
-    return () => {
-      window.removeEventListener('load', scheduleAfterLoad)
-      if (idleHandle !== undefined) idleWindow.cancelIdleCallback?.(idleHandle)
-      if (delayedLoadTimer !== undefined) window.clearTimeout(delayedLoadTimer)
-    }
-  }, [startVideo])
-
   // Update video mute state when isMuted changes
   useEffect(() => {
     if (videoRef.current) {
