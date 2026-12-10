@@ -49,7 +49,7 @@ export default function App() {
         <DeferredSection id="services" label="Services section" estimatedHeight={1100}>
           <Services />
         </DeferredSection>
-        <DeferredSection id="team" label="Team section" estimatedHeight={900} reserveHeightWithPadding>
+        <DeferredSection id="team" label="Product Concepts section" estimatedHeight={900} reserveHeightWithPadding>
           <Team />
         </DeferredSection>
         <DeferredSection id="contact" label="Contact section" estimatedHeight={680}>
