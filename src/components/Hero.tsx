@@ -115,8 +115,9 @@ export function Hero() {
     <div className="relative h-screen w-full overflow-hidden bg-black">
       {/* MASSIVE VIDEO - Takes up 95% of space */}
       <video
+        id="hero-background-video"
         ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="fixed inset-0 z-0 h-screen w-full object-cover pointer-events-none"
         style={{ objectPosition: '100% center' }}
         poster="/hero-poster.webp"
         preload="none"
