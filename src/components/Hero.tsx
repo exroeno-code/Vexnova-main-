@@ -161,10 +161,10 @@ export function Hero() {
         transition={{ duration: 0.8, delay: 0.3 }}
         className="fixed top-0 left-0 right-0 w-full z-[110]"
       >
-        <div 
+        <div
           className={`w-full px-6 sm:px-8 lg:px-12 py-4 transition-all duration-300 ease-out ${
-            isScrolled 
-              ? 'bg-black/80 backdrop-blur-xl border-b border-white/10' 
+            isScrolled
+              ? 'bg-black/80 backdrop-blur-xl border-b border-white/10'
               : 'bg-transparent'
           }`}
         >
@@ -182,26 +182,32 @@ export function Hero() {
 
             {/* Navigation Menu */}
             <div className="hidden md:flex items-center space-x-8">
-              <a 
+              <a
                 href="#hero"
                 className="text-white hover:text-white/80 font-medium gentle-animation hover:scale-105"
               >
                 Home
               </a>
-              <a 
-                href="#about" 
+              <a
+                href="#about"
                 className="text-white hover:text-white/80 font-medium gentle-animation hover:scale-105"
               >
                 About
               </a>
-              <a 
-                href="#services" 
+              <a
+                href="#services"
                 className="text-white hover:text-white/80 font-medium gentle-animation hover:scale-105"
               >
                 Services
               </a>
-              <a 
-                href="#contact" 
+              <a
+                href="#team"
+                className="text-white hover:text-white/80 font-medium gentle-animation hover:scale-105"
+              >
+                Team
+              </a>
+              <a
+                href="#contact"
                 className="text-white hover:text-white/80 font-medium gentle-animation hover:scale-105"
               >
                 Contact
@@ -235,7 +241,7 @@ export function Hero() {
                 >
                   {isMuted ? <VolumeX className="w-4 h-4" aria-hidden="true" /> : <Volume2 className="w-4 h-4" aria-hidden="true" />}
                 </button>
-                
+
                 {/* Sound On indicator - only show when muted */}
                 {isMuted && (
                   <div className="absolute -bottom-10 right-0 flex items-center text-white/80">
@@ -244,7 +250,7 @@ export function Hero() {
                   </div>
                 )}
               </div>
-              
+
               {/* Mobile Hamburger Menu Button */}
               <button
                 type="button"
@@ -295,33 +301,40 @@ export function Hero() {
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
-          
+
           <div className="flex flex-col px-6 pb-6 h-full">
             {/* Mobile Navigation Links */}
             <div className="flex flex-col space-y-4 text-white">
-              <a 
+              <a
                 href="#hero"
                 className="mobile-menu-link px-4 py-3 hover:text-white/80 hover:bg-white/10 rounded-lg gentle-animation font-medium text-lg active:bg-white/20"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Home
               </a>
-              <a 
-                href="#about" 
+              <a
+                href="#about"
                 className="mobile-menu-link px-4 py-3 hover:text-white/80 hover:bg-white/10 rounded-lg gentle-animation font-medium text-lg active:bg-white/20"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 About
               </a>
-              <a 
-                href="#services" 
+              <a
+                href="#services"
                 className="mobile-menu-link px-4 py-3 hover:text-white/80 hover:bg-white/10 rounded-lg gentle-animation font-medium text-lg active:bg-white/20"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Services
               </a>
-              <a 
-                href="#contact" 
+              <a
+                href="#team"
+                className="mobile-menu-link px-4 py-3 hover:text-white/80 hover:bg-white/10 rounded-lg gentle-animation font-medium text-lg active:bg-white/20"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Team
+              </a>
+              <a
+                href="#contact"
                 className="mobile-menu-link px-4 py-3 hover:text-white/80 hover:bg-white/10 rounded-lg gentle-animation font-medium text-lg active:bg-white/20"
                 onClick={() => setIsMobileMenuOpen(false)}
               >

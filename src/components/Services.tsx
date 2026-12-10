@@ -1,146 +1,543 @@
-type Service = {
-  title: string
-  description: string
-  status: string
-}
+'use client'
 
-const coreServices: Service[] = [
-  {
-    title: 'Computer setup, repairs & networks',
-    description: 'Set up computers, install business networks, and troubleshoot or repair existing equipment.',
-    status: 'Available now',
-  },
-  {
-    title: 'AI workflow audits',
-    description: 'Review a business workflow and identify practical places to save time or improve handoffs with AI.',
-    status: 'Available now',
-  },
-  {
-    title: 'Business systems & software',
-    description: 'Plan, configure, integrate, or build software for the way your organisation works.',
-    status: 'Project scoping available',
-  },
-  {
-    title: 'Websites & business automation',
-    description: 'Build business websites, forms, notifications, reminders, reports, and task flows.',
-    status: 'Project scoping available',
-  },
-  {
-    title: 'Payments & financial software',
-    description: 'Discuss payment and money-management software. Regulated financial activity requires separate compliance review.',
-    status: 'Project scoping available',
-  },
-  {
-    title: 'Digital skills training',
-    description: 'Practical computer and digital-skills training for individuals, teams, and institutions.',
-    status: 'Project scoping available',
-  },
-]
-
-const productServices: Service[] = [
-  {
-    title: 'AI assistants & workflow tools',
-    description: 'Design and build task-focused assistants for business support, internal knowledge, and routine workflows.',
-    status: 'Ready for client scoping',
-  },
-  {
-    title: 'VR/AR training & simulations',
-    description: 'Create immersive training, demonstration, or testing experiences for teams and learning institutions.',
-    status: 'Ready for client scoping',
-  },
-  {
-    title: 'AI product & sales testing',
-    description: 'Prototype tools to test product ideas, customer messaging, and sales workflows using AI.',
-    status: 'Ready for client scoping',
-  },
-  {
-    title: 'Hotel & hospital operations systems',
-    description: 'Explore scheduling, service coordination, and administrative tools. Health-related data and workflows need privacy review.',
-    status: 'Ready for client scoping',
-  },
-  {
-    title: 'Mobile device recovery & management',
-    description: 'Build owner-authorised device recovery and management tools with consent and privacy controls.',
-    status: 'Ready for client scoping',
-  },
-  {
-    title: 'E-commerce & online shops',
-    description: 'Create product catalogues, storefronts, order flows, and integrations for selling online.',
-    status: 'Ready for client scoping',
-  },
-  {
-    title: 'Financial platform prototypes',
-    description: 'Scope software prototypes for financial products. Brokerage, trading, or payment features require legal and regulatory review before launch.',
-    status: 'Ready for client scoping',
-  },
-]
-
-function ServiceCard({ service }: { service: Service }) {
-  return (
-    <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-emerald-300/40 hover:bg-white/[0.07]">
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" aria-hidden="true" />
-        <span className="rounded-full border border-emerald-200/20 bg-emerald-200/10 px-3 py-1 text-xs font-semibold text-emerald-100">
-          {service.status}
-        </span>
-      </div>
-      <h3 className="text-xl font-semibold leading-snug text-white">{service.title}</h3>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">{service.description}</p>
-      <a
-        className="mt-6 inline-flex w-fit items-center rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:border-emerald-200 hover:text-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200"
-        href={`https://wa.me/254798303978?text=${encodeURIComponent(`Hello VEXNOVA LABS, I would like to discuss ${service.title}.`)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Discuss this service <span className="ml-2" aria-hidden="true">↗</span>
-      </a>
-    </article>
-  )
-}
+import { useState, useEffect } from 'react'
+import { ImageWithFallback } from './figma/ImageWithFallback'
 
 export function Services() {
+  const [isVisible, setIsVisible] = useState(false)
+  const [hoveredPhoto, setHoveredPhoto] = useState<string | null>(null)
+
+  const services = [
+    {
+      id: 'campaigns',
+      title: "Computer, Network & IT Support",
+      description: "Available now: computer setup, network installation, and repairs. IT, cloud, and cybersecurity support: available to discuss.",
+      color: 'accent-emerald',
+      rotation: 'rotate-2',
+      image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=300&fit=crop&auto=format'
+    },
+    {
+      id: 'brand-films',
+      title: "Business Systems & Software",
+      description: "Available to discuss: business software setup, systems integration, and custom tools shaped around your requirements.",
+      color: 'accent-blue',
+      rotation: '-rotate-1',
+      image: 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&h=300&fit=crop&auto=format'
+    },
+    {
+      id: 'trailers',
+      title: "Payments & Financial Systems",
+      description: "Available to discuss: payment, money-management, and financial management systems. Scope and regulatory boundaries need review.",
+      color: 'accent-purple',
+      rotation: 'rotate-1',
+      image: 'https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&h=300&fit=crop&auto=format'
+    },
+    {
+      id: 'short-films',
+      title: "Websites & Business Automation",
+      description: "Available to discuss: business websites, forms, hosting, maintenance, reminders, notifications, task flows, and reports.",
+      color: 'accent-emerald',
+      rotation: '-rotate-2',
+      image: 'https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=400&h=300&fit=crop&auto=format'
+    },
+    {
+      id: 'animation',
+      title: "Training & Education",
+      description: "Digital-skills and computer classes are available to discuss for individuals, teams, and institutions.",
+      color: 'accent-blue',
+      rotation: 'rotate-3',
+      image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400&h=300&fit=crop&auto=format'
+    },
+    {
+      id: 'social',
+      title: "AI Workflow Audits",
+      description: "Available now: review a business workflow and identify practical opportunities to improve it with AI.",
+      color: 'accent-purple',
+      rotation: '-rotate-1',
+      image: 'https://images.unsplash.com/photo-1562577309-4932fdd64cd1?w=400&h=300&fit=crop&auto=format'
+    }
+  ]
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 300)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
-    <section className="relative overflow-hidden bg-[#100b09] py-20 sm:py-28">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.12),_transparent_55%)]" />
-      <div className="relative mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        <header className="mx-auto mb-14 max-w-3xl text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-emerald-200">Services</p>
-          <h2 className="text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">Technology that gets to work</h2>
-          <p className="mt-6 text-lg leading-relaxed text-white/70">
-            Start with a real business need. We will agree the scope, deliverables, fees, and next steps before work begins.
+    <section className="relative py-20" style={{
+      background: 'linear-gradient(135deg, #2d1810 0%, #1a0f08 30%, #0f0704 60%, #1a0f08 100%)',
+      overflow: 'visible'
+    }}>
+
+      {/* Photo Lab Background Elements */}
+      <div className="absolute inset-0">
+        {/* Darkroom ambient lighting effect */}
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-red-900/20 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-amber-900/15 rounded-full blur-2xl" />
+
+        {/* Equipment silhouettes */}
+        <div className="absolute bottom-8 left-8 w-16 h-24 bg-black/40 rounded-t-lg transform rotate-3" />
+        <div className="absolute bottom-8 right-8 w-12 h-20 bg-black/30 rounded-lg transform -rotate-2" />
+
+        {/* Chemical trays suggestion */}
+        <div className="absolute bottom-12 left-1/4 w-32 h-8 bg-black/30 rounded-lg transform rotate-1" />
+        <div className="absolute bottom-12 right-1/4 w-28 h-6 bg-black/25 rounded-lg transform -rotate-1" />
+      </div>
+
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className={`inline-flex items-center gap-3 mb-6 transform transition-all duration-1000 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+          }`}>
+            <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
+            <span className="text-sm font-semibold text-amber-200/80">
+              Our Service Categories
+            </span>
+            <div className="w-3 h-3 bg-amber-500 rounded-full animate-pulse" />
+          </div>
+
+          <h2 className={`text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-6 text-amber-100 transform transition-all duration-1000 delay-200 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
+          }`}>
+            Explore Our Services
+          </h2>
+
+          <p className={`text-xl text-amber-200/90 leading-relaxed max-w-3xl mx-auto transform transition-all duration-1000 delay-400 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+          }`}>
+            Six categories. Clear availability. Discuss your needs before agreeing scope, fees, or delivery. Images are illustrative.
           </p>
-        </header>
+        </div>
 
-        <section aria-labelledby="core-services-heading">
-          <div className="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h3 id="core-services-heading" className="text-2xl font-bold text-white">IT and business technology</h3>
-              <p className="mt-2 text-sm text-white/60">Computer, network, workflow, and implementation support.</p>
+        {/* Photo Lab Clotheslines */}
+        <div className={`w-full transform transition-all duration-1000 delay-600 ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
+        }`} style={{ overflow: 'visible' }}>
+
+          {/* First Clothesline - Top Row */}
+          <div className="relative mb-24" style={{ overflow: 'visible' }}>
+            {/* Ultra-Realistic Rope - Full width from edge to edge */}
+            <div className="absolute top-8 left-0 right-0 h-4 rope-sway">
+              {/* Rope base with realistic hemp coloring */}
+              <div className="w-full h-full bg-gradient-to-b from-yellow-800 via-amber-900 to-yellow-900 rounded-full shadow-lg" />
+
+              {/* Primary twisted fiber strands */}
+              <div className="absolute inset-0 opacity-90 rounded-full"
+                   style={{
+                     backgroundImage: `
+                       repeating-conic-gradient(
+                         from 0deg at 50% 50%,
+                         #8B4513 0deg,
+                         #A0522D 30deg,
+                         #654321 60deg,
+                         #8B4513 90deg,
+                         #A0522D 120deg,
+                         #654321 150deg,
+                         #8B4513 180deg,
+                         #A0522D 210deg,
+                         #654321 240deg,
+                         #8B4513 270deg,
+                         #A0522D 300deg,
+                         #654321 330deg
+                       ),
+                       repeating-linear-gradient(
+                         45deg,
+                         rgba(139,69,19,0.6) 0px,
+                         rgba(160,82,45,0.4) 2px,
+                         transparent 4px,
+                         rgba(101,67,33,0.6) 6px,
+                         transparent 8px
+                       ),
+                       repeating-linear-gradient(
+                         -45deg,
+                         rgba(160,82,45,0.5) 0px,
+                         transparent 2px,
+                         rgba(139,69,19,0.6) 4px,
+                         rgba(101,67,33,0.4) 6px,
+                         transparent 8px
+                       )
+                     `,
+                     backgroundSize: '100% 100%, 12px 100%, 14px 100%'
+                   }} />
+
+              {/* Individual fiber highlights */}
+              <div className="absolute inset-0 opacity-60 rounded-full"
+                   style={{
+                     backgroundImage: `
+                       radial-gradient(ellipse at 20% 30%, rgba(218,165,32,0.8) 0%, transparent 30%),
+                       radial-gradient(ellipse at 60% 20%, rgba(205,133,63,0.6) 0%, transparent 25%),
+                       radial-gradient(ellipse at 80% 70%, rgba(210,180,140,0.7) 0%, transparent 35%),
+                       radial-gradient(ellipse at 40% 80%, rgba(222,184,135,0.5) 0%, transparent 30%)
+                     `
+                   }} />
+
+              {/* Rope dimensional highlighting */}
+              <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-transparent via-yellow-700 to-transparent rounded-full opacity-80" />
+
+              {/* Deep rope shadow for realism */}
+              <div className="absolute top-2 left-0 right-0 h-2 bg-gradient-to-r from-transparent via-yellow-950 to-transparent rounded-full opacity-70" />
+
+              {/* Multi-layer drop shadow */}
+              <div className="absolute -bottom-3 left-0 right-0 h-4 bg-black/30 rounded-full blur-xl" />
+              <div className="absolute -bottom-1 left-0 right-0 h-2 bg-black/50 rounded-full blur-sm" />
             </div>
-            <span className="text-sm text-white/50">Available now or scoped to your needs</span>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {coreServices.map((service) => <ServiceCard key={service.title} service={service} />)}
-          </div>
-        </section>
 
-        <section className="mt-16" aria-labelledby="product-services-heading">
-          <div className="mb-7 max-w-3xl">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-200">Custom builds</p>
-            <h3 id="product-services-heading" className="text-2xl font-bold text-white sm:text-3xl">Product development services</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/65">
-              These are services available for client projects, not off-the-shelf VEXNOVA products. Each starts with discovery and a scoped proposal; privacy, safety, and regulatory needs are reviewed where relevant.
+            {/* Heavy-duty wall anchor points */}
+            <div className="absolute left-0 sm:-left-10 top-4 w-10 h-10 bg-gradient-to-br from-gray-500 to-gray-800 rounded-full shadow-xl border border-gray-400">
+              <div className="absolute top-1.5 left-1.5 w-3 h-3 bg-gray-300 rounded-full opacity-80" />
+              <div className="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 bg-black/60 rounded-full" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-gray-900 rounded-full" />
+            </div>
+            <div className="absolute right-0 sm:-right-10 top-4 w-10 h-10 bg-gradient-to-br from-gray-500 to-gray-800 rounded-full shadow-xl border border-gray-400">
+              <div className="absolute top-1.5 left-1.5 w-3 h-3 bg-gray-300 rounded-full opacity-80" />
+              <div className="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 bg-black/60 rounded-full" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-gray-900 rounded-full" />
+            </div>
+
+            {/* Photos hanging from first line */}
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-8 lg:gap-16 pt-20 max-w-7xl mx-auto px-4">
+              {services.slice(0, 3).map((service, index) => (
+                <div
+                  key={service.id}
+                  className={`transform transition-all duration-700 ${
+                    hoveredPhoto === service.id ? 'scale-105 -translate-y-2' : 'scale-100'
+                  } ${
+                     index === 0 ? 'photo-sway-1' : index === 1 ? 'photo-sway-2' : 'photo-sway-3'
+                  }`}
+                   style={{
+                     transitionDelay: `${index * 200 + 800}ms`
+                   }}
+                  onMouseEnter={() => setHoveredPhoto(service.id)}
+                  onMouseLeave={() => setHoveredPhoto(null)}
+                >
+                  {/* Simple Realistic Wooden Clothespin */}
+                  <div className="absolute -top-8 left-1/2 -translate-x-1/2 z-20">
+                    {/* Clothespin body */}
+                    <div className="relative w-5 h-10">
+                      {/* Left wooden half */}
+                      <div className="absolute left-0 top-0 w-2.5 h-10 bg-gradient-to-r from-yellow-200 to-orange-200 rounded-l-md shadow-md border-r border-orange-300/30">
+                        {/* Simple wood grain */}
+                        <div className="absolute inset-0 opacity-30 rounded-l-md"
+                             style={{
+                               backgroundImage: `
+                                 linear-gradient(0deg,
+                                   rgba(139,69,19,0.2) 0%,
+                                   transparent 20%,
+                                   rgba(160,82,45,0.15) 40%,
+                                   transparent 60%,
+                                   rgba(139,69,19,0.2) 80%,
+                                   transparent 100%
+                                 )
+                               `,
+                               backgroundSize: '100% 8px'
+                             }} />
+                      </div>
+
+                      {/* Right wooden half */}
+                      <div className="absolute right-0 top-0 w-2.5 h-10 bg-gradient-to-l from-yellow-200 to-orange-200 rounded-r-md shadow-md border-l border-orange-300/30">
+                        {/* Simple wood grain */}
+                        <div className="absolute inset-0 opacity-30 rounded-r-md"
+                             style={{
+                               backgroundImage: `
+                                 linear-gradient(0deg,
+                                   rgba(139,69,19,0.2) 0%,
+                                   transparent 20%,
+                                   rgba(160,82,45,0.15) 40%,
+                                   transparent 60%,
+                                   rgba(139,69,19,0.2) 80%,
+                                   transparent 100%
+                                 )
+                               `,
+                               backgroundSize: '100% 8px'
+                             }} />
+                      </div>
+
+                      {/* Simple metal spring */}
+                      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-4 h-2 bg-gradient-to-b from-gray-300 to-gray-500 rounded-sm shadow-sm">
+                        {/* Spring coils */}
+                        <div className="absolute top-0.5 left-1/2 -translate-x-1/2 w-3 h-0.5 bg-gray-400 rounded-full" />
+                        <div className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-3 h-0.5 bg-gray-400 rounded-full" />
+                      </div>
+
+                      {/* Clothespin tips */}
+                      <div className="absolute bottom-0 left-0 w-2.5 h-2 bg-gradient-to-b from-orange-200 to-orange-300 rounded-b-md" />
+                      <div className="absolute bottom-0 right-0 w-2.5 h-2 bg-gradient-to-b from-orange-200 to-orange-300 rounded-b-md" />
+                    </div>
+                  </div>
+
+                  {/* Photo */}
+                  <div className="relative bg-white p-4 pb-8 shadow-2xl cursor-pointer w-[260px] sm:w-[280px] max-w-[90vw]"
+                       style={{
+                         filter: hoveredPhoto === service.id ? 'brightness(1.1) contrast(1.05)' : 'brightness(1) contrast(0.95)',
+                         boxShadow: `
+                           0 20px 40px rgba(0,0,0,0.6),
+                           0 8px 16px rgba(0,0,0,0.4),
+                           inset 0 1px 0 rgba(255,255,255,0.9)
+                         `
+                       }}>
+
+                    {/* Photo Area */}
+                    <div className="h-48 mb-6 rounded-sm relative">
+                      <ImageWithFallback
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover rounded-sm"
+                        style={{
+                          filter: 'sepia(15%) saturate(85%) brightness(90%) contrast(1.1)'
+                        }}
+                      />
+
+                      {/* Darkroom development effects */}
+                      <div className="absolute inset-0 bg-red-900/5 rounded-sm" />
+                      <div className="absolute inset-0 opacity-[0.03] rounded-sm"
+                           style={{
+                             backgroundImage: `radial-gradient(circle at 1px 1px, rgba(139,69,19,0.8) 1px, transparent 0)`,
+                             backgroundSize: '3px 3px'
+                           }} />
+
+                      {/* Corner curl effect */}
+                      <div className="absolute top-2 right-2 w-6 h-6 bg-white/20 rounded-full transform rotate-45" />
+                    </div>
+
+                    {/* Text */}
+                    <div className="relative">
+                      <h3 className="font-black text-lg text-gray-800 mb-3 leading-tight">
+                        {service.title}
+                      </h3>
+
+                      <p className="text-sm text-gray-600 leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
+
+                    {/* Vintage photo aging effects */}
+                    <div className="absolute top-3 right-3 w-4 h-4 bg-yellow-100/30 rounded-full" />
+                    <div className="absolute bottom-8 left-3 w-2 h-8 bg-yellow-100/20 rounded-full transform rotate-15" />
+
+                    {/* Developer stamp */}
+                    <div className="absolute bottom-2 right-2 text-xs text-gray-400 font-mono opacity-60">
+                      VEXNOVA LABS
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Second Clothesline - Bottom Row */}
+          <div className="relative" style={{ overflow: 'visible' }}>
+            {/* Ultra-Realistic Rope - Full width from edge to edge */}
+            <div className="absolute top-8 left-0 right-0 h-4 rope-sway" style={{ animationDelay: '2s' }}>
+              {/* Rope base with realistic hemp coloring */}
+              <div className="w-full h-full bg-gradient-to-b from-yellow-800 via-amber-900 to-yellow-900 rounded-full shadow-lg" />
+
+              {/* Primary twisted fiber strands */}
+              <div className="absolute inset-0 opacity-90 rounded-full"
+                   style={{
+                     backgroundImage: `
+                       repeating-conic-gradient(
+                         from 0deg at 50% 50%,
+                         #8B4513 0deg,
+                         #A0522D 30deg,
+                         #654321 60deg,
+                         #8B4513 90deg,
+                         #A0522D 120deg,
+                         #654321 150deg,
+                         #8B4513 180deg,
+                         #A0522D 210deg,
+                         #654321 240deg,
+                         #8B4513 270deg,
+                         #A0522D 300deg,
+                         #654321 330deg
+                       ),
+                       repeating-linear-gradient(
+                         45deg,
+                         rgba(139,69,19,0.6) 0px,
+                         rgba(160,82,45,0.4) 2px,
+                         transparent 4px,
+                         rgba(101,67,33,0.6) 6px,
+                         transparent 8px
+                       ),
+                       repeating-linear-gradient(
+                         -45deg,
+                         rgba(160,82,45,0.5) 0px,
+                         transparent 2px,
+                         rgba(139,69,19,0.6) 4px,
+                         rgba(101,67,33,0.4) 6px,
+                         transparent 8px
+                       )
+                     `,
+                     backgroundSize: '100% 100%, 12px 100%, 14px 100%'
+                   }} />
+
+              {/* Individual fiber highlights */}
+              <div className="absolute inset-0 opacity-60 rounded-full"
+                   style={{
+                     backgroundImage: `
+                       radial-gradient(ellipse at 20% 30%, rgba(218,165,32,0.8) 0%, transparent 30%),
+                       radial-gradient(ellipse at 60% 20%, rgba(205,133,63,0.6) 0%, transparent 25%),
+                       radial-gradient(ellipse at 80% 70%, rgba(210,180,140,0.7) 0%, transparent 35%),
+                       radial-gradient(ellipse at 40% 80%, rgba(222,184,135,0.5) 0%, transparent 30%)
+                     `
+                   }} />
+
+              {/* Rope dimensional highlighting */}
+              <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-transparent via-yellow-700 to-transparent rounded-full opacity-80" />
+
+              {/* Deep rope shadow for realism */}
+              <div className="absolute top-2 left-0 right-0 h-2 bg-gradient-to-r from-transparent via-yellow-950 to-transparent rounded-full opacity-70" />
+
+              {/* Multi-layer drop shadow */}
+              <div className="absolute -bottom-3 left-0 right-0 h-4 bg-black/30 rounded-full blur-xl" />
+              <div className="absolute -bottom-1 left-0 right-0 h-2 bg-black/50 rounded-full blur-sm" />
+            </div>
+
+            {/* Heavy-duty wall anchor points */}
+            <div className="absolute left-0 sm:-left-10 top-4 w-10 h-10 bg-gradient-to-br from-gray-500 to-gray-800 rounded-full shadow-xl border border-gray-400">
+              <div className="absolute top-1.5 left-1.5 w-3 h-3 bg-gray-300 rounded-full opacity-80" />
+              <div className="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 bg-black/60 rounded-full" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-gray-900 rounded-full" />
+            </div>
+            <div className="absolute right-0 sm:-right-10 top-4 w-10 h-10 bg-gradient-to-br from-gray-500 to-gray-800 rounded-full shadow-xl border border-gray-400">
+              <div className="absolute top-1.5 left-1.5 w-3 h-3 bg-gray-300 rounded-full opacity-80" />
+              <div className="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 bg-black/60 rounded-full" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-gray-900 rounded-full" />
+            </div>
+
+            {/* Photos hanging from second line */}
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-8 lg:gap-16 pt-20 max-w-7xl mx-auto px-4">
+              {services.slice(3, 6).map((service, index) => (
+                <div
+                  key={service.id}
+                  className={`transform transition-all duration-700 ${
+                    hoveredPhoto === service.id ? 'scale-105 -translate-y-2' : 'scale-100'
+                  } ${
+                     index === 0 ? 'photo-sway-3' : index === 1 ? 'photo-sway-1' : 'photo-sway-2'
+                  }`}
+                   style={{
+                     transitionDelay: `${(index + 3) * 200 + 800}ms`,
+                     animationDelay: `${index * 1.5 + 3}s`
+                   }}
+                  onMouseEnter={() => setHoveredPhoto(service.id)}
+                  onMouseLeave={() => setHoveredPhoto(null)}
+                >
+                  {/* Simple Realistic Wooden Clothespin */}
+                  <div className="absolute -top-8 left-1/2 -translate-x-1/2 z-20">
+                    {/* Clothespin body */}
+                    <div className="relative w-5 h-10">
+                      {/* Left wooden half */}
+                      <div className="absolute left-0 top-0 w-2.5 h-10 bg-gradient-to-r from-yellow-200 to-orange-200 rounded-l-md shadow-md border-r border-orange-300/30">
+                        {/* Simple wood grain */}
+                        <div className="absolute inset-0 opacity-30 rounded-l-md"
+                             style={{
+                               backgroundImage: `
+                                 linear-gradient(0deg,
+                                   rgba(139,69,19,0.2) 0%,
+                                   transparent 20%,
+                                   rgba(160,82,45,0.15) 40%,
+                                   transparent 60%,
+                                   rgba(139,69,19,0.2) 80%,
+                                   transparent 100%
+                                 )
+                               `,
+                               backgroundSize: '100% 8px'
+                             }} />
+                      </div>
+
+                      {/* Right wooden half */}
+                      <div className="absolute right-0 top-0 w-2.5 h-10 bg-gradient-to-l from-yellow-200 to-orange-200 rounded-r-md shadow-md border-l border-orange-300/30">
+                        {/* Simple wood grain */}
+                        <div className="absolute inset-0 opacity-30 rounded-r-md"
+                             style={{
+                               backgroundImage: `
+                                 linear-gradient(0deg,
+                                   rgba(139,69,19,0.2) 0%,
+                                   transparent 20%,
+                                   rgba(160,82,45,0.15) 40%,
+                                   transparent 60%,
+                                   rgba(139,69,19,0.2) 80%,
+                                   transparent 100%
+                                 )
+                               `,
+                               backgroundSize: '100% 8px'
+                             }} />
+                      </div>
+
+                      {/* Simple metal spring */}
+                      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-4 h-2 bg-gradient-to-b from-gray-300 to-gray-500 rounded-sm shadow-sm">
+                        {/* Spring coils */}
+                        <div className="absolute top-0.5 left-1/2 -translate-x-1/2 w-3 h-0.5 bg-gray-400 rounded-full" />
+                        <div className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-3 h-0.5 bg-gray-400 rounded-full" />
+                      </div>
+
+                      {/* Clothespin tips */}
+                      <div className="absolute bottom-0 left-0 w-2.5 h-2 bg-gradient-to-b from-orange-200 to-orange-300 rounded-b-md" />
+                      <div className="absolute bottom-0 right-0 w-2.5 h-2 bg-gradient-to-b from-orange-200 to-orange-300 rounded-b-md" />
+                    </div>
+                  </div>
+
+                  {/* Photo - Same structure as above */}
+                  <div className="relative bg-white p-4 pb-8 shadow-2xl cursor-pointer w-[260px] sm:w-[280px] max-w-[90vw]"
+                       style={{
+                         filter: hoveredPhoto === service.id ? 'brightness(1.1) contrast(1.05)' : 'brightness(1) contrast(0.95)',
+                         boxShadow: `
+                           0 20px 40px rgba(0,0,0,0.6),
+                           0 8px 16px rgba(0,0,0,0.4),
+                           inset 0 1px 0 rgba(255,255,255,0.9)
+                         `
+                       }}>
+
+                    <div className="h-48 mb-6 rounded-sm relative">
+                      <ImageWithFallback
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover rounded-sm"
+                        style={{
+                          filter: 'sepia(15%) saturate(85%) brightness(90%) contrast(1.1)'
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-red-900/5 rounded-sm" />
+                      <div className="absolute inset-0 opacity-[0.03] rounded-sm"
+                           style={{
+                             backgroundImage: `radial-gradient(circle at 1px 1px, rgba(139,69,19,0.8) 1px, transparent 0)`,
+                             backgroundSize: '3px 3px'
+                           }} />
+                      <div className="absolute top-2 right-2 w-6 h-6 bg-white/20 rounded-full transform rotate-45" />
+                    </div>
+
+                    <div className="relative">
+                      <h3 className="font-black text-lg text-gray-800 mb-3 leading-tight">
+                        {service.title}
+                      </h3>
+
+                      <p className="text-sm text-gray-600 leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
+
+                    <div className="absolute top-3 right-3 w-4 h-4 bg-yellow-100/30 rounded-full" />
+                    <div className="absolute bottom-8 left-3 w-2 h-8 bg-yellow-100/20 rounded-full transform rotate-15" />
+
+                    <div className="absolute bottom-2 right-2 text-xs text-gray-400 font-mono opacity-60">
+                      VEXNOVA LABS
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Darkroom atmosphere note */}
+          <div className="mt-16 text-center">
+            <p className="text-sm text-amber-200/70 leading-relaxed max-w-2xl mx-auto">
+              Choose a service, describe your needs, and agree the scope with VEXNOVA LABS. Availability and delivery depend on the project.
             </p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {productServices.map((service) => <ServiceCard key={service.title} service={service} />)}
-          </div>
-        </section>
-
-        <p className="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-white/55">
-          Have a different idea? Tell us what you need and we can discuss whether it is a fit.
-        </p>
+        </div>
       </div>
+
     </section>
   )
 }

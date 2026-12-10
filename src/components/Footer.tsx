@@ -13,9 +13,9 @@ const confirmedServices = [
 ]
 
 const emergingSolutions = [
-  'Websites & Automation',
-  'Training & Education',
-  'AI, VR/AR Concepts',
+  'AI & workflow tools',
+  'Immersive learning',
+  'Digital commerce',
 ]
 
 const columnHeadingClass = 'mb-4 text-sm font-semibold text-background'
@@ -33,7 +33,7 @@ export function Footer() {
               VEXNOVA LABS
             </h2>
             <p className="mt-2 text-sm font-medium tracking-wide text-background/70">
-              Technology for your business.
+              Useful ideas. Real-world progress.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3" aria-label="Social profiles">
               <a
@@ -76,6 +76,7 @@ export function Footer() {
               <li><a href="#hero" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Home</a></li>
               <li><a href="#about" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">About</a></li>
               <li><a href="#services" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Services</a></li>
+              <li><a href="#team" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Team</a></li>
               <li><a href="#contact" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Contact</a></li>
             </ul>
           </nav>
@@ -91,7 +92,7 @@ export function Footer() {
 
           <section aria-labelledby="footer-emerging">
             <h3 id="footer-emerging" className={columnHeadingClass}>
-              Emerging solutions
+              Areas we explore
             </h3>
             <p className="mb-3 max-w-xs text-sm leading-relaxed text-background/45">
               Areas we can scope and develop with you.

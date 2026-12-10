@@ -7,6 +7,7 @@ const Portfolio = lazy(() => import('./components/Portfolio').then(({ Portfolio 
 const Awards = lazy(() => import('./components/Awards').then(({ Awards }) => ({ default: Awards })))
 const About = lazy(() => import('./components/About').then(({ About }) => ({ default: About })))
 const Services = lazy(() => import('./components/Services').then(({ Services }) => ({ default: Services })))
+const Team = lazy(() => import('./components/Team').then(({ Team }) => ({ default: Team })))
 const Contact = lazy(() => import('./components/Contact').then(({ Contact }) => ({ default: Contact })))
 const ResetPassword = lazy(() => import('./components/ResetPassword').then(({ ResetPassword }) => ({ default: ResetPassword })))
 const PrivacyPolicy = lazy(() => import('./pages/LegalPages').then(({ PrivacyPolicy }) => ({ default: PrivacyPolicy })))
@@ -45,8 +46,11 @@ export default function App() {
         <DeferredSection id="about" label="About section" estimatedHeight={760}>
           <About />
         </DeferredSection>
-        <DeferredSection id="services" label="Services section" estimatedHeight={1900}>
+        <DeferredSection id="services" label="Services section" estimatedHeight={1100}>
           <Services />
+        </DeferredSection>
+        <DeferredSection id="team" label="Team section" estimatedHeight={760}>
+          <Team />
         </DeferredSection>
         <DeferredSection id="contact" label="Contact section" estimatedHeight={680}>
           <Contact />

@@ -1,333 +1,105 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import storyboardImage from '@/assets/storyboard-image.avif'
-
-type ProcessStep = {
-  number: string
-  title: string
-  description: string
-  color: 'accent-blue' | 'accent-emerald' | 'accent-purple'
-}
-
-const processSteps: ProcessStep[] = [
-  { number: '01', title: 'Choose a Service', description: 'Explore the catalogue and check availability', color: 'accent-blue' },
-  { number: '02', title: 'Describe Your Need', description: 'Tell us your goals and current setup', color: 'accent-emerald' },
-  { number: '03', title: 'Discuss the Scope', description: 'Review requirements, access, and next steps', color: 'accent-purple' },
-  { number: '04', title: 'Agree the Proposal', description: 'Confirm deliverables, fees, and responsibilities', color: 'accent-blue' },
-  { number: '05', title: 'Review & Handover', description: 'Check the agreed work and handover materials', color: 'accent-purple' },
+const explorationAreas = [
+  {
+    title: 'AI and useful software',
+    description: 'Assistants, workflow tools, and ways to test product ideas.',
+  },
+  {
+    title: 'Immersive learning',
+    description: 'VR and AR experiences for training, demonstration, and testing.',
+  },
+  {
+    title: 'Business operations',
+    description: 'Digital tools for hospitality, healthcare administration, and commerce.',
+  },
+  {
+    title: 'Secure digital services',
+    description: 'Privacy-minded mobile tools and financial technology directions.',
+  },
 ]
 
-const processStepBorders: Record<ProcessStep['color'], string> = {
-  'accent-blue': 'border-accent-blue',
-  'accent-emerald': 'border-accent-emerald',
-  'accent-purple': 'border-accent-purple',
-}
+const principles = [
+  {
+    number: '01',
+    title: 'Start with a real need',
+    description: 'Understand the people, problem, and current way of working before proposing technology.',
+  },
+  {
+    number: '02',
+    title: 'Keep the scope clear',
+    description: 'Agree what will be delivered, what it costs, and what responsibilities each side has.',
+  },
+  {
+    number: '03',
+    title: 'Build with care',
+    description: 'Test the work, consider privacy and safety, and hand it over with clear next steps.',
+  },
+]
 
 export function About() {
-  const [activeFrame, setActiveFrame] = useState(-1)
-  const [animationStarted, setAnimationStarted] = useState(false)
-
-  useEffect(() => {
-    const timers: ReturnType<typeof setTimeout>[] = []
-    timers.push(setTimeout(() => {
-      setAnimationStarted(true)
-      processSteps.forEach((_, index) => {
-        timers.push(setTimeout(() => setActiveFrame(index), index * 2000 + 1000))
-      })
-    }, 3000))
-
-    return () => timers.forEach(clearTimeout)
-  }, [])
-
   return (
-    <section className="relative py-20 bg-background overflow-hidden">
-      
-      {/* Cinematic Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-card/20 to-background" />
-      
-      {/* Film Grain Effect */}
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none">
-        <div className="w-full h-full" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(0,0,0,0.8) 1px, transparent 0)`,
-          backgroundSize: '3px 3px',
-          animation: 'filmGrain 8s infinite'
-        }} />
-      </div>
-
-      <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-3 mb-6">
-            <div className="w-3 h-3 bg-accent-emerald rounded-full animate-pulse" />
-            <span className="text-sm font-semibold text-muted-foreground">
+    <section className="relative overflow-hidden bg-[#0b0d12] py-24 text-white sm:py-32">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(153,27,27,0.18),_transparent_42%),radial-gradient(ellipse_at_bottom_right,_rgba(180,83,9,0.12),_transparent_38%)]" />
+      <div className="relative mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+        <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+          <div>
+            <div className="mb-6 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-amber-200/80">
+              <span className="h-2.5 w-2.5 rounded-full bg-red-500" aria-hidden="true" />
               About VEXNOVA LABS
-            </span>
-            <div className="w-3 h-3 bg-accent-blue rounded-full animate-pulse" />
+            </div>
+            <h2 id="about-heading" className="max-w-2xl text-4xl font-black leading-tight text-amber-50 sm:text-5xl lg:text-6xl">
+              Useful ideas. Real-world progress.
+            </h2>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/75">
+              VEXNOVA LABS is a Kenya-based technology company focused on practical ways to solve everyday business and technology problems.
+            </p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
+              We help with computer and network support, business technology, and AI workflow audits. Our direction is to turn useful ideas into tools people can put to work.
+            </p>
+            <a
+              href="#services"
+              className="mt-8 inline-flex items-center rounded-full border border-amber-200/40 px-6 py-3 text-sm font-semibold text-amber-50 transition hover:bg-amber-100 hover:text-[#17100c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+            >
+              Explore our services <span className="ml-2" aria-hidden="true">↗</span>
+            </a>
           </div>
-          
-          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-6 text-foreground">
-            From Your Need to a Clear Plan
-          </h2>
-          
-          <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            VEXNOVA LABS brings computer and network services together with business systems, websites, automation, and AI workflow audits.
-          </p>
-        </div>
 
-        {/* Film Strip Container */}
-        <div className="relative max-w-7xl mx-auto">
-          
-          {/* Film Strip Background */}
-          <div className="relative bg-gradient-to-r from-gray-950 via-gray-900 to-gray-950 rounded-xl overflow-hidden"
-               style={{ boxShadow: '0 25px 50px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.05)' }}>
-            
-            {/* Film Perforations - Top - Now animated */}
-            <div className="absolute top-0 left-0 right-0 h-6 bg-black z-20 overflow-hidden">
-              <div className={`flex items-center justify-between px-12 h-full ${
-                animationStarted ? 'perforations-scroll-animation' : ''
-              }`} style={{ width: '200%' }}>
-                {/* First set of perforations */}
-                {[...Array(20)].map((_, i) => (
-                  <div key={`top-${i}`} className="w-4 h-3 bg-gray-800 rounded-sm border border-gray-700 flex-shrink-0" 
-                       style={{ boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.8)' }} />
-                ))}
-                {/* Duplicate set for seamless loop */}
-                {[...Array(20)].map((_, i) => (
-                  <div key={`top-dup-${i}`} className="w-4 h-3 bg-gray-800 rounded-sm border border-gray-700 flex-shrink-0" 
-                       style={{ boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.8)' }} />
-                ))}
-              </div>
-            </div>
-            
-            {/* Film Perforations - Bottom - Now animated */}
-            <div className="absolute bottom-0 left-0 right-0 h-6 bg-black z-20 overflow-hidden">
-              <div className={`flex items-center justify-between px-12 h-full ${
-                animationStarted ? 'perforations-scroll-animation' : ''
-              }`} style={{ width: '200%' }}>
-                {/* First set of perforations */}
-                {[...Array(20)].map((_, i) => (
-                  <div key={`bottom-${i}`} className="w-4 h-3 bg-gray-800 rounded-sm border border-gray-700 flex-shrink-0"
-                       style={{ boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.8)' }} />
-                ))}
-                {/* Duplicate set for seamless loop */}
-                {[...Array(20)].map((_, i) => (
-                  <div key={`bottom-dup-${i}`} className="w-4 h-3 bg-gray-800 rounded-sm border border-gray-700 flex-shrink-0"
-                       style={{ boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.8)' }} />
-                ))}
-              </div>
-            </div>
-
-            {/* Film Frames Container - Scrolling Animation */}
-            <div className="relative py-6 px-8 overflow-hidden h-64 max-w-full">
-              <div className={`flex transition-transform duration-1000 ease-in-out ${
-                animationStarted ? 'film-scroll-animation' : ''
-              }`} style={{ width: 'max-content', gap: '32px' }}>
-                
-                {/* Original sequence for seamless loop */}
-                {/* Start frame */}
-                <div className="flex-shrink-0 w-80 h-52 bg-gray-800 rounded-lg border-2 border-gray-700 opacity-60 flex items-center justify-center" 
-                     style={{ boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.4)' }}>
-                  <div className="text-gray-400 font-mono tracking-wider">● START</div>
-                </div>
-                
-                {/* Process Step Frames */}
-                {processSteps.map((step, index) => (
-                  <div
-                    key={step.number}
-                    className={`flex-shrink-0 w-80 h-52 bg-background rounded-lg border-4 ${
-                      activeFrame >= index 
-                        ? processStepBorders[step.color]
-                        : 'border-gray-600'
-                    }`}
-                    style={{
-                      boxShadow: '0 8px 16px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)'
-                    }}
-                  >
-                    
-                    {/* Frame Content */}
-                    <div className="relative h-full p-6 flex flex-col justify-between">
-                      
-                      {/* Frame Number Badge */}
-                      <div className="absolute -top-4 -left-4 w-12 h-12 bg-foreground text-background rounded-full flex items-center justify-center font-black z-10 border-3 border-white text-lg"
-                           style={{ boxShadow: '0 6px 12px rgba(0,0,0,0.4)' }}>
-                        {step.number}
-                      </div>
-                      
-                      {/* Content */}
-                      <div className="opacity-100">
-                        
-                        {/* Step Title */}
-                        <h3 className="font-black text-xl leading-tight mb-4 text-foreground">
-                          {step.title}
-                        </h3>
-                        
-                        {/* Step Description */}
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          {step.description}
-                        </p>
-                      </div>
-                      
-                      {/* Film frame edge lines */}
-                      <div className="absolute left-1 top-1 bottom-1 w-px bg-gray-300/20" />
-                      <div className="absolute right-1 top-1 bottom-1 w-px bg-gray-300/20" />
-                      <div className="absolute top-1 left-1 right-1 h-px bg-gray-300/20" />
-                      <div className="absolute bottom-1 left-1 right-1 h-px bg-gray-300/20" />
-                    </div>
+          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 sm:p-9">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-200">How we work</p>
+            <div className="mt-7 space-y-6">
+              {principles.map((principle) => (
+                <article key={principle.number} className="flex gap-5 border-b border-white/10 pb-6 last:border-0 last:pb-0">
+                  <span className="pt-1 font-mono text-sm text-red-300">{principle.number}</span>
+                  <div>
+                    <h3 className="text-lg font-semibold text-white">{principle.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/60">{principle.description}</p>
                   </div>
-                ))}
-                
-                {/* End frame */}
-                <div className="flex-shrink-0 w-80 h-52 bg-gray-800 rounded-lg border-2 border-gray-700 opacity-60 flex items-center justify-center"
-                     style={{ boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.4)' }}>
-                  <div className="text-gray-400 font-mono tracking-wider">● END</div>
-                </div>
-                
-                {/* Duplicate set for seamless loop */}
-                {/* Start frame duplicate */}
-                <div className="flex-shrink-0 w-80 h-52 bg-gray-800 rounded-lg border-2 border-gray-700 opacity-60 flex items-center justify-center" 
-                     style={{ boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.4)' }}>
-                  <div className="text-gray-400 font-mono tracking-wider">● START</div>
-                </div>
-                
-                {/* Process Step Frames duplicate */}
-                {processSteps.map((step, index) => (
-                  <div
-                    key={`duplicate-${step.number}`}
-                    className={`flex-shrink-0 w-80 h-52 bg-background rounded-lg border-4 ${
-                      activeFrame >= index 
-                        ? processStepBorders[step.color]
-                        : 'border-gray-600'
-                    }`}
-                    style={{
-                      boxShadow: '0 8px 16px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)'
-                    }}
-                  >
-                    
-                    {/* Frame Content */}
-                    <div className="relative h-full p-6 flex flex-col justify-between">
-                      
-                      {/* Frame Number Badge */}
-                      <div className="absolute -top-4 -left-4 w-12 h-12 bg-foreground text-background rounded-full flex items-center justify-center font-black z-10 border-3 border-white text-lg"
-                           style={{ boxShadow: '0 6px 12px rgba(0,0,0,0.4)' }}>
-                        {step.number}
-                      </div>
-                      
-                      {/* Content */}
-                      <div className="opacity-100">
-                        
-                        {/* Step Title */}
-                        <h3 className="font-black text-xl leading-tight mb-4 text-foreground">
-                          {step.title}
-                        </h3>
-                        
-                        {/* Step Description */}
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          {step.description}
-                        </p>
-                      </div>
-                      
-                      {/* Film frame edge lines */}
-                      <div className="absolute left-1 top-1 bottom-1 w-px bg-gray-300/20" />
-                      <div className="absolute right-1 top-1 bottom-1 w-px bg-gray-300/20" />
-                      <div className="absolute top-1 left-1 right-1 h-px bg-gray-300/20" />
-                      <div className="absolute bottom-1 left-1 right-1 h-px bg-gray-300/20" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          
-          {/* Enhanced Projector Light Effect */}
-          {activeFrame >= 0 && (
-            <div className="absolute inset-0 pointer-events-none">
-              <div 
-                className="absolute top-1/2 left-1/2 w-48 h-48 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-10"
-                style={{
-                  background: 'radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 20%, rgba(255,255,0,0.2) 40%, transparent 60%)',
-                  animation: 'projectorLight 12s ease-in-out infinite'
-                }}
-              />
-            </div>
-          )}
-        </div>
-
-        {/* Film Controls */}
-        <div className="mt-12 text-center">
-          <div className="inline-flex items-center gap-6 bg-card/80 backdrop-blur-sm clean-border rounded-2xl px-8 py-4 subtle-shadow">
-            
-            {/* Film Speed Indicator */}
-            <div className="flex items-center gap-3">
-              <div className="w-2 h-2 bg-accent-emerald rounded-full animate-pulse" />
-              <span className="text-sm font-semibold text-foreground">24 FPS</span>
-            </div>
-            
-            <div className="w-px h-6 bg-border" />
-            
-            {/* Duration */}
-            <div className="flex items-center gap-3">
-              <div className="w-2 h-2 bg-accent-blue rounded-full animate-pulse" style={{animationDelay: '0.5s'}} />
-              <span className="text-sm font-semibold text-foreground">5-7 Days</span>
-            </div>
-            
-            <div className="w-px h-6 bg-border" />
-            
-            {/* Quality */}
-            <div className="flex items-center gap-3">
-              <div className="w-2 h-2 bg-accent-purple rounded-full animate-pulse" style={{animationDelay: '1s'}} />
-              <span className="text-sm font-semibold text-foreground">Agreed Deliverables</span>
+                </article>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* AI Generated Content Gallery */}
-        <div className="mt-20">
-          <div className="text-center mb-8">
-            <p className="text-muted-foreground">
-              Creative inspiration from the original template — not a VEXNOVA LABS project portfolio
+        <div className="mt-24 border-t border-white/10 pt-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-200">Our direction</p>
+              <h3 className="mt-3 text-3xl font-bold text-white">Areas we are exploring</h3>
+            </div>
+            <p className="max-w-xl text-sm leading-relaxed text-white/55">
+              These are research and product directions, not launched VEXNOVA products or current service promises.
             </p>
           </div>
-          
-          {/* Gallery Image */}
-          <div className="relative max-w-6xl mx-auto">
-            <div className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-2xl p-4 overflow-hidden">
-              
-              {/* Film grain overlay for authenticity */}
-              <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
-                   style={{
-                     backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.8) 1px, transparent 0)`,
-                     backgroundSize: '4px 4px'
-                   }} />
-              
-              {/* Main gallery image */}
-              <img 
-                src={storyboardImage}
-                alt="Illustrative storyboard artwork retained from the original template"
-                className="w-full h-auto rounded-xl"
-                style={{
-                  filter: 'contrast(1.05) saturate(1.1) brightness(0.95)'
-                }}
-              />
-              
-              {/* Subtle overlay gradient for depth */}
-              <div className="absolute inset-4 rounded-xl pointer-events-none"
-                   style={{
-                     background: 'linear-gradient(135deg, rgba(37,99,235,0.03) 0%, transparent 20%, transparent 80%, rgba(124,58,237,0.03) 100%)'
-                   }} />
-            </div>
-            
-            {/* Caption */}
-            <div className="mt-6 text-center">
-              <p className="text-sm text-muted-foreground italic">
-                "Illustrative artwork — retained to preserve the template’s visual character"
-              </p>
-            </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {explorationAreas.map((area, index) => (
+              <article key={area.title} className="rounded-2xl border border-white/10 bg-black/20 p-5">
+                <span className="font-mono text-xs text-red-300">0{index + 1}</span>
+                <h4 className="mt-4 text-base font-semibold text-white">{area.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-white/55">{area.description}</p>
+              </article>
+            ))}
           </div>
         </div>
       </div>
-      
     </section>
   )
 }
