@@ -143,6 +143,7 @@ export function Services() {
         <header className="mx-auto mb-12 max-w-4xl text-center sm:mb-16">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600">Practical technology support</p>
           <h2 id="services-heading" className="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">Technology that works for your business</h2>
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-black/60 sm:text-lg">From reliable computer setups to connected networks and better workflows, get hands-on support shaped around your needs.</p>
         </header>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 sm:gap-6">

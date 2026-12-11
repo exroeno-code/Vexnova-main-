@@ -9,18 +9,8 @@ const serviceImages = [
 
 export function Portfolio() {
   return (
-    <section className="relative bg-background py-20 sm:py-28" aria-labelledby="portfolio-heading">
+    <section className="relative bg-background py-20 sm:py-28" aria-label="Portfolio">
       <div className="container mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-accent-emerald">Practical technology support</p>
-          <h2 id="portfolio-heading" className="mb-5 text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
-            Technology that works for your business
-          </h2>
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            From reliable computer setups to connected networks and better workflows, get hands-on support shaped around your needs.
-          </p>
-        </div>
-
         {/* Replace these local image files in public/images when your own photos are ready. */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
           {serviceImages.map((item) => (
