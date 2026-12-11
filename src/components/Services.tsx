@@ -65,8 +65,8 @@ const services: Service[] = [
   {
     title: 'School management systems',
     description: 'Set up and support systems for admissions, student records, attendance, timetables, exams, fees, and parent communications.',
-    image: placeholderImage,
-    alt: 'Placeholder image for school management systems',
+    image: '/images/school-management-systems.jpg',
+    alt: 'Two school staff members reviewing a management system in an office',
     items: placeholderItems,
   },
   {
