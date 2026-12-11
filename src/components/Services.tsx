@@ -58,8 +58,8 @@ const services: Service[] = [
   {
     title: 'Hotel management systems',
     description: 'Set up and support systems for bookings, rooms, housekeeping, point-of-sale, inventory, and reporting.',
-    image: placeholderImage,
-    alt: 'Placeholder image for hotel management systems',
+    image: '/images/hotel-management-systems.jpg',
+    alt: 'A hotel manager using a hospitality operations dashboard at the front desk',
     items: placeholderItems,
   },
   {
