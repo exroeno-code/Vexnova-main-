@@ -67,11 +67,8 @@ export function Contact() {
           </p>
         </div>
 
-        <dl className="mx-auto mb-10 grid max-w-5xl grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-background/50 p-5 text-sm sm:grid-cols-2 lg:grid-cols-4 sm:p-6">
+        <dl className="mx-auto mb-10 flex max-w-5xl justify-center rounded-2xl border border-white/10 bg-background/50 p-5 text-center text-sm sm:p-6">
           <div><dt className="font-semibold text-foreground">Phone / WhatsApp</dt><dd className="mt-1 text-muted-foreground">+254 798 303 978</dd></div>
-          <div><dt className="font-semibold text-foreground">Email</dt><dd className="mt-1 text-muted-foreground">[EMAIL]</dd></div>
-          <div><dt className="font-semibold text-foreground">Location / service area</dt><dd className="mt-1 text-muted-foreground">[CITY / SERVICE AREA]</dd></div>
-          <div><dt className="font-semibold text-foreground">Business hours</dt><dd className="mt-1 text-muted-foreground">[HOURS]</dd></div>
         </dl>
 
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-center lg:gap-0">
