@@ -22,18 +22,13 @@ export function Hero() {
     }
 
     if (!source.hasAttribute('src')) {
-      const downlink = (navigator as Navigator & { connection?: { downlink?: number } }).connection?.downlink
+      const connection = (navigator as Navigator & { connection?: { downlink?: number; saveData?: boolean } }).connection
+      const downlink = connection?.downlink
       const smallViewport = window.matchMedia('(max-width: 1023px)').matches
       const useLowBandwidthRendition = Boolean(source.dataset.lowBandwidthSrc) &&
-        smallViewport && (typeof downlink === 'number' ? downlink < HIGH_QUALITY_MIN_DOWNLINK_MBPS : true)
-      const useHighBandwidthMobile = smallViewport && typeof downlink === 'number' && downlink >= HIGH_QUALITY_MIN_DOWNLINK_MBPS &&
-        Boolean(source.dataset.highBandwidthMobileSrc)
-      const deferredSrc = useLowBandwidthRendition
-        ? source.dataset.lowBandwidthSrc
-        : useHighBandwidthMobile ? source.dataset.highBandwidthMobileSrc : source.dataset.desktopSrc
-      const mediaType = useLowBandwidthRendition
-        ? source.dataset.lowBandwidthType
-        : useHighBandwidthMobile ? source.dataset.highBandwidthMobileType : source.dataset.desktopType
+        (smallViewport || connection?.saveData === true || (typeof downlink === 'number' && downlink < HIGH_QUALITY_MIN_DOWNLINK_MBPS))
+      const deferredSrc = useLowBandwidthRendition ? source.dataset.lowBandwidthSrc : source.dataset.desktopSrc
+      const mediaType = useLowBandwidthRendition ? source.dataset.lowBandwidthType : source.dataset.desktopType
       if (!deferredSrc || !mediaType) return
       source.type = mediaType
       source.src = deferredSrc
@@ -58,7 +53,7 @@ export function Hero() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Start the background video as soon as its source is attached, unless reduced motion is preferred.
+  // Let the poster and critical page content paint before fetching the background video.
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
@@ -69,9 +64,10 @@ export function Hero() {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    startVideo()
+    const videoStartTimer = window.setTimeout(startVideo, 1200)
 
     return () => {
+      window.clearTimeout(videoStartTimer)
       video.pause()
     }
   }, [startVideo])
@@ -117,7 +113,7 @@ export function Hero() {
         className="fixed inset-0 z-0 h-screen w-full object-cover pointer-events-none"
         style={{ objectPosition: '100% center' }}
         poster="/hero-poster.webp"
-        preload="auto"
+        preload="none"
         autoPlay
         muted
         loop
@@ -219,7 +215,7 @@ export function Hero() {
                 aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden glass-effect p-3 rounded-full text-white hover:bg-white/20 active:bg-white/30 gentle-animation cursor-pointer z-[120] relative"
+                className="md:hidden border-0 bg-transparent p-3 rounded-full text-white shadow-none backdrop-filter-none hover:bg-white/10 active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent gentle-animation cursor-pointer z-[120] relative"
               >
                 {isMobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
               </button>
