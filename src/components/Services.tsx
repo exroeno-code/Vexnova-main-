@@ -156,7 +156,6 @@ export function Services() {
                 <ul className="mt-5 space-y-3 text-sm text-black/75">
                   {items.map((item) => <li key={item} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" /><span>{item}</span></li>)}
                 </ul>
-                <p className="mt-6 border-t border-black/10 pt-4 text-sm font-semibold text-black/70">Starting from KES [PRICE]</p>
                 <a
                   href={`${whatsappBase}${encodeURIComponent(`Hello VEXNOVA LABS, I would like to ask about ${title}.`)}`}
                   target="_blank"
