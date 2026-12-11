@@ -38,7 +38,7 @@ export function ImmersiveStory() {
   }, [reducedMotion])
 
   const scrollToStep = (index: number) => {
-    document.getElementById(immersiveStorySteps[index].id)?.scrollIntoView({
+    document.getElementById(immersiveStorySteps[index]?.id ?? '')?.scrollIntoView({
       behavior: reducedMotion ? 'auto' : 'smooth',
       block: 'center',
     })
@@ -82,7 +82,7 @@ export function ImmersiveStory() {
                 <button
                   type="button"
                   onClick={() => isLastStep ? scrollToServices() : scrollToStep(index + 1)}
-                  className={`mt-9 inline-flex min-h-12 items-center rounded-full border border-white px-6 py-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black sm:text-base ${isLastStep ? 'bg-transparent text-white hover:bg-white hover:text-black' : 'bg-white text-black hover:bg-white/80'}`}
+                  className={`mt-9 inline-flex min-h-12 items-center rounded-full border border-white px-6 py-3 text-sm font-bold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black sm:text-base ${isLastStep ? 'bg-transparent text-white hover:bg-white hover:text-black' : 'bg-white text-black hover:bg-white/80'}`}
                 >
                   {step.nextLabel}
                 </button>

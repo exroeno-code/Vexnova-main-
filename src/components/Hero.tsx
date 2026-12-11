@@ -1,3 +1,4 @@
+import { mediaUrl } from '@/lib/media'
 'use client'
 
 import { LazyMotion, m as motion } from 'framer-motion'
@@ -25,10 +26,10 @@ export function Hero() {
       const connection = (navigator as Navigator & { connection?: { downlink?: number; saveData?: boolean } }).connection
       const downlink = connection?.downlink
       const smallViewport = window.matchMedia('(max-width: 1023px)').matches
-      const useLowBandwidthRendition = Boolean(source.dataset.lowBandwidthSrc) &&
+      const useLowBandwidthRendition = Boolean(source.dataset['lowBandwidthSrc']) &&
         (smallViewport || connection?.saveData === true || (typeof downlink === 'number' && downlink < HIGH_QUALITY_MIN_DOWNLINK_MBPS))
-      const deferredSrc = useLowBandwidthRendition ? source.dataset.lowBandwidthSrc : source.dataset.desktopSrc
-      const mediaType = useLowBandwidthRendition ? source.dataset.lowBandwidthType : source.dataset.desktopType
+      const deferredSrc = useLowBandwidthRendition ? source.dataset['lowBandwidthSrc'] : source.dataset['desktopSrc']
+      const mediaType = useLowBandwidthRendition ? source.dataset['lowBandwidthType'] : source.dataset['desktopType']
       if (!deferredSrc || !mediaType) return
       source.type = mediaType
       source.src = deferredSrc
@@ -112,7 +113,7 @@ export function Hero() {
         ref={videoRef}
         className="fixed inset-0 z-0 h-screen w-full object-cover pointer-events-none"
         style={{ objectPosition: '100% center' }}
-        poster="/hero-poster.webp"
+        poster={mediaUrl('/hero-poster.webp')}
         preload="none"
         autoPlay
         muted
@@ -121,11 +122,11 @@ export function Hero() {
         aria-hidden="true"
       >
         <source
-          data-desktop-src="/hero-high.mp4"
+          data-desktop-src={mediaUrl('/hero-high.mp4')}
           data-desktop-type="video/mp4"
-          data-high-bandwidth-mobile-src="/hero-high.mp4"
+          data-high-bandwidth-mobile-src={mediaUrl('/hero-high.mp4')}
           data-high-bandwidth-mobile-type="video/mp4"
-          data-low-bandwidth-src="/hero-mobile.mp4"
+          data-low-bandwidth-src={mediaUrl('/hero-mobile.mp4')}
           data-low-bandwidth-type="video/mp4"
         />
         Your browser does not support the video tag.
@@ -215,7 +216,7 @@ export function Hero() {
                 aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden border-0 bg-transparent p-3 rounded-full text-white shadow-none backdrop-filter-none hover:bg-white/10 active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent gentle-animation cursor-pointer z-[120] relative"
+                className="md:hidden border-0 bg-transparent p-3 rounded-full text-white shadow-none backdrop-filter-none hover:bg-white/10 active:bg-white/20 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent gentle-animation cursor-pointer z-[120] relative"
               >
                 {isMobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
               </button>

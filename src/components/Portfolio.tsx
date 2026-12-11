@@ -1,10 +1,11 @@
+import { mediaUrl } from '@/lib/media'
 'use client'
 
 const serviceImages = [
-  { title: 'Computer setup', description: 'Workstation and computer setup for day-to-day business use.', image: '/images/computer-setup.jpg', alt: 'A tidy desktop computer setup on a work desk' },
-  { title: 'Network installation', description: 'Routers, network cabling, and dependable office connectivity.', image: '/images/network-cabling.jpg', alt: 'Ethernet network cabling connected to network equipment' },
-  { title: 'Hardware repair', description: 'Careful diagnostics and repair for computers and devices.', image: '/images/hardware-repair.jpg', alt: 'A technician working on computer hardware at a repair bench' },
-  { title: 'Workflow dashboard', description: 'Practical digital tools that help teams understand their work.', image: '/images/workflow-dashboard.jpg', alt: 'A laptop displaying a business analytics dashboard' },
+  { title: 'Computer setup', description: 'Workstation and computer setup for day-to-day business use.', image: mediaUrl('/images/computer-setup.jpg'), alt: 'A tidy desktop computer setup on a work desk' },
+  { title: 'Network installation', description: 'Routers, network cabling, and dependable office connectivity.', image: mediaUrl('/images/network-cabling.jpg'), alt: 'Ethernet network cabling connected to network equipment' },
+  { title: 'Hardware repair', description: 'Careful diagnostics and repair for computers and devices.', image: mediaUrl('/images/hardware-repair.jpg'), alt: 'A technician working on computer hardware at a repair bench' },
+  { title: 'Workflow dashboard', description: 'Practical digital tools that help teams understand their work.', image: mediaUrl('/images/workflow-dashboard.jpg'), alt: 'A laptop displaying a business analytics dashboard' },
 ]
 
 export function Portfolio() {

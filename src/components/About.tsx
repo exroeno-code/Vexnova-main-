@@ -50,7 +50,7 @@ export function About() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-12">
-          <article className="rounded-2xl border border-border bg-card p-7 shadow-sm sm:p-10 lg:col-span-7 lg:p-12">
+          <article className="rounded-2xl border border-border bg-card p-7 shadow-xs sm:p-10 lg:col-span-7 lg:p-12">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-emerald">
               Useful ideas. Real-world progress.
             </p>
@@ -65,13 +65,13 @@ export function About() {
             </p>
             <a
               href="#services"
-              className="mt-8 inline-flex items-center rounded-full border border-border bg-background px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-8 inline-flex items-center rounded-full border border-border bg-background px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             >
               Explore our services <span className="ml-2" aria-hidden="true">↗</span>
             </a>
           </article>
 
-          <article className="rounded-2xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-5">
+          <article className="rounded-2xl border border-border bg-card p-7 shadow-xs sm:p-8 lg:col-span-5">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               How we work
             </p>
@@ -88,7 +88,7 @@ export function About() {
             </div>
           </article>
 
-          <article className="rounded-2xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-12">
+          <article className="rounded-2xl border border-border bg-card p-7 shadow-xs sm:p-8 lg:col-span-12">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-emerald">

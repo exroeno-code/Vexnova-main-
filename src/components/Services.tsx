@@ -1,3 +1,4 @@
+import { mediaUrl } from '@/lib/media'
 import { Check } from 'lucide-react'
 
 type Service = {
@@ -16,56 +17,56 @@ const services: Service[] = [
   {
     title: 'Computer Setup',
     description: 'Get a computer ready for work, study, or a growing team. We can configure essential software and make the handover clear.',
-    image: '/images/computer-setup.jpg',
+    image: mediaUrl('/images/computer-setup.jpg'),
     alt: 'A modern computer workstation prepared for business use',
     items: ['Device setup and updates', 'Essential software configuration', 'User handover and basic guidance'],
   },
   {
     title: 'Network Installation',
     description: 'Set up dependable internet and local connectivity for your home office or business space.',
-    image: '/images/network-cabling.jpg',
+    image: mediaUrl('/images/network-cabling.jpg'),
     alt: 'Blue network cables connected to a network switch',
     items: ['Router and Wi-Fi configuration', 'Network cabling and connection checks', 'Coverage and basic security review'],
   },
   {
     title: 'Repairs',
     description: 'Get practical help diagnosing computer and device issues, with clear next steps before work proceeds.',
-    image: '/images/hardware-repair.jpg',
+    image: mediaUrl('/images/hardware-repair.jpg'),
     alt: 'A technician working on computer hardware at a repair bench',
     items: ['Initial troubleshooting and diagnostics', 'Hardware and software repair options', 'Testing and service handover'],
   },
   {
     title: 'AI Workflow Audit',
     description: 'Review a business workflow to find realistic opportunities to reduce repetitive work with AI and automation.',
-    image: '/images/workflow-dashboard.jpg',
+    image: mediaUrl('/images/workflow-dashboard.jpg'),
     alt: 'A laptop displaying a workflow dashboard',
     items: ['Workflow discovery session', 'Opportunities and risks review', 'Prioritised next-step recommendations'],
   },
   {
     title: 'Online computer classes and digital-skills training',
     description: 'Build practical digital skills through online computer classes and guided training for individuals or teams.',
-    image: '/images/digital-skills-training.jpg',
+    image: mediaUrl('/images/digital-skills-training.jpg'),
     alt: 'An adult learner following an online computer-skills lesson at a home-office desk',
     items: placeholderItems,
   },
   {
     title: 'Trading education',
     description: 'Ask about trading education, classes, and joining the trading group.',
-    image: '/images/trading-education.jpg',
+    image: mediaUrl('/images/trading-education.jpg'),
     alt: 'An instructor explaining a market chart to a learner during an educational session',
     items: placeholderItems,
   },
   {
     title: 'Hotel management systems',
     description: 'Set up and support systems for bookings, rooms, housekeeping, point-of-sale, inventory, and reporting.',
-    image: '/images/hotel-management-systems.jpg',
+    image: mediaUrl('/images/hotel-management-systems.jpg'),
     alt: 'A hotel manager using a hospitality operations dashboard at the front desk',
     items: placeholderItems,
   },
   {
     title: 'School management systems',
     description: 'Set up and support systems for admissions, student records, attendance, timetables, exams, fees, and parent communications.',
-    image: '/images/school-management-systems.jpg',
+    image: mediaUrl('/images/school-management-systems.jpg'),
     alt: 'Two school staff members reviewing a management system in an office',
     items: placeholderItems,
   },
@@ -148,7 +149,7 @@ export function Services() {
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 sm:gap-6">
           {services.map(({ title, description, image, alt, items }) => (
-            <article key={title} className="flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10">
+            <article key={title} className="flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xs transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10">
               <img src={image} alt={alt} className="block h-52 w-full shrink-0 object-cover" loading="lazy" />
               <div className="relative z-10 flex flex-1 flex-col bg-white p-5 sm:p-6">
                 <h3 className="text-xl font-bold sm:text-2xl">{title}</h3>
@@ -160,7 +161,7 @@ export function Services() {
                   href={`${whatsappBase}${encodeURIComponent(`Hello VEXNOVA LABS, I would like to ask about ${title}.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl border border-black/50 px-4 py-3 text-center text-sm font-semibold text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
+                  className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl border border-black/50 px-4 py-3 text-center text-sm font-semibold text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-black"
                 >
                   Ask about this service
                 </a>

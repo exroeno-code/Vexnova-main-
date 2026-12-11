@@ -2,8 +2,8 @@
 
 # North star
 
-Clients get their projects delivered by VEXNOVA LABS.
+Organisations get the tech systems, repairs and training they need delivered.
 
 ## Metric
 
-Prospective clients who open a WhatsApp enquiry from the site each month
+People who open a WhatsApp chat with the studio from the contact section each week

@@ -19,7 +19,7 @@ export function Team() {
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {teamRoles.map((role) => (
             <article key={role.number} className="group overflow-hidden rounded-3xl bg-white shadow-[0_18px_50px_rgba(40,24,13,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(40,24,13,0.14)]">
-              <div className={`h-2 bg-gradient-to-r ${role.accent}`} />
+              <div className={`h-2 bg-linear-to-r ${role.accent}`} />
               <div className="p-7 sm:p-8">
                 <span className="font-mono text-sm text-red-800/70">{role.number}</span>
                 <h3 className="mt-7 text-2xl font-bold leading-snug">{role.title}</h3>
@@ -34,10 +34,10 @@ export function Team() {
             We keep roles clear and bring in the skills a project needs. Tell us what you are working on and we will discuss the right next step.
           </p>
           <div className="flex flex-wrap items-center gap-5">
-            <a href="/team" className="inline-flex w-fit shrink-0 items-center rounded-full border border-[#1a1511]/20 px-6 py-3 text-sm font-semibold text-[#1a1511] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2">
+            <a href="/team" className="inline-flex w-fit shrink-0 items-center rounded-full border border-[#1a1511]/20 px-6 py-3 text-sm font-semibold text-[#1a1511] transition hover:bg-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2">
               Meet the team <span className="ml-2" aria-hidden="true">↗</span>
             </a>
-            <a href="#contact" className="inline-flex w-fit shrink-0 items-center rounded-full bg-[#1a1511] px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2">
+            <a href="#contact" className="inline-flex w-fit shrink-0 items-center rounded-full bg-[#1a1511] px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2">
               Start a conversation <span className="ml-2" aria-hidden="true">↗</span>
             </a>
           </div>

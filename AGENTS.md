@@ -1,11 +1,36 @@
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
+
+## What Lovable manages
+
+Rules outside this block are the project's own. Change the pieces below in
+Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
+connected, `send_message` asks Lovable to do it; otherwise ask the user to
+use the editor.
+
+- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
+  Ask Lovable to change the schema.
+- **Generated files.** Do not edit a file whose header says it is automatically
+  generated.
+- **AI gateway.** Keep model calls on Lovable's gateway, and keep
+  `LOVABLE_API_KEY` out of browser code.
+- **Connectors.** Lovable provides native connectors. `list_connectors` shows
+  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
+  connector is enabled, calls go through the connector gateway and need
+  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
+  own key and store it in Secrets.
+- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+<!-- LOVABLE:END -->
+
 # Project rules
-- The live single-page template is composed directly in src/App.tsx; preserve its section structure and existing presentation when changing brand copy.
-- Put crawler-visible branding metadata in the root index.html because this app is a static Vite SPA.
-
-- Account.tsx owns account-session UI using the generated Lovable Cloud client; keep auth callbacks lightweight and avoid extra profile tables unless profile data is requested.
-- ResetPassword.tsx is the public /reset-password entry handled by App; require a recovery session before displaying its password form.
-- AccountProfile owns private profile editing with user-keyed TanStack Query queries; main.tsx provides the query client, and sign-out removes cached profiles to prevent cross-account display.
-- Store profile fields in public.profiles with owner-only access policies; keep credentials in managed authentication rather than duplicating them in profiles.
-
-- Keep the same static person icon and account-trigger style in Hero loading states and Account to avoid visual changes during lazy loading.
-- Contact card colours use scoped HSL semantic tokens; preserve readable mobile stacking and reduced-motion support when changing the card composition.
+- Site sections live in src/components; src/components/Home.tsx composes the single-page home and src/routes/*.tsx only wrap page components. Why: keeps the imported Vexnova layout intact while using file routes.
+- Photos and videos are CDN assets in src/assets/media, looked up with mediaUrl() from src/lib/media.ts by their original filename. Why: keeps big media out of the repo.
+- Contact section (src/components/Contact.tsx) follows a meta.com-style layout using the enquiry-* gradient tokens; keep reduced-motion support and the WhatsApp link. Why: user-chosen design.
+- Account popover uses Lovable Cloud auth (email, Google, Lovable); profiles are owner-only rows in public.profiles. Why: carried over from the source app.
