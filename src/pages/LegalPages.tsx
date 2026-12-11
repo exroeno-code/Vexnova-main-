@@ -79,7 +79,7 @@ export function TermsOfService() {
 
       <PolicySection title="Using this website">
         <p>You may use this website for lawful purposes and to learn about VEXNOVA LABS. Do not interfere with the site, attempt unauthorized access, or use its content in a way that violates another person’s rights or applicable law.</p>
-        <p>Website information and service descriptions are general information. They may change and do not guarantee that a service is available, suitable, or offered at a particular price or time.</p>
+        <p>Website information and service descriptions are general information. They may change and do not guarantee that a service is available, suitable, or offered at a particular time.</p>
       </PolicySection>
 
       <PolicySection title="Enquiries and service agreements">
