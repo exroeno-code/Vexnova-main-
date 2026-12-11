@@ -51,8 +51,8 @@ const services: Service[] = [
   {
     title: 'Trading education',
     description: 'Ask about trading education, classes, and joining the trading group.',
-    image: placeholderImage,
-    alt: 'Placeholder image for trading education',
+    image: '/images/trading-education.jpg',
+    alt: 'An instructor explaining a market chart to a learner during an educational session',
     items: placeholderItems,
   },
   {
