@@ -7,6 +7,7 @@ import { ImmersiveStory } from './components/ImmersiveStory'
 const About = lazy(() => import('./components/About').then(({ About }) => ({ default: About })))
 const Services = lazy(() => import('./components/Services').then(({ Services }) => ({ default: Services })))
 const Team = lazy(() => import('./components/Team').then(({ Team }) => ({ default: Team })))
+const TeamPage = lazy(() => import('./pages/TeamPage'))
 const Contact = lazy(() => import('./components/Contact').then(({ Contact }) => ({ default: Contact })))
 const ResetPassword = lazy(() => import('./components/ResetPassword').then(({ ResetPassword }) => ({ default: ResetPassword })))
 const PrivacyPolicy = lazy(() => import('./pages/LegalPages').then(({ PrivacyPolicy }) => ({ default: PrivacyPolicy })))
@@ -20,6 +21,9 @@ function RouteLoading() {
 export default function App() {
   if (window.location.pathname === '/reset-password') {
     return <Suspense fallback={<RouteLoading />}><ResetPassword /></Suspense>
+  }
+  if (window.location.pathname === '/team') {
+    return <Suspense fallback={<RouteLoading />}><TeamPage /></Suspense>
   }
   if (window.location.pathname === '/privacy') {
     return <Suspense fallback={<RouteLoading />}><PrivacyPolicy /></Suspense>
