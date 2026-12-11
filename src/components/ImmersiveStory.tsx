@@ -1,44 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-
-type StoryStep = {
-  id: string
-  eyebrow: string
-  title: string
-  description: string
-  nextLabel: string
-}
-
-const steps: StoryStep[] = [
-  {
-    id: 'mission-story',
-    eyebrow: 'Our mission',
-    title: 'Practical technology for everyday business.',
-    description: 'We solve business problems with tools people can use.',
-    nextLabel: 'Our vision',
-  },
-  {
-    id: 'vision-story',
-    eyebrow: 'Our vision',
-    title: 'Helping businesses across Kenya work smarter.',
-    description: 'We turn useful ideas into reliable tools.',
-    nextLabel: 'Our technologies',
-  },
-  {
-    id: 'technologies-story',
-    eyebrow: 'Our technologies',
-    title: 'Technology for better ways of working.',
-    description: 'We explore AI, business systems, digital commerce, mobile services, and immersive learning.',
-    nextLabel: 'Explore services',
-  },
-]
+import { immersiveStorySteps } from './immersiveStoryConfig'
 
 export function ImmersiveStory() {
   const reducedMotion = useReducedMotion()
   const storySectionRef = useRef<HTMLElement | null>(null)
   const stepRefs = useRef<Array<HTMLElement | null>>([])
   const [activeStep, setActiveStep] = useState(0)
-  const currentStep = steps[activeStep]
+  const currentStep = immersiveStorySteps[activeStep]
 
   useEffect(() => {
     const observedSteps = stepRefs.current.filter(Boolean) as HTMLElement[]
@@ -117,7 +86,7 @@ export function ImmersiveStory() {
             <p className={`mx-auto mt-6 text-sm leading-relaxed text-white/80 sm:text-base lg:text-lg ${isTechnologiesStep ? 'max-w-2xl' : 'max-w-xl'}`}>{currentStep.description}</p>
             <button
               type="button"
-              onClick={() => activeStep < steps.length - 1 ? scrollToStep(activeStep + 1) : scrollToServices()}
+              onClick={() => activeStep < immersiveStorySteps.length - 1 ? scrollToStep(activeStep + 1) : scrollToServices()}
               className={`mt-9 inline-flex min-h-12 items-center rounded-full border border-white px-6 py-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black sm:text-base ${isTechnologiesStep ? 'bg-transparent text-white hover:bg-white hover:text-black' : 'bg-white text-black hover:bg-white/80'}`}
             >
               {currentStep.nextLabel}
@@ -127,7 +96,7 @@ export function ImmersiveStory() {
       </div>
 
       <div className="relative z-10 -mt-[100vh]" aria-hidden="true">
-        {steps.map((step, index) => (
+        {immersiveStorySteps.map((step, index) => (
           <div
             key={step.id}
             id={step.id}
