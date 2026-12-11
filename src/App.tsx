@@ -4,7 +4,6 @@ import { DeferredSection } from './components/DeferredSection'
 import { Footer } from './components/Footer'
 import { ImmersiveStory } from './components/ImmersiveStory'
 
-const Portfolio = lazy(() => import('./components/Portfolio').then(({ Portfolio }) => ({ default: Portfolio })))
 const About = lazy(() => import('./components/About').then(({ About }) => ({ default: About })))
 const Services = lazy(() => import('./components/Services').then(({ Services }) => ({ default: Services })))
 const Team = lazy(() => import('./components/Team').then(({ Team }) => ({ default: Team })))
@@ -40,9 +39,6 @@ export default function App() {
         <ImmersiveStory />
         <DeferredSection id="services" label="Services section" estimatedHeight={1100}>
           <Services />
-        </DeferredSection>
-        <DeferredSection id="portfolio" label="Portfolio section" estimatedHeight={720}>
-          <Portfolio />
         </DeferredSection>
         <DeferredSection id="about" label="About section" estimatedHeight={760}>
           <About />
