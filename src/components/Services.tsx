@@ -44,8 +44,8 @@ const services: Service[] = [
   {
     title: 'Online computer classes and digital-skills training',
     description: 'Build practical digital skills through online computer classes and guided training for individuals or teams.',
-    image: placeholderImage,
-    alt: 'Placeholder image for online computer classes and digital-skills training',
+    image: '/images/digital-skills-training.jpg',
+    alt: 'An adult learner following an online computer-skills lesson at a home-office desk',
     items: placeholderItems,
   },
   {
