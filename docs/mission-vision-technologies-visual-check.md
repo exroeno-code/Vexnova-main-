@@ -4,9 +4,9 @@ Rendered against the local Vite preview on 2026-12-11.
 
 ## Confirmed behavior
 
-- Mission panel: no visible eyebrow heading; button reads **Our vision**.
-- Vision panel: no visible eyebrow heading; button reads **Our technologies**.
-- Technologies panel: expected button is **Explore services**.
+- Mission panel: no visible eyebrow heading; button reads **Mission**.
+- Vision panel: no visible eyebrow heading; button reads **Vision**.
+- Technologies panel: no visible eyebrow heading; button reads **Technologies**.
 - The same fixed hero video remains behind the scrolling story panels.
 - The account control uses a borderless outline icon with no circular boundary.
 

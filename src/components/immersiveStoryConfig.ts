@@ -12,20 +12,20 @@ export const immersiveStorySteps: StoryStep[] = [
     eyebrow: 'Our mission',
     title: 'Practical technology for everyday business.',
     description: 'We solve business problems with tools people can use.',
-    nextLabel: 'Our vision',
+    nextLabel: 'Mission',
   },
   {
     id: 'vision-story',
     eyebrow: 'Our vision',
     title: 'Helping businesses across Kenya work smarter.',
     description: 'We turn useful ideas into reliable tools.',
-    nextLabel: 'Our technologies',
+    nextLabel: 'Vision',
   },
   {
     id: 'technologies-story',
     eyebrow: 'Our technologies',
     title: 'Technology for better ways of working.',
     description: 'We explore AI, business systems, digital commerce, mobile services, and immersive learning.',
-    nextLabel: 'Explore services',
+    nextLabel: 'Technologies',
   },
 ]
