@@ -37,8 +37,10 @@ export function Hero() {
       if (!deferredSrc || !mediaType) return
       source.type = mediaType
       source.src = deferredSrc
+      video.addEventListener('loadeddata', playWhenReady, { once: true })
       video.addEventListener('canplay', playWhenReady, { once: true })
       video.load()
+      playWhenReady()
       return
     }
 
@@ -56,7 +58,7 @@ export function Hero() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Load the background video after the page load, unless reduced motion is preferred.
+  // Start the background video as soon as its source is attached, unless reduced motion is preferred.
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
@@ -67,15 +69,10 @@ export function Hero() {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const scheduleAfterLoad = () => {
-      startVideo()
-    }
-
-    if (document.readyState === 'complete') scheduleAfterLoad()
-    else window.addEventListener('load', scheduleAfterLoad, { once: true })
+    startVideo()
 
     return () => {
-      window.removeEventListener('load', scheduleAfterLoad)
+      video.pause()
     }
   }, [startVideo])
 
@@ -120,7 +117,8 @@ export function Hero() {
         className="fixed inset-0 z-0 h-screen w-full object-cover pointer-events-none"
         style={{ objectPosition: '100% center' }}
         poster="/hero-poster.webp"
-        preload="none"
+        preload="auto"
+        autoPlay
         muted
         loop
         playsInline
