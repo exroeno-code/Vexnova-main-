@@ -70,9 +70,6 @@ export function ImmersiveStory() {
               className="flex min-h-screen items-center justify-center px-6 sm:px-10 lg:px-16"
             >
               <div className={`mx-auto w-full text-center ${isLastStep ? 'max-w-5xl' : 'max-w-4xl'}`}>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-300 sm:text-sm">
-                  {step.eyebrow}
-                </p>
                 <h2
                   id={headingId}
                   className={`mx-auto mt-5 font-black leading-[1.02] tracking-[-0.045em] ${isLastStep ? 'max-w-6xl text-4xl sm:text-6xl lg:text-7xl' : 'max-w-5xl text-3xl sm:text-5xl lg:text-6xl xl:text-7xl'}`}

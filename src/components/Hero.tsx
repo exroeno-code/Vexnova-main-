@@ -208,7 +208,7 @@ export function Hero() {
               <button
                 type="button"
                 aria-label="Account"
-                className="rounded-full border border-white/70 p-2.5 text-white transition hover:border-white hover:bg-white/10 cursor-default"
+                className="p-2 text-white transition hover:text-white/80 cursor-default"
               >
                 <UserRound className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
               </button>
