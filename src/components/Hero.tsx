@@ -6,19 +6,62 @@ import { useCallback, useState, useRef, useEffect } from 'react'
 
 const loadMotionFeatures = () => import('./heroMotionFeatures').then(({ default: features }) => features)
 const HIGH_QUALITY_MIN_DOWNLINK_MBPS = 3
+const HERO_VIDEO_SCENES = [
+  {
+    id: 'home',
+    label: 'Home',
+    desktopSrc: '/hero-high.mp4',
+    lowBandwidthSrc: '/hero-mobile.mp4',
+    poster: '/hero-poster.webp',
+    objectPosition: '100% center',
+  },
+  {
+    id: 'mission',
+    label: 'Mission',
+    desktopSrc: '/videos/hero-scene-mission.mp4',
+    lowBandwidthSrc: '/videos/hero-scene-mission.mp4',
+    poster: undefined,
+    objectPosition: 'center',
+  },
+  {
+    id: 'vision',
+    label: 'Vision',
+    desktopSrc: '/videos/hero-scene-vision.mp4',
+    lowBandwidthSrc: '/videos/hero-scene-vision.mp4',
+    poster: undefined,
+    objectPosition: 'center',
+  },
+  {
+    id: 'technologies',
+    label: 'Technologies',
+    desktopSrc: '/videos/hero-scene-technologies.mp4',
+    lowBandwidthSrc: '/videos/hero-scene-technologies.mp4',
+    poster: undefined,
+    objectPosition: 'center',
+  },
+] as const
 
 export function Hero() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const videoRef = useRef<HTMLVideoElement>(null)
+  const sceneVideoRefs = useRef<(HTMLVideoElement | null)[]>([])
+  const activeSceneRef = useRef(0)
+  const shouldPlayVideoRef = useRef(false)
+  const [activeScene, setActiveScene] = useState(0)
+  const [isStageVisible, setIsStageVisible] = useState(true)
+  const [isVideoPaused, setIsVideoPaused] = useState(false)
+  const [playbackReady, setPlaybackReady] = useState(false)
+  activeSceneRef.current = activeScene
 
-  const startVideo = useCallback(() => {
-    const video = videoRef.current
+  const playSceneVideo = useCallback((sceneIndex: number) => {
+    const video = sceneVideoRefs.current[sceneIndex]
     const source = video?.querySelector('source')
     if (!video || !source) return
 
     const playWhenReady = () => {
-      if (video.paused) void video.play().catch(() => undefined)
+      if (activeSceneRef.current === sceneIndex && shouldPlayVideoRef.current && video.paused) {
+        void video.play().catch(() => undefined)
+      }
     }
 
     if (!source.hasAttribute('src')) {
@@ -28,15 +71,12 @@ export function Hero() {
       const useLowBandwidthRendition = Boolean(source.dataset['lowBandwidthSrc']) &&
         (smallViewport || connection?.saveData === true || typeof downlink !== 'number' || downlink < HIGH_QUALITY_MIN_DOWNLINK_MBPS)
       const deferredSrc = useLowBandwidthRendition ? source.dataset['lowBandwidthSrc'] : source.dataset['desktopSrc']
-      const mediaType = useLowBandwidthRendition ? source.dataset['lowBandwidthType'] : source.dataset['desktopType']
-      if (!deferredSrc || !mediaType) return
-      source.type = mediaType
+      if (!deferredSrc) return
+      source.type = 'video/mp4'
       source.src = deferredSrc
       video.addEventListener('loadeddata', playWhenReady, { once: true })
       video.addEventListener('canplay', playWhenReady, { once: true })
       video.load()
-      playWhenReady()
-      return
     }
 
     playWhenReady()
@@ -53,24 +93,76 @@ export function Hero() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Let the poster and critical page content paint before fetching the background video.
+  // Let the poster and critical page content paint before fetching the active background video.
   useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    video.volume = 0
-    video.muted = true
-    video.defaultMuted = true
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const videoStartTimer = window.setTimeout(startVideo, 1200)
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (motionPreference.matches) setIsVideoPaused(true)
+    const videoStartTimer = window.setTimeout(() => setPlaybackReady(true), 1200)
+    const handleMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsVideoPaused(true)
+    }
+    motionPreference.addEventListener?.('change', handleMotionPreferenceChange)
 
     return () => {
       window.clearTimeout(videoStartTimer)
-      video.pause()
+      motionPreference.removeEventListener?.('change', handleMotionPreferenceChange)
     }
-  }, [startVideo])
+  }, [])
+
+  // Map normal document scrolling across the hero and existing story to the active scene.
+  useEffect(() => {
+    let frame = 0
+    const updateActiveScene = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        const hero = document.getElementById('hero')
+        const story = document.getElementById('immersive-story')
+        if (!hero || !story) return
+
+        const start = hero.getBoundingClientRect().top + window.scrollY
+        const end = story.getBoundingClientRect().bottom + window.scrollY
+        const distance = Math.max(1, end - start)
+        const progress = Math.max(0, Math.min(0.999999, (window.scrollY - start) / distance))
+        setActiveScene(Math.floor(progress * HERO_VIDEO_SCENES.length))
+        setIsStageVisible(window.scrollY + window.innerHeight > start && window.scrollY < end)
+      })
+    }
+
+    updateActiveScene()
+    window.addEventListener('scroll', updateActiveScene, { passive: true })
+    window.addEventListener('resize', updateActiveScene)
+    return () => {
+      window.removeEventListener('scroll', updateActiveScene)
+      window.removeEventListener('resize', updateActiveScene)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  // Only fetch and play the active scene while its pinned stage is visible.
+  useEffect(() => {
+    shouldPlayVideoRef.current = playbackReady && !isVideoPaused && isStageVisible
+    sceneVideoRefs.current.forEach((video, index) => {
+      if (!video) return
+      if (index === activeScene && shouldPlayVideoRef.current) {
+        playSceneVideo(index)
+      } else {
+        video.pause()
+      }
+    })
+  }, [activeScene, isStageVisible, isVideoPaused, playbackReady, playSceneVideo])
+
+  const scrollToScene = (sceneIndex: number) => {
+    const hero = document.getElementById('hero')
+    const story = document.getElementById('immersive-story')
+    if (!hero || !story) return
+
+    const start = hero.getBoundingClientRect().top + window.scrollY
+    const end = story.getBoundingClientRect().bottom + window.scrollY
+    const target = start + ((sceneIndex + 0.5) / HERO_VIDEO_SCENES.length) * Math.max(0, end - start)
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: target, behavior: reduceMotion ? 'auto' : 'smooth' })
+  }
 
 
 
@@ -106,30 +198,28 @@ export function Hero() {
   return (
     <LazyMotion features={loadMotionFeatures} strict>
     <div className="relative isolate h-screen w-full overflow-hidden bg-black">
-      {/* MASSIVE VIDEO - Takes up 95% of space */}
-      <video
-        id="hero-background-video"
-        ref={videoRef}
-        className="fixed inset-0 -z-10 h-screen w-full object-cover pointer-events-none"
-        style={{ objectPosition: '100% center' }}
-        poster="/hero-poster.webp"
-        preload="none"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      >
-        <source
-          data-desktop-src="/hero-high.mp4"
-          data-desktop-type="video/mp4"
-          data-high-bandwidth-mobile-src="/hero-high.mp4"
-          data-high-bandwidth-mobile-type="video/mp4"
-          data-low-bandwidth-src="/hero-mobile.mp4"
-          data-low-bandwidth-type="video/mp4"
-        />
-        Your browser does not support the video tag.
-      </video>
+      {HERO_VIDEO_SCENES.map((scene, index) => (
+        <video
+          key={scene.id}
+          id={index === 0 ? 'hero-background-video' : undefined}
+          ref={(element) => { sceneVideoRefs.current[index] = element }}
+          className={`fixed inset-0 z-0 h-screen w-full object-cover pointer-events-none transition-opacity duration-300 ${isStageVisible && activeScene === index ? 'opacity-100' : 'opacity-0'}`}
+          style={{ objectPosition: scene.objectPosition }}
+          poster={scene.poster}
+          preload="none"
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        >
+          <source
+            data-desktop-src={scene.desktopSrc}
+            data-desktop-type="video/mp4"
+            data-low-bandwidth-src={scene.lowBandwidthSrc}
+            data-low-bandwidth-type="video/mp4"
+          />
+        </video>
+      ))}
 
       {/* Full-Width Navbar */}
       <motion.nav
@@ -345,6 +435,33 @@ export function Hero() {
 
 
     </div>
+    {isStageVisible && (
+      <>
+        <div className="fixed right-5 top-1/2 z-[70] flex -translate-y-1/2 flex-col gap-2" role="group" aria-label="Choose a hero scene">
+          {HERO_VIDEO_SCENES.map((scene, index) => (
+            <button
+              key={scene.id}
+              type="button"
+              aria-label={`Go to ${scene.label} scene`}
+              aria-pressed={activeScene === index}
+              onClick={() => scrollToScene(index)}
+              className="flex h-5 w-5 items-center justify-center rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <span className={`h-2 w-2 rounded-full bg-white transition-opacity duration-300 ${activeScene === index ? 'opacity-100' : 'opacity-30 hover:opacity-70'}`} />
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-label={isVideoPaused ? 'Play background video' : 'Pause background video'}
+          aria-pressed={isVideoPaused}
+          onClick={() => setIsVideoPaused((paused) => !paused)}
+          className="fixed bottom-6 right-6 z-[70] rounded-full border border-white/70 bg-black/40 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/70 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white"
+        >
+          {isVideoPaused ? 'Play video' : 'Pause video'}
+        </button>
+      </>
+    )}
     </LazyMotion>
   )
 }

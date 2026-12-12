@@ -1,41 +1,8 @@
-import { useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { immersiveStorySteps } from './immersiveStoryConfig'
 
 export function ImmersiveStory() {
   const reducedMotion = useReducedMotion()
-  const storySectionRef = useRef<HTMLElement | null>(null)
-
-  useEffect(() => {
-    const video = document.getElementById('hero-background-video') as HTMLVideoElement | null
-    if (!video || reducedMotion) return
-    void video.play().catch(() => undefined)
-  }, [reducedMotion])
-
-  useEffect(() => {
-    const video = document.getElementById('hero-background-video') as HTMLVideoElement | null
-    const storySection = storySectionRef.current
-    if (!video || !storySection) return
-
-    const updateVideoVisibility = () => {
-      const storyHasEnded = storySection.getBoundingClientRect().bottom <= 0
-      video.classList.toggle('opacity-0', storyHasEnded)
-      video.classList.toggle('invisible', storyHasEnded)
-      if (storyHasEnded) {
-        video.pause()
-      } else if (!reducedMotion && video.paused) {
-        void video.play().catch(() => undefined)
-      }
-    }
-
-    updateVideoVisibility()
-    window.addEventListener('scroll', updateVideoVisibility, { passive: true })
-    window.addEventListener('resize', updateVideoVisibility)
-    return () => {
-      window.removeEventListener('scroll', updateVideoVisibility)
-      window.removeEventListener('resize', updateVideoVisibility)
-    }
-  }, [reducedMotion])
 
   const scrollToStep = (index: number) => {
     document.getElementById(immersiveStorySteps[index]?.id ?? '')?.scrollIntoView({
@@ -50,7 +17,6 @@ export function ImmersiveStory() {
 
   return (
     <section
-      ref={storySectionRef}
       id="immersive-story"
       className="relative isolate min-h-[300svh] bg-transparent text-white"
       aria-label="Mission, vision, and technologies"
