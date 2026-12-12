@@ -27,7 +27,7 @@ export function Hero() {
       const downlink = connection?.downlink
       const smallViewport = window.matchMedia('(max-width: 1023px)').matches
       const useLowBandwidthRendition = Boolean(source.dataset['lowBandwidthSrc']) &&
-        (smallViewport || connection?.saveData === true || (typeof downlink === 'number' && downlink < HIGH_QUALITY_MIN_DOWNLINK_MBPS))
+        (smallViewport || connection?.saveData === true || typeof downlink !== 'number' || downlink < HIGH_QUALITY_MIN_DOWNLINK_MBPS)
       const deferredSrc = useLowBandwidthRendition ? source.dataset['lowBandwidthSrc'] : source.dataset['desktopSrc']
       const mediaType = useLowBandwidthRendition ? source.dataset['lowBandwidthType'] : source.dataset['desktopType']
       if (!deferredSrc || !mediaType) return
@@ -106,7 +106,7 @@ export function Hero() {
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
-    <div className="relative h-screen w-full overflow-hidden bg-black">
+    <div className="relative isolate h-screen w-full overflow-hidden bg-black">
       {/* MASSIVE VIDEO - Takes up 95% of space */}
       <video
         id="hero-background-video"
