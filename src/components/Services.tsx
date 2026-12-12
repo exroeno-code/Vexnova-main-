@@ -139,29 +139,39 @@ const testimonials = [1, 2, 3]
 
 export function Services() {
   return (
-    <section className="relative bg-white py-20 text-black sm:py-28" aria-labelledby="services-heading">
+    <section id="services" className="relative bg-white py-20 text-black sm:py-28" aria-labelledby="services-heading">
       <div className="container relative mx-auto px-4 sm:px-8 lg:px-12">
-        <header className="mx-auto mb-12 max-w-4xl text-center sm:mb-16">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600">Practical technology support</p>
-          <h2 id="services-heading" className="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">Technology that works for your business</h2>
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-black/60 sm:text-lg">From reliable computer setups to connected networks and better workflows, get hands-on support shaped around your needs.</p>
+        <header className="mb-12 grid gap-5 sm:mb-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600">Practical technology support</p>
+            <h2 id="services-heading" className="mt-4 max-w-4xl text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">Technology that works for your business</h2>
+          </div>
+          <p className="max-w-3xl text-base leading-relaxed text-black/60 sm:text-lg">From reliable computer setups to connected networks and better workflows, get hands-on support shaped around your needs.</p>
         </header>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 sm:gap-6">
+        <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 sm:gap-y-8 xl:grid-cols-4">
           {services.map(({ title, description, image, alt, items }) => (
-            <article key={title} className="flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xs transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10">
-              <img src={image} alt={alt} className="block h-52 w-full shrink-0 object-cover" loading="lazy" />
-              <div className="relative z-10 flex flex-1 flex-col bg-white p-5 sm:p-6">
-                <h3 className="text-xl font-bold sm:text-2xl">{title}</h3>
-                <p className="mt-3 min-h-[4.5rem] text-sm leading-relaxed text-black/65">{description}</p>
-                <ul className="mt-5 space-y-3 text-sm text-black/75">
+            <article key={title} className="group grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-black/10 py-5 sm:flex sm:h-full sm:flex-col sm:overflow-hidden sm:rounded-2xl sm:border sm:bg-white sm:shadow-xs sm:transition sm:duration-300 sm:ease-out sm:hover:-translate-y-1 sm:hover:shadow-lg sm:hover:shadow-black/10">
+              <figure className="h-20 w-full shrink-0 overflow-hidden bg-black/[0.04] sm:h-40 lg:h-44">
+                <img
+                  src={image}
+                  alt={alt}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                  onError={(event) => { event.currentTarget.style.opacity = '0' }}
+                />
+              </figure>
+              <div className="relative z-10 flex min-w-0 flex-1 flex-col bg-white sm:p-5 lg:p-6">
+                <h3 className="text-base font-bold leading-snug sm:text-xl sm:leading-tight lg:text-2xl">{title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-black/65 sm:mt-3 sm:min-h-[4.5rem] sm:text-sm">{description}</p>
+                <ul className="mt-3 space-y-2 text-xs text-black/75 sm:mt-5 sm:space-y-3 sm:text-sm">
                   {items.map((item) => <li key={item} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" /><span>{item}</span></li>)}
                 </ul>
                 <a
                   href={`${whatsappBase}${encodeURIComponent(`Hello VEXNOVA LABS, I would like to ask about ${title}.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl border border-black/50 px-4 py-3 text-center text-sm font-semibold text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-black"
+                  className="mt-3 inline-flex min-h-9 w-fit items-center justify-center rounded-lg border border-black/50 px-3 py-2 text-center text-xs font-semibold text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-black sm:mt-4 sm:min-h-11 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm"
                 >
                   Ask about this service
                 </a>

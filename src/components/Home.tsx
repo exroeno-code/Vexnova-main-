@@ -1,13 +1,10 @@
-import { lazy } from 'react'
 import { Hero } from './Hero'
-import { DeferredSection } from './DeferredSection'
-import { Footer } from './Footer'
 import { ImmersiveStory } from './ImmersiveStory'
-
-const About = lazy(() => import('./About').then(({ About }) => ({ default: About })))
-const Services = lazy(() => import('./Services').then(({ Services }) => ({ default: Services })))
-const Team = lazy(() => import('./Team').then(({ Team }) => ({ default: Team })))
-const Contact = lazy(() => import('./Contact').then(({ Contact }) => ({ default: Contact })))
+import { Services } from './Services'
+import { About } from './About'
+import { Team } from './Team'
+import { Contact } from './Contact'
+import { Footer } from './Footer'
 
 export function Home() {
   return (
@@ -17,18 +14,10 @@ export function Home() {
           <Hero />
         </section>
         <ImmersiveStory />
-        <DeferredSection id="services" label="Services section" estimatedHeight={1100}>
-          <Services />
-        </DeferredSection>
-        <DeferredSection id="about" label="About section" estimatedHeight={760}>
-          <About />
-        </DeferredSection>
-        <DeferredSection id="team" label="Team section" estimatedHeight={760}>
-          <Team />
-        </DeferredSection>
-        <DeferredSection id="contact" label="Contact section" estimatedHeight={680}>
-          <Contact />
-        </DeferredSection>
+        <Services />
+        <About />
+        <Team />
+        <Contact />
       </main>
       <Footer />
     </div>

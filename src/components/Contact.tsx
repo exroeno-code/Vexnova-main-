@@ -25,7 +25,7 @@ export function Contact() {
         }
 
   return (
-    <section className="bg-background py-24 text-foreground sm:py-32" aria-labelledby="contact-heading">
+    <section id="contact" className="bg-background py-24 text-foreground sm:py-32" aria-labelledby="contact-heading">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <motion.div {...reveal()} className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="min-w-0">
