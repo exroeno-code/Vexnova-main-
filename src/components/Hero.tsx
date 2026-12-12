@@ -1,4 +1,3 @@
-import { mediaUrl } from '@/lib/media'
 'use client'
 
 import { LazyMotion, m as motion } from 'framer-motion'
@@ -113,7 +112,7 @@ export function Hero() {
         ref={videoRef}
         className="fixed inset-0 z-0 h-screen w-full object-cover pointer-events-none"
         style={{ objectPosition: '100% center' }}
-        poster={mediaUrl('/hero-poster.webp')}
+        poster="/hero-poster.webp"
         preload="none"
         autoPlay
         muted
@@ -122,11 +121,11 @@ export function Hero() {
         aria-hidden="true"
       >
         <source
-          data-desktop-src={mediaUrl('/hero-high.mp4')}
+          data-desktop-src="/hero-high.mp4"
           data-desktop-type="video/mp4"
-          data-high-bandwidth-mobile-src={mediaUrl('/hero-high.mp4')}
+          data-high-bandwidth-mobile-src="/hero-high.mp4"
           data-high-bandwidth-mobile-type="video/mp4"
-          data-low-bandwidth-src={mediaUrl('/hero-mobile.mp4')}
+          data-low-bandwidth-src="/hero-mobile.mp4"
           data-low-bandwidth-type="video/mp4"
         />
         Your browser does not support the video tag.
