@@ -110,7 +110,7 @@ export function Hero() {
       <video
         id="hero-background-video"
         ref={videoRef}
-        className="fixed inset-0 z-0 h-screen w-full object-cover pointer-events-none"
+        className="fixed inset-0 -z-10 h-screen w-full object-cover pointer-events-none"
         style={{ objectPosition: '100% center' }}
         poster="/hero-poster.webp"
         preload="none"
